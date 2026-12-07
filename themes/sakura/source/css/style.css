@@ -7877,6 +7877,19 @@ td.hljs-ln-numbers {
     margin: 0 16px;   /* 9 项在满宽容器里居中，间距放宽到 16px 更舒展 */
 }
 
+/* ===== 头部固定导航条改为不透明纯色 =====
+   .yya 原为 rgba(255,255,255,.95)，剩 5% 透明度，滚动时下面的卡片/图片会隐约透出来。
+   这里改成纯白，并给菜单条各层补上不透明背景，避免任何透底 */
+.site-header.yya {
+    background: #ffffff !important;
+}
+
+.site-top .lower-cantiner,
+.site-top .lower,
+.site-top .lower nav {
+    background: #ffffff;
+}
+
 .site-top .lower nav ul#menu-new > li > a {
     white-space: nowrap;
 }

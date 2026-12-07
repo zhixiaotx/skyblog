@@ -56,6 +56,7 @@
 35. [头部菜单间距微调](#41-头部菜单间距微调)（正文编号 §41）
 36. [/nav/ 两个面板之间加互跳入口](#42-nav-两个面板之间加互跳入口)（正文编号 §42）
 37. [把「自动 Logo」版设为 /nav/ 默认页](#43-把自动-logo版设为-nav-默认页)（正文编号 §43）
+38. [头部导航条改为不透明纯色](#44-头部导航条改为不透明纯色)（正文编号 §44）
 
 ---
 
@@ -3085,6 +3086,70 @@ grep -o '<a class="nav-switch"[^>]*>[^<]*</a>' public/nav/*.html
 public/nav/index.html: <a class="nav-switch" href="cover.html">切换到「封面图」版 →</a>
 public/nav/cover.html: <a class="nav-switch" href="./">← 返回「自动 Logo」版</a>
 ```
+
+---
+
+## 44. 头部导航条改为不透明纯色
+
+### 44.1 症状
+
+页面往下滚、头部变成固定条之后，菜单栏不是纯白 —— 能隐约看到下面的卡片、封面图和文字透上来。
+
+### 44.2 根因：`.yya` 留了 5% 透明度
+
+```css
+.yya {
+    position: fixed;
+    left: 0;
+    background: rgba(255, 255, 255, .95);   /* ← 还有 5% 透明 */
+    box-shadow: 0 1px 40px -8px rgba(0,0,0,.5)
+}
+```
+
+`.95` 在纯白背景上看不出来，但页面上有封面图、彩色卡片时，透上来的那一点点就会让菜单文字发花。
+
+### 44.3 修法
+
+```css
+/* 头部固定导航条改为不透明纯色 */
+.site-header.yya {
+    background: #ffffff !important;
+}
+
+.site-top .lower-cantiner,
+.site-top .lower,
+.site-top .lower nav {
+    background: #ffffff;
+}
+```
+
+两层一起改的原因：
+
+- `.site-header.yya` 是整条头部的底
+- `.lower-cantiner / .lower / nav` 是菜单条本身，主题里这几层原本是透明的，
+  只改最外层在某些浏览器组合下仍会露出缝隙
+
+### 44.4 别改错了对象
+
+首页未滚动时的**透明 banner 是设计的一部分**，不要一起改：
+
+| 元素 | 期望效果 |
+| --- | --- |
+| `.headertop`（首页大图区） | 保持透明，图片满铺 |
+| `.site-header.yya`（滚动后的固定条） | 纯白不透明 ← 本次只改这个 |
+| `.site-footer` | 仍是 `rgba(255,255,255,.8)`，本次不动 |
+
+`grep` 一下会看到好几处 `rgba(255,255,255,.x)`，逐个确认选择器再动手，别一把梭。
+
+### 44.5 自检
+
+```bash
+npx hexo clean && npx hexo generate
+grep -n 'site-header.yya' public/css/style.css | tail -1
+# 末尾应能看到新增的 background: #ffffff !important
+```
+
+浏览器里滚动页面，菜单条应完全不透底。
 
 ---
 
