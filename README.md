@@ -58,6 +58,7 @@
 37. [把「自动 Logo」版设为 /nav/ 默认页](#43-把自动-logo版设为-nav-默认页)（正文编号 §43）
 38. [头部导航条改为不透明纯色](#44-头部导航条改为不透明纯色)（正文编号 §44）
 39. [图片目录 /img/aixmb/ 改名为 /img/pic/](#45-图片目录-imgaixmb-改名为-imgpic)（正文编号 §45）
+40. [清掉残留的 aixmb 命名](#46-清掉残留的-aixmb-命名脚本改名--路径-bug)（正文编号 §46）
 
 ---
 
@@ -2547,7 +2548,7 @@ grep -n 'lnk-home\|lnk-archives' public/404.html
 站内文章基本都来自 [AI星码](https://aixmb.com/)（WordPress 站点），对方持续更新，本地不能每次全量重抓 ——
 全量重抓会覆盖掉已经手工调过的正文、重复下载几百张图。
 
-`tools/import_aixmb.py` 做的是**增量**：只补本地没有的 id，已有文件一个字都不动。
+`tools/import_posts.py` 做的是**增量**：只补本地没有的 id，已有文件一个字都不动。
 
 ### 37.2 增量怎么判断
 
@@ -2584,19 +2585,19 @@ targets = [p for p in remote if str(p["id"]) not in local]
 
 ```bash
 # 只看差异，不写任何文件
-python tools/import_aixmb.py --dry-run
+python tools/import_posts.py --dry-run
 
 # 增量同步（默认：只补本地缺失的 id）
-python tools/import_aixmb.py
+python tools/import_posts.py
 
 # 只处理指定几篇
-python tools/import_aixmb.py --ids 1408 1372
+python tools/import_posts.py --ids 1408 1372
 
 # 强制重新生成（会覆盖本地手工改动，慎用）
-python tools/import_aixmb.py --ids 1408 --force
+python tools/import_posts.py --ids 1408 --force
 
 # 顺带刷新远端改过的文章（比对 front-matter 的 updated）
-python tools/import_aixmb.py --update
+python tools/import_posts.py --update
 ```
 
 ### 37.5 转换规则（与仓库现有 84 篇保持一致）
@@ -2644,7 +2645,7 @@ categories:
 
 ```bash
 # 1. 增量是否还有遗漏（应为 0）
-python tools/import_aixmb.py --dry-run
+python tools/import_posts.py --dry-run
 
 # 2. 全站图片引用是否都能对上文件
 python -c "
@@ -2652,7 +2653,7 @@ import glob, os, re
 bad = 0
 for p in glob.glob('source/_posts/[0-9]*.md'):
     for pid, name in re.findall(r'/img/aixmb/(\d+)/([^)\s\"\']+)', open(p, encoding='utf-8').read()):
-        if not os.path.exists(f'source/img/aixmb/{pid}/{name}'):
+        if not os.path.exists(f'source/img/pic/{pid}/{name}'):
             bad += 1
 print('broken refs:', bad)
 "
@@ -2747,7 +2748,7 @@ grep -c 'saukra_css' public/nav/index.html     # 期望 0
 
 # 2. 数据条数与封面路径
 grep -o '"c1":' public/nav/index.html | wc -l                  # 期望 92
-grep -o '\.\./img/aixmb/' public/nav/index.html | wc -l        # 期望 92
+grep -o '\.\./img/pic/' public/nav/index.html | wc -l        # 期望 92
 
 # 3. 菜单入口存在
 grep -o 'href="/skyblog/nav/"' public/index.html
@@ -3213,7 +3214,7 @@ grep -r "img/aixmb" public --include=*.html   # 应为 0
 顺带确认外链没被误伤：
 
 ```bash
-grep -c "aixmb\.com" tools/import_aixmb.py   # 仍应为 3
+grep -c "aixmb\.com" tools/import_posts.py   # 仍应为 3
 ```
 
 ### 45.5 为什么用 git mv 而不是改名后重新 add
@@ -3221,6 +3222,69 @@ grep -c "aixmb\.com" tools/import_aixmb.py   # 仍应为 3
 `git mv` 让 git 识别成 rename，`git log --follow <file>` 能跨改名追到历史。
 直接 `mv` 再 `git add -A` 在 git 眼里是「删除 455 个文件 + 新增 455 个文件」，
 历史就断在这里了。
+
+---
+
+## 46. 清掉残留的 aixmb 命名（脚本改名 + 路径 bug）
+
+### 46.1 上一轮漏掉的两处
+
+§45 只替换了文本里的 `img/aixmb` 字符串，但有两处**不含这个连续片段**，被漏掉了：
+
+| 位置 | 原内容 | 问题 |
+| --- | --- | --- |
+| `tools/import_aixmb.py` 脚本名 | 文件名带 aixmb | 命名与实际无关 |
+| 同文件 L45 | `os.path.join(ROOT, "source", "img", "aixmb")` | **真 bug**：下次跑脚本会往已删除的旧目录写图 |
+
+第二处尤其隐蔽 —— 路径是用 `os.path.join` 拼出来的，字符串里根本没有 `img/aixmb` 这个连续子串，所以全局替换扫不到。**批量替换永远要回头检查「拼接出来的路径」**。
+
+### 46.2 修法
+
+```bash
+git mv tools/import_aixmb.py tools/import_posts.py
+```
+
+```python
+# tools/import_posts.py
+IMG_DIR = os.path.join(ROOT, "source", "img", "pic")   # 原为 "aixmb"
+```
+
+```powershell
+python tools/import_posts.py              # 增量：只补缺失
+python tools/import_posts.py --dry-run    # 只看差异不写文件
+python tools/import_posts.py --ids 1408 1372
+python tools/import_posts.py --force --ids 1408
+```
+
+### 46.3 哪些 aixmb 必须保留
+
+清完之后还剩两类，**都不能动**：
+
+| 类型 | 例子 | 原因 |
+| --- | --- | --- |
+| 源站域名 | `BASE = "https://aixmb.com"`、`https://aixmb.com/1340.html` | 数据来源，改了脚本就抓不到 |
+| 第三方账号 / 域名 | `github.com/aixmbcom/IP-Carrier-Lookup`、`qrcode.aixmb.cn` | 文章正文里的客观事实 |
+
+还有一个中间地带：**历史章节里的旧路径描述**（§28 导入工具、§38 nav 面板里写的 `source/img/aixmb/...`）。
+这些是对当时操作的记录，保留原样，不跟着改 —— 但要知道它们已经过时了，当前有效路径一律是 `img/pic/`。
+
+判断标准：**能执行的（脚本、命令、自检代码）必须改；描述「当时做了什么」的历史记录可以留**。
+
+### 46.4 自检
+
+```bash
+python -m py_compile tools/import_posts.py       # 语法自检
+grep -c "import_aixmb" README.md                 # 应为 0
+ls tools/                                        # 应为 import_posts.py
+find . -path ./public -prune -o -name "img" -type d -print   # 不应出现 aixmb 目录
+```
+
+本次结果：脚本 `SYNTAX_OK`、两个文档 `import_aixmb` 均为 0、`public/img/aixmb` 不存在。
+
+### 46.5 教训
+
+批量替换只对**字面量**有效。凡是用 `os.path.join`、字符串拼接、模板变量拼出来的路径，
+一律要单独 grep 每个片段核对，否则就是「显示上全改完了，运行时还在写旧目录」。
 
 ---
 

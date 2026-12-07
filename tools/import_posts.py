@@ -20,10 +20,10 @@
 - 站点外链 golink 跳转（?golink=base64&nonce=xxx）还原成真实 URL
 
 用法：
-    python tools/import_aixmb.py              # 增量：只补缺失
-    python tools/import_aixmb.py --dry-run    # 只看差异不写文件
-    python tools/import_aixmb.py --ids 1408 1372
-    python tools/import_aixmb.py --force --ids 1408
+    python tools/import_posts.py              # 增量：只补缺失
+    python tools/import_posts.py --dry-run    # 只看差异不写文件
+    python tools/import_posts.py --ids 1408 1372
+    python tools/import_posts.py --force --ids 1408
 """
 
 import argparse
@@ -42,7 +42,7 @@ BASE = "https://aixmb.com"
 API = BASE + "/wp-json/wp/v2"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 POSTS_DIR = os.path.join(ROOT, "source", "_posts")
-IMG_DIR = os.path.join(ROOT, "source", "img", "aixmb")
+IMG_DIR = os.path.join(ROOT, "source", "img", "pic")
 
 SESSION = requests.Session()
 SESSION.headers.update({
