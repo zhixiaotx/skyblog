@@ -2065,17 +2065,34 @@
 <li><code>.lower</code> 再往左移动<strong>自身宽度的 50%</strong></li>
 </ul>
 <p>所以真正决定位置的是 <code>.lower</code> 的宽度。宽度由内容撑开时，这套逻辑天然自适应；<br>一旦加上 <code>min-width</code>，容器就被钉死了 —— 菜单项越多，这个值越碍事。</p>
-<h3 id="31-3-修法"><a href="#31-3-修法" class="headerlink" title="31.3 修法"></a>31.3 修法</h3><figure class="highlight css"><table><tr><td class="code"><pre><span class="line"><span class="comment">/* 头部菜单容器不再写死最小宽度（原来 min-width:758.4px） */</span></span><br><span class="line"><span class="selector-class">.site-top</span> <span class="selector-class">.lower-cantiner</span> &#123;</span><br><span class="line">    <span class="attribute">min-width</span>: <span class="number">0</span> <span class="meta">!important</span>;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="selector-class">.site-top</span> <span class="selector-class">.lower</span> &#123;</span><br><span class="line">    <span class="attribute">margin</span>: <span class="number">15px</span> <span class="number">0</span> <span class="number">0</span> <span class="number">0</span>;    <span class="comment">/* 原为 15px 0 0 10px，左边距会让整体偏右 */</span></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<h3 id="31-3-修法：容器铺满头部-flex-居中"><a href="#31-3-修法：容器铺满头部-flex-居中" class="headerlink" title="31.3 修法：容器铺满头部 + flex 居中"></a>31.3 修法：容器铺满头部 + flex 居中</h3><p>只删 <code>min-width</code> 不够 —— 菜单会停在偏右的地方，不在整条头部正中。两件事要一起做：</p>
+<figure class="highlight css"><table><tr><td class="code"><pre><span class="line"><span class="comment">/* 头部菜单容器不再写死最小宽度（原来 min-width:758.4px） */</span></span><br><span class="line"><span class="selector-class">.site-top</span> <span class="selector-class">.lower-cantiner</span> &#123;</span><br><span class="line">    <span class="attribute">left</span>: <span class="number">0</span> <span class="meta">!important</span>;      <span class="comment">/* 原来 left:50%，靠 -50% 反推中点 */</span></span><br><span class="line">    <span class="attribute">right</span>: <span class="number">0</span> <span class="meta">!important</span>;     <span class="comment">/* 左右撑满 =&gt; 容器宽度 = 整条头部 */</span></span><br><span class="line">    <span class="attribute">min-width</span>: <span class="number">0</span> <span class="meta">!important</span>; <span class="comment">/* 干掉 758.4px 硬下限 */</span></span><br><span class="line">    <span class="attribute">display</span>: flex;</span><br><span class="line">    <span class="attribute">justify-content</span>: center; <span class="comment">/* 菜单在这个满宽容器里居中 */</span></span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="selector-class">.site-top</span> <span class="selector-class">.lower</span> &#123;</span><br><span class="line">    <span class="attribute">position</span>: static <span class="meta">!important</span>;  <span class="comment">/* 取消 relative + left:-50% 位移 */</span></span><br><span class="line">    <span class="attribute">left</span>: auto <span class="meta">!important</span>;</span><br><span class="line">    <span class="attribute">display</span>: flex;</span><br><span class="line">    <span class="attribute">margin</span>: <span class="number">15px</span> <span class="number">0</span> <span class="number">0</span> <span class="number">0</span> <span class="meta">!important</span>; <span class="comment">/* 原为 15px 0 0 10px，左边距让整体右偏 */</span></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 
-<p>配合上一步的 <code>#menu-new { display:flex; flex-wrap:nowrap }</code>，三件事同时满足：</p>
-<ul>
-<li>宽度随内容，不再有 758.4px 下限</li>
-<li>菜单项永远一行</li>
-<li>水平居中依旧成立（靠 <code>left:50%</code> + <code>left:-50%</code>）</li>
-</ul>
-<h3 id="31-4-自检"><a href="#31-4-自检" class="headerlink" title="31.4 自检"></a>31.4 自检</h3><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">grep -n <span class="string">&#x27;lower-cantiner&#x27;</span> public/css/style.css</span><br><span class="line"><span class="comment"># 末尾（约 7886 行）应看到 min-width: 0 !important</span></span><br></pre></td></tr></table></figure>
+<p>对照一下思路的变化：</p>
+<table>
+<thead>
+<tr>
+<th>原来</th>
+<th>现在</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>left:50%</code> + <code>left:-50%</code>，用自身宽度反推中点</td>
+<td>容器 <code>left:0;right:0</code> 铺满头部，<code>flex</code> 居中</td>
+</tr>
+<tr>
+<td><code>min-width:758.4px</code> 兜底</td>
+<td>宽度随内容，无下限</td>
+</tr>
+<tr>
+<td>菜单项一多就换行</td>
+<td>配合 <code>#menu-new { flex-wrap:nowrap }</code> 永不换行</td>
+</tr>
+</tbody></table>
+<p><code>pointer-events</code> 不用动：容器仍是 <code>none</code>、<code>.lower</code> 仍是 <code>auto</code>，这条原有规则保留，点击照常。</p>
+<h3 id="31-4-自检"><a href="#31-4-自检" class="headerlink" title="31.4 自检"></a>31.4 自检</h3><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">grep -n <span class="string">&#x27;lower-cantiner&#x27;</span> public/css/style.css</span><br><span class="line"><span class="comment"># 末尾（约 7887 行）应看到 left / right / min-width / display:flex</span></span><br></pre></td></tr></table></figure>
 
-<p>浏览器里左右拖动窗口宽度：菜单应始终单行、居中，不会被挤成两行，也不会出现莫名的左右偏移。</p>
+<p>浏览器里量一下：菜单左右边界到页面左右边界的距离应大致相等；拖动窗口宽度时始终单行、始终居中。</p>
 <h3 id="31-5-小结"><a href="#31-5-小结" class="headerlink" title="31.5 小结"></a>31.5 小结</h3><ul>
 <li>看到「宽度被固定」先找 <code>min-width</code> &#x2F; <code>width</code> 这类硬编码值，而不是加媒体查询硬怼</li>
 <li>理解原有的居中手法再改，否则容易把 <code>left:50%</code> &#x2F; <code>left:-50%</code> 一起改坏</li>
