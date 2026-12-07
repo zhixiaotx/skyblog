@@ -7881,21 +7881,15 @@ td.hljs-ln-numbers {
     white-space: nowrap;
 }
 
-/* ===== 头部菜单容器不再写死最小宽度（原来 min-width:758.4px）=====
-   并让菜单整体在整条头部里水平居中：容器铺满头部宽度 -> flex 居中，
-   宽度随内容自适应，配合上面 #menu-new 的 nowrap，既居中也不换行 */
+/* ===== 头部菜单：保留主题原有的「left:50% + left:-50%」居中机制 =====
+   只去掉写死的 min-width 和左边距。
+   注意：不要把容器改成 left:0/right:0 + flex，那样菜单会脱离头部中点、
+   向左跑到 logo 上重叠。宽度自适应交给 min-width:0，不换行交给 #menu-new。 */
 .site-top .lower-cantiner {
-    left: 0 !important;
-    right: 0 !important;
     min-width: 0 !important;
-    display: flex;
-    justify-content: center;
 }
 
 .site-top .lower {
-    position: static !important;
-    left: auto !important;
-    display: flex;
     margin: 15px 0 0 0 !important;
 }
 

@@ -2103,6 +2103,9 @@
 <h2 id="第-32-步：头部菜单间距微调"><a href="#第-32-步：头部菜单间距微调" class="headerlink" title="第 32 步：头部菜单间距微调"></a>第 32 步：头部菜单间距微调</h2><h3 id="32-1-为什么现在敢调大"><a href="#32-1-为什么现在敢调大" class="headerlink" title="32.1 为什么现在敢调大"></a>32.1 为什么现在敢调大</h3><p>上一步把容器改成「铺满头部 + flex 居中」之后，菜单两侧有了充足余量，<br>所以项间距可以从 10px 放宽回接近原设计的 16px，而不用怕把「资源」挤到第二行。</p>
 <figure class="highlight css"><table><tr><td class="code"><pre><span class="line"><span class="selector-class">.site-top</span> <span class="selector-class">.lower</span> <span class="selector-tag">nav</span> <span class="selector-tag">ul</span><span class="selector-id">#menu-new</span> &gt; <span class="selector-tag">li</span> &#123;</span><br><span class="line">    <span class="attribute">float</span>: none;</span><br><span class="line">    <span class="attribute">flex</span>: <span class="number">0</span> <span class="number">0</span> auto;</span><br><span class="line">    <span class="attribute">margin</span>: <span class="number">0</span> <span class="number">16px</span>;   <span class="comment">/* 原 10px，放宽后更舒展 */</span></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 
+<blockquote>
+<p>🚨 <strong>别动容器的定位方式</strong>。曾试过把 <code>.lower-cantiner</code> 改成<br><code>left:0; right:0; display:flex; justify-content:center</code>，再让 <code>.lower</code> 变 <code>position:static</code>，<br>结果菜单脱离头部中点、向左跑到「Sky」logo 上重叠了。<br>Sakura 的 <code>left:50%</code> + <code>left:-50%</code> 才是可靠的居中手法 ——<br><strong>只去掉 <code>min-width</code> 和 <code>margin-left</code> 就够，定位相关的属性一个都别碰</strong>。</p>
+</blockquote>
 <h3 id="32-2-调间距只改一处"><a href="#32-2-调间距只改一处" class="headerlink" title="32.2 调间距只改一处"></a>32.2 调间距只改一处</h3><p>菜单的横向间距<strong>只由 <code>li</code> 的 <code>margin</code> 决定</strong>，不用动 <code>padding</code>，也不用 <code>gap</code>：</p>
 <table>
 <thead>
@@ -2254,7 +2257,7 @@
     <div class="ins-search-mask"></div>
     <div class="ins-search-container">
         <div class="ins-input-wrapper">
-            <input type="text" class="ins-search-input" placeholder="请输入关键词..."/>
+            <input type="text" class="ins-search-input" placeholder="Type something..."/>
             <span class="ins-close ins-selectable"><i class="fa fa-times-circle"></i></span>
         </div>
         <div class="ins-section-wrapper">
@@ -2266,10 +2269,10 @@
 (function (window) {
     var INSIGHT_CONFIG = {
         TRANSLATION: {
-            POSTS: '文章',
-            // PAGES: '页面',
-            CATEGORIES: '分类',
-            TAGS: '标签',
+            POSTS: 'Posts',
+            // PAGES: 'Pages',
+            CATEGORIES: 'Categories',
+            TAGS: 'Tags',
         },
         ROOT_URL: '/skyblog/',
         CONTENT_URL: '/skyblog/content.json',
