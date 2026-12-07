@@ -6,3 +6,7 @@ deploy_tmp/
 .DS_Store
 *.log
 .thumbs.db
+
+# Python
+__pycache__/
+*.pyc
