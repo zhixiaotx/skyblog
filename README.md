@@ -49,6 +49,7 @@
 28. [关于两篇文章改顶级路径 + 清单/留言板改占位页](#34-关于两篇文章改顶级路径--清单留言板改占位页)（正文编号 §34）
 29. [文章页作者信息空头像/空文字修复](#35-文章页作者信息空头像空文字修复)（正文编号 §35）
 30. [404 页链接不再写死 /skyblog/ 前缀](#36-404-页链接不再写死-skyblog-前缀)（正文编号 §36）
+31. [aixmb.com 数据增量同步](#37-aixmbcom-数据增量同步)（正文编号 §37）
 
 ---
 
@@ -2528,6 +2529,132 @@ grep -n 'lnk-home\|lnk-archives' public/404.html
 | `https://zhixiaotx.github.io/skyblog/xxx` | `/skyblog/archives/` |
 | `https://zhixiaotx.github.io/skyblog/a/b/c` | `/skyblog/archives/`（深层也不能算成 `/skyblog/a/`） |
 | `https://skyblog.rainsky.cc.cd/skyblog/archives/` | `/archives/`（地址自带 `/skyblog` 也要纠正） |
+
+---
+
+## 37. aixmb.com 数据增量同步
+
+### 37.1 为什么需要增量
+
+站内文章基本都来自 [AI星码](https://aixmb.com/)（WordPress 站点），对方持续更新，本地不能每次全量重抓 ——
+全量重抓会覆盖掉已经手工调过的正文、重复下载几百张图。
+
+`tools/import_aixmb.py` 做的是**增量**：只补本地没有的 id，已有文件一个字都不动。
+
+### 37.2 增量怎么判断
+
+远端用 WP REST API 拿全部文章 id，本地扫 `source/_posts/` 下所有 `{id}-标题.md` 的文件名前缀：
+
+```python
+local = {}
+for name in os.listdir(POSTS_DIR):
+    m = re.match(r"^(\d+)-", name)
+    if m:
+        local[m.group(1)] = name
+
+targets = [p for p in remote if str(p["id"]) not in local]
+```
+
+一条判断就够，因为**文件名里带了 WordPress 的 post id**，这是稳定不变的；标题改了也只是文件重命名，不产生重复导入。
+
+### 37.3 本轮同步结果（2026-12-05）
+
+```
+远端 88 篇    本地 84 篇    新增 4 篇
+```
+
+| id | 日期 | 标题 | 分类 | 配图 |
+| --- | --- | --- | --- | --- |
+| 1408 | 2026-12-05 | 🆓 又发现一个长期免费的域名！支持 IPv4、IPv6，NAS 和个人服务器都能用！ | 免费资源 | cover + 01.png |
+| 1372 | 2026-12-02 | 🔥 AI 如何自动化部署网站？不用买服务器！Cloudflare 零成本搭建私人笔记系统 | 网站搭建 | cover + 01.webp |
+| 1358 | 2026-12-01 | 🔥 不用买服务器！Cloudflare 免费搭建 USDT 收款系统，还能对接自己的发卡商城！ | 网站搭建 | cover + 01~04.webp |
+| 1351 | 2026-11-29 | 不想聊天记录被保存？这个开源加密聊天系统太有意思了！Cloudflare 免费部署 | 网站搭建 | cover + 01~02.webp |
+
+产物：文章从 84 → 88 篇，构建文件 693 → 713，全站图片引用 0 处失效。
+
+### 37.4 用法
+
+```bash
+# 只看差异，不写任何文件
+python tools/import_aixmb.py --dry-run
+
+# 增量同步（默认：只补本地缺失的 id）
+python tools/import_aixmb.py
+
+# 只处理指定几篇
+python tools/import_aixmb.py --ids 1408 1372
+
+# 强制重新生成（会覆盖本地手工改动，慎用）
+python tools/import_aixmb.py --ids 1408 --force
+
+# 顺带刷新远端改过的文章（比对 front-matter 的 updated）
+python tools/import_aixmb.py --update
+```
+
+### 37.5 转换规则（与仓库现有 84 篇保持一致）
+
+**文件命名**
+
+```
+source/_posts/{id}-{标题}.md        # 半角 <>:"/\|?* 清掉，全角符号和空格保留
+```
+
+**front-matter** 只保留五个键，和已有文章完全一致：
+
+```yaml
+---
+title: "标题原文"
+date: 2026-12-05 13:48:16        # WP 的 date，不加引号
+updated: 2026-12-05 19:46:55     # WP 的 modified
+photos:
+  - "/img/aixmb/1408/cover.webp"
+categories:
+  - "免费资源"
+---
+```
+
+不写 `tags` / `description` / `author` / `source_url` —— 老 84 篇都没有，保持一致。
+
+**图片**
+
+- 封面取 `featured_media` → `source/img/aixmb/{id}/cover.{ext}`
+- 正文图取 `data-src`（`src` 只是 `thumbnail-lg.svg` 占位）→ 按出现顺序 `01.{ext}` `02.{ext}` …
+- 扩展名沿用原图（png/jpg/webp 混用，不强行转换）
+- 已存在且非空的图片跳过，所以重复运行不会重复下载
+
+**正文清洗**
+
+| 处理 | 说明 |
+| --- | --- |
+| 删「视频讲解：/ YouTube：/ 哔哩哔哩：」 | 这三个 h2 在本地博客里没有意义，且是 `golink` 跳转 |
+| `golink` 还原 | `?golink=<base64>&nonce=xxx` 解码成真实地址，避免链到别人的跳转页 |
+| 图片 alt 统一 `Ai星码博客` | 与老文章一致 |
+| 内联 `on*` 属性清掉 | `onclick` 之类在静态站没用 |
+| 压掉 3+ 连续空行 | 转换后会多出空行 |
+
+### 37.6 自检
+
+```bash
+# 1. 增量是否还有遗漏（应为 0）
+python tools/import_aixmb.py --dry-run
+
+# 2. 全站图片引用是否都能对上文件
+python -c "
+import glob, os, re
+bad = 0
+for p in glob.glob('source/_posts/[0-9]*.md'):
+    for pid, name in re.findall(r'/img/aixmb/(\d+)/([^)\s\"\']+)', open(p, encoding='utf-8').read()):
+        if not os.path.exists(f'source/img/aixmb/{pid}/{name}'):
+            bad += 1
+print('broken refs:', bad)
+"
+
+# 3. 构建后页面数
+npx hexo clean && npx hexo generate
+ls public/2026/12/*/ | head
+```
+
+实测：`broken refs: 0`，构建 713 个文件，`2026/12` 下生成 01/02/05 三个日期目录。
 
 ---
 
