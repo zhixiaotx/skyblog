@@ -7862,3 +7862,22 @@ td.hljs-ln-numbers {
     bottom: 240px !important;
     z-index: 9000 !important;
 }
+
+/* ===== 桌面端顶部菜单：菜单项增加到 9 个后 float 布局会把最后一项挤到第二行 =====
+   改用 flex 强制单行，同时收窄项间距，保证「首页…关于」始终在同一行 */
+.site-top .lower nav ul#menu-new {
+    display: flex;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+}
+
+.site-top .lower nav ul#menu-new > li {
+    float: none;
+    flex: 0 0 auto;
+    margin: 0 10px;
+}
+
+.site-top .lower nav ul#menu-new > li > a {
+    white-space: nowrap;
+}
+

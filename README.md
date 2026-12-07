@@ -51,6 +51,7 @@
 30. [404 页链接不再写死 /skyblog/ 前缀](#36-404-页链接不再写死-skyblog-前缀)（正文编号 §36）
 31. [aixmb.com 数据增量同步](#37-aixmbcom-数据增量同步)（正文编号 §37）
 32. [资源导航面板挂到 /nav/](#38-资源导航面板挂到-nav)（正文编号 §38）
+33. [顶部菜单 9 项保持单行](#39-顶部菜单-9-项保持单行)（正文编号 §39）
 
 ---
 
@@ -2747,6 +2748,95 @@ grep -o 'href="/skyblog/nav/"' public/index.html
 ```
 
 浏览器实测：`/nav/` 页脚显示「共 92 篇资源」，首屏 4 张卡片是 dynv6 / EdgeEver / HashPay / NodeCrypt，封面图正常加载，控制台无报错。
+
+---
+
+## 39. 顶部菜单 9 项保持单行
+
+### 39.1 症状
+
+加完「资源」菜单项后，桌面端顶部导航的第二行单独掉出来一个「资源」：
+
+```
+🏠 首页   🗄 归档   🏷 标签   📁 分类   📋 清单   ✏ 留言板   🔗 友人帐   ♥ 关于
+📊 资源
+```
+
+### 39.2 原因：菜单其实是 float 布局，不是 flex
+
+Sakura 的菜单模板是：
+
+```ejs
+<nav class="mobile-fit-control hide">
+  <ul id="menu-new" class="menu">
+```
+
+注意 `nav` 的 class 是 `mobile-fit-control`，**不是** `navbar`。而主题 CSS 里那条「不换行」的规则写的是：
+
+```css
+.site-top .lower nav.navbar ul { display:flex; flex-wrap:nowrap; white-space:nowrap }
+```
+
+选择器匹配不上，于是实际生效的是更早的一条：
+
+```css
+.site-top ul { display:inline-block }
+.site-top ul li { float:left; margin:0 15px }
+```
+
+`float:left` 的盒子排满是会**自动换到下一行**的。8 项刚好塞下，第 9 项就被挤下去了。
+
+### 39.3 修法：只针对 `#menu-new` 强制 flex 单行
+
+```css
+/* 桌面端顶部菜单：菜单项增加到 9 个后 float 布局会把最后一项挤到第二行 */
+.site-top .lower nav ul#menu-new {
+    display: flex;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+}
+
+.site-top .lower nav ul#menu-new > li {
+    float: none;
+    flex: 0 0 auto;
+    margin: 0 10px;
+}
+
+.site-top .lower nav ul#menu-new > li > a {
+    white-space: nowrap;
+}
+```
+
+三个要点：
+
+1. **用 id 不用 class**。移动端抽屉菜单是 `ul#menu-new-1`（`mheader.ejs`），只管 `#menu-new` 就不会把抽屉也改成横向。
+2. **`li` 要 `float:none`**。父级变 flex 后，子项残留的 `float` 在某些浏览器里仍会参与布局，显式清掉更稳。
+3. **顺带把 `margin` 从 15px 收到 10px**。9 项总共省下约 90px 横向空间，不至于顶到搜索框。
+
+`flex-wrap:nowrap` 是硬性不换行，哪怕窗口再窄也不会掉行（极端窄的情况下会被裁切，但那时已经切到移动端布局了）。
+
+### 39.4 自检
+
+```bash
+npx hexo clean && npx hexo generate
+grep -n 'menu-new' public/css/style.css        # 应能看到 3 条规则
+
+# 浏览器控制台：9 项 offsetTop 应全部相同
+# [...document.querySelectorAll('#menu-new > li')].map(li => li.offsetTop)
+```
+
+> ⚠️ 本地用 `python -m http.server` 起 `public/` 验证时，页面引用的是 `/skyblog/css/style.css`，
+> 而服务器根目录是 `public/`，会全部 404 导致整页无样式、菜单看起来是竖排的。
+> 要么把 `public/` 挂到 `/skyblog/` 路径下再测，要么直接看线上。
+
+### 39.5 补充：桌面端 / 移动端是两套菜单
+
+| 断点 | 容器 | 布局 |
+| --- | --- | --- |
+| > 1200px | `ul#menu-new`（`header.ejs`，`.navbar` 里） | 顶部横向一行 |
+| ≤ 1200px | `ul#menu-new-1`（`mheader.ejs`，`#mo-nav` 抽屉） | 纵向列表 |
+
+所以要改顶部菜单的排版，认准 `#menu-new`；改抽屉要认 `#menu-new-1`，两边互不影响。
 
 ---
 
