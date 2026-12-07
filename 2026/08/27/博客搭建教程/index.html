@@ -488,6 +488,7 @@
 <li><a href="#%E7%AC%AC-30-%E6%AD%A5%E9%A1%B6%E9%83%A8%E8%8F%9C%E5%8D%95%E5%8A%A0%E5%88%B0-9-%E9%A1%B9%E5%90%8E%E4%B8%8D%E6%8E%89%E8%A1%8C">第 30 步：顶部菜单加到 9 项后不掉行</a></li>
 <li><a href="#%E7%AC%AC-31-%E6%AD%A5%E5%A4%B4%E9%83%A8%E8%8F%9C%E5%8D%95%E5%8E%BB%E6%8E%89%E5%86%99%E6%AD%BB%E7%9A%84%E6%B0%B4%E5%B9%B3%E5%AE%BD%E5%BA%A6">第 31 步：头部菜单去掉写死的水平宽度</a></li>
 <li><a href="#%E7%AC%AC-32-%E6%AD%A5%E5%A4%B4%E9%83%A8%E8%8F%9C%E5%8D%95%E9%97%B4%E8%B7%9D%E5%BE%AE%E8%B0%83">第 32 步：头部菜单间距微调</a></li>
+<li><a href="#%E7%AC%AC-33-%E6%AD%A5nav-%E4%B8%A4%E4%B8%AA%E9%9D%A2%E6%9D%BF%E4%B9%8B%E9%97%B4%E5%8A%A0%E4%BA%92%E8%B7%B3%E5%85%A5%E5%8F%A3">第 33 步：&#x2F;nav&#x2F; 两个面板之间加互跳入口</a></li>
 <li><a href="#%E9%99%84%E5%BD%95-a%E5%91%BD%E4%BB%A4%E9%80%9F%E6%9F%A5">附录 A：命令速查</a></li>
 <li><a href="#%E9%99%84%E5%BD%95-b%E8%A1%80%E6%B3%AA%E9%81%BF%E5%9D%91%E6%B8%85%E5%8D%95">附录 B：血泪避坑清单</a></li>
 </ul>
@@ -2165,6 +2166,48 @@
 <li>估算上限用「项数 × 单项宽度」手算一遍，比反复试错快</li>
 </ul>
 <hr>
+<h2 id="第-33-步：-nav-两个面板之间加互跳入口"><a href="#第-33-步：-nav-两个面板之间加互跳入口" class="headerlink" title="第 33 步：&#x2F;nav&#x2F; 两个面板之间加互跳入口"></a>第 33 步：&#x2F;nav&#x2F; 两个面板之间加互跳入口</h2><h3 id="33-1-一个目录其实装着两个页面"><a href="#33-1-一个目录其实装着两个页面" class="headerlink" title="33.1 一个目录其实装着两个页面"></a>33.1 一个目录其实装着两个页面</h3><p><code>source/nav/</code> 下有两个独立 HTML：</p>
+<table>
+<thead>
+<tr>
+<th>文件</th>
+<th>生成后的地址</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>index.html</code></td>
+<td><code>/nav/</code></td>
+</tr>
+<tr>
+<td><code>auto-logo.html</code></td>
+<td><code>/nav/auto-logo.html</code></td>
+</tr>
+</tbody></table>
+<p>第二个文件一直是存在的、访问也是 200，但页面上<strong>没有任何入口</strong> ——<br>从首页菜单点「资源」进来只能看到第一个面板，另一个等于被藏起来了。</p>
+<p>这类「页面在，但用户找不到」的问题，排查顺序是：<br>先确认文件真的生成了（<code>ls public/nav/</code>），再确认线上可达（curl 看状态码），<br>最后才看入口 —— 前两步都正常的话，问题一定在导航上。</p>
+<h3 id="33-2-修法：header-里各加一个胶囊按钮"><a href="#33-2-修法：header-里各加一个胶囊按钮" class="headerlink" title="33.2 修法：header 里各加一个胶囊按钮"></a>33.2 修法：header 里各加一个胶囊按钮</h3><p><code>index.html</code>（封面图版）：</p>
+<figure class="highlight html"><table><tr><td class="code"><pre><span class="line"><span class="tag">&lt;<span class="name">h1</span>&gt;</span>技术资源导航<span class="tag">&lt;/<span class="name">h1</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;<span class="name">p</span> <span class="attr">id</span>=<span class="string">&quot;sub&quot;</span>&gt;</span><span class="tag">&lt;/<span class="name">p</span>&gt;</span></span><br><span class="line"><span class="tag">&lt;<span class="name">a</span> <span class="attr">class</span>=<span class="string">&quot;nav-switch&quot;</span> <span class="attr">href</span>=<span class="string">&quot;auto-logo.html&quot;</span>&gt;</span>切换到「自动 Logo」版 →<span class="tag">&lt;/<span class="name">a</span>&gt;</span></span><br></pre></td></tr></table></figure>
+
+<p><code>auto-logo.html</code>（自动 Logo 版）：</p>
+<figure class="highlight html"><table><tr><td class="code"><pre><span class="line"><span class="tag">&lt;<span class="name">a</span> <span class="attr">class</span>=<span class="string">&quot;nav-switch&quot;</span> <span class="attr">href</span>=<span class="string">&quot;./&quot;</span>&gt;</span>← 返回「封面图」版<span class="tag">&lt;/<span class="name">a</span>&gt;</span></span><br></pre></td></tr></table></figure>
+
+<p>样式两页保持一致：</p>
+<figure class="highlight css"><table><tr><td class="code"><pre><span class="line"><span class="selector-class">.nav-switch</span>&#123;<span class="attribute">display</span>:inline-block;<span class="attribute">margin-top</span>:<span class="number">5px</span>;<span class="attribute">font-size</span>:<span class="number">12px</span>;<span class="attribute">line-height</span>:<span class="number">1.6</span>;</span><br><span class="line">  <span class="attribute">color</span>:<span class="number">#0a84ff</span>;<span class="attribute">text-decoration</span>:none;<span class="attribute">border</span>:<span class="number">1px</span> solid <span class="built_in">rgba</span>(<span class="number">10</span>,<span class="number">132</span>,<span class="number">255</span>,.<span class="number">35</span>);</span><br><span class="line">  <span class="attribute">border-radius</span>:<span class="number">999px</span>;<span class="attribute">padding</span>:<span class="number">1px</span> <span class="number">10px</span>;<span class="attribute">white-space</span>:nowrap;<span class="attribute">transition</span>:.<span class="number">2s</span>&#125;</span><br><span class="line"><span class="selector-class">.nav-switch</span><span class="selector-pseudo">:hover</span>&#123;<span class="attribute">background</span>:<span class="built_in">rgba</span>(<span class="number">10</span>,<span class="number">132</span>,<span class="number">255</span>,.<span class="number">1</span>);<span class="attribute">border-color</span>:<span class="built_in">rgba</span>(<span class="number">10</span>,<span class="number">132</span>,<span class="number">255</span>,.<span class="number">6</span>)&#125;</span><br></pre></td></tr></table></figure>
+
+<h3 id="33-3-链接为什么必须用相对路径"><a href="#33-3-链接为什么必须用相对路径" class="headerlink" title="33.3 链接为什么必须用相对路径"></a>33.3 链接为什么必须用相对路径</h3><ul>
+<li><code>auto-logo.html</code> —— 同目录文件，直接写文件名</li>
+<li><code>./</code> —— 回到 <code>/nav/</code>，服务器按目录索引取 <code>index.html</code></li>
+</ul>
+<p><strong>千万别写 <code>/nav/auto-logo.html</code></strong>。子目录部署时真实地址是 <code>/skyblog/nav/auto-logo.html</code>，<br>绝对路径会丢前缀直接 404；而自定义域名根目录部署时又需要不带前缀。<br>相对路径两种部署都成立。</p>
+<h3 id="33-4-自检"><a href="#33-4-自检" class="headerlink" title="33.4 自检"></a>33.4 自检</h3><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">npx hexo clean &amp;&amp; npx hexo generate</span><br><span class="line">grep -o <span class="string">&#x27;&lt;a class=&quot;nav-switch&quot;[^&gt;]*&gt;[^&lt;]*&lt;/a&gt;&#x27;</span> public/nav/index.html public/nav/auto-logo.html</span><br></pre></td></tr></table></figure>
+
+<p>应分别输出指向 <code>auto-logo.html</code> 和 <code>./</code> 的两条。</p>
+<h3 id="33-5-小结"><a href="#33-5-小结" class="headerlink" title="33.5 小结"></a>33.5 小结</h3><ul>
+<li>「新页面打不开 &#x2F; 找不到」先分清是<strong>没生成</strong>、<strong>不可达</strong>还是<strong>没入口</strong>，三类问题修法完全不同</li>
+<li>同目录多页面互跳，用相对路径，完全不用关心站点部署在根目录还是子目录</li>
+<li>一个目录多页面时，记得给彼此留个入口，否则用户永远只能看到默认那个</li>
+</ul>
+<hr>
 <p><strong>恭喜读到这里！</strong> 现在你已经能从零搭起并上线一个 Hexo + Sakura 博客了。<br>剩下就是多写、多改、多看 <code>npx hexo server</code> 的实时预览。<br>有问题就回看本教程的排错表，或者到 <a target="_blank" rel="noopener" href="https://hexo.io/zh-cn/docs/">Hexo 文档</a> 查。</p>
 
         </div>
@@ -2214,15 +2257,15 @@
           
             <div class="post-nepre half next">
           
-            <a href="/skyblog/2026/08/27/GitHub%E4%BB%8E%E5%85%A5%E9%97%A8%E5%88%B0%E7%B2%BE%E9%80%9A/" rel="next">
+            <a href="/skyblog/2026/08/27/%E5%85%B3%E4%BA%8E-GitHub-%E7%9A%84%E4%B8%80%E4%BA%9B%E4%BA%8B%E6%83%85/" rel="next">
               <div class="background">
-                <img class="lazyload" src="https://cdn.jsdelivr.net/gh/honjun/cdn@1.6/img/loader/orange.progress-bar-stripe-loader.svg" data-src="/skyblog/img/wallpaper/city-night.webp" style="width: 100%; height: 100%; object-fit: cover; pointer-events: none;" onerror="imgError(this,3)">
+                <img class="lazyload" src="https://cdn.jsdelivr.net/gh/honjun/cdn@1.6/img/loader/orange.progress-bar-stripe-loader.svg" data-src="/skyblog/img/wallpaper/bookshelf.webp" style="width: 100%; height: 100%; object-fit: cover; pointer-events: none;" onerror="imgError(this,3)">
               </div>
               <span class="label">
               Next Post</span>
               <div class="info">
                 <h3>
-                GitHub从入门到精通</h3>
+                关于-GitHub-的一些事情</h3>
                 <hr>
               </div>
             </a>
