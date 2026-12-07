@@ -485,6 +485,7 @@
 <li><a href="#%E7%AC%AC-27-%E6%AD%A5404-%E9%A1%B5%E9%93%BE%E6%8E%A5%E4%B8%8D%E5%86%8D%E5%86%99%E6%AD%BB-skyblog-%E5%89%8D%E7%BC%80">第 27 步：404 页链接不再写死 &#x2F;skyblog&#x2F; 前缀</a></li>
 <li><a href="#%E7%AC%AC-28-%E6%AD%A5%E4%BB%8E-wordpress-%E7%AB%99%E7%82%B9%E5%A2%9E%E9%87%8F%E5%90%8C%E6%AD%A5%E6%96%87%E7%AB%A0">第 28 步：从 WordPress 站点增量同步文章</a></li>
 <li><a href="#%E7%AC%AC-29-%E6%AD%A5%E6%8A%8A%E7%8B%AC%E7%AB%8B-html-%E5%8D%95%E9%A1%B5%E6%8C%82%E5%88%B0-nav">第 29 步：把独立 HTML 单页挂到 &#x2F;nav&#x2F;</a></li>
+<li><a href="#%E7%AC%AC-30-%E6%AD%A5%E9%A1%B6%E9%83%A8%E8%8F%9C%E5%8D%95%E5%8A%A0%E5%88%B0-9-%E9%A1%B9%E5%90%8E%E4%B8%8D%E6%8E%89%E8%A1%8C">第 30 步：顶部菜单加到 9 项后不掉行</a></li>
 <li><a href="#%E9%99%84%E5%BD%95-a%E5%91%BD%E4%BB%A4%E9%80%9F%E6%9F%A5">附录 A：命令速查</a></li>
 <li><a href="#%E9%99%84%E5%BD%95-b%E8%A1%80%E6%B3%AA%E9%81%BF%E5%9D%91%E6%B8%85%E5%8D%95">附录 B：血泪避坑清单</a></li>
 </ul>
@@ -1989,6 +1990,68 @@
 <li>页面数据是独立维护的，文章更新 ≠ 面板更新，两边都要动</li>
 </ul>
 <hr>
+<h2 id="第-30-步：顶部菜单加到-9-项后不掉行"><a href="#第-30-步：顶部菜单加到-9-项后不掉行" class="headerlink" title="第 30 步：顶部菜单加到 9 项后不掉行"></a>第 30 步：顶部菜单加到 9 项后不掉行</h2><h3 id="30-1-症状"><a href="#30-1-症状" class="headerlink" title="30.1 症状"></a>30.1 症状</h3><p>菜单从 8 项加到 9 项（新增「资源」）后，桌面端顶部导航变成两行，第二行孤零零一个「资源」：</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">🏠 首页   🗄 归档   🏷 标签   📁 分类   📋 清单   ✏ 留言板   🔗 友人帐   ♥ 关于</span><br><span class="line">📊 资源</span><br></pre></td></tr></table></figure>
+
+<h3 id="30-2-先看清菜单到底是-flex-还是-float"><a href="#30-2-先看清菜单到底是-flex-还是-float" class="headerlink" title="30.2 先看清菜单到底是 flex 还是 float"></a>30.2 先看清菜单到底是 flex 还是 float</h3><p>打开 <code>themes/sakura/layout/_partial/header.ejs</code>，菜单是这样渲染的：</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">&lt;nav class=&quot;mobile-fit-control hide&quot;&gt;</span><br><span class="line">  &lt;ul id=&quot;menu-new&quot; class=&quot;menu&quot;&gt;</span><br></pre></td></tr></table></figure>
+
+<p>记住这个细节：<code>nav</code> 的 class 是 <code>mobile-fit-control</code>，<strong>不是</strong> <code>navbar</code>。</p>
+<p>再看主题 CSS，那条「不换行」的规则写的是：</p>
+<figure class="highlight css"><table><tr><td class="code"><pre><span class="line"><span class="selector-class">.site-top</span> <span class="selector-class">.lower</span> <span class="selector-tag">nav</span><span class="selector-class">.navbar</span> <span class="selector-tag">ul</span> &#123;</span><br><span class="line">    <span class="attribute">display</span>: flex;</span><br><span class="line">    <span class="attribute">flex-wrap</span>: nowrap;</span><br><span class="line">    <span class="attribute">white-space</span>: nowrap</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>选择器要 <code>nav.navbar</code>，而实际元素没有这个 class，<strong>规则从来没生效过</strong>。<br>真正起作用的是更早的这两条：</p>
+<figure class="highlight css"><table><tr><td class="code"><pre><span class="line"><span class="selector-class">.site-top</span> <span class="selector-tag">ul</span> &#123; <span class="attribute">display</span>:inline-block &#125;</span><br><span class="line"><span class="selector-class">.site-top</span> <span class="selector-tag">ul</span> <span class="selector-tag">li</span> &#123; <span class="attribute">float</span><span class="selector-pseudo">:left</span>; <span class="attribute">margin</span>:<span class="number">0</span> <span class="number">15px</span> &#125;</span><br></pre></td></tr></table></figure>
+
+<p><code>float:left</code> 是<strong>按行排布、排满自动换行</strong>的。8 项刚好塞下，第 9 项就被挤到下一行。</p>
+<blockquote>
+<p>💡 排查经验：CSS 不生效的第一嫌疑永远是<strong>选择器压根没匹配上</strong>。<br>在 DevTools 里选中元素看 Computed，如果那条 flex 规则是灰的&#x2F;不存在，就是这个原因。</p>
+</blockquote>
+<h3 id="30-3-修法"><a href="#30-3-修法" class="headerlink" title="30.3 修法"></a>30.3 修法</h3><figure class="highlight css"><table><tr><td class="code"><pre><span class="line"><span class="comment">/* 桌面端顶部菜单：菜单项增加到 9 个后 float 布局会把最后一项挤到第二行 */</span></span><br><span class="line"><span class="selector-class">.site-top</span> <span class="selector-class">.lower</span> <span class="selector-tag">nav</span> <span class="selector-tag">ul</span><span class="selector-id">#menu-new</span> &#123;</span><br><span class="line">    <span class="attribute">display</span>: flex;</span><br><span class="line">    <span class="attribute">flex-wrap</span>: nowrap;</span><br><span class="line">    <span class="attribute">white-space</span>: nowrap;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="selector-class">.site-top</span> <span class="selector-class">.lower</span> <span class="selector-tag">nav</span> <span class="selector-tag">ul</span><span class="selector-id">#menu-new</span> &gt; <span class="selector-tag">li</span> &#123;</span><br><span class="line">    <span class="attribute">float</span>: none;</span><br><span class="line">    <span class="attribute">flex</span>: <span class="number">0</span> <span class="number">0</span> auto;</span><br><span class="line">    <span class="attribute">margin</span>: <span class="number">0</span> <span class="number">10px</span>;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="selector-class">.site-top</span> <span class="selector-class">.lower</span> <span class="selector-tag">nav</span> <span class="selector-tag">ul</span><span class="selector-id">#menu-new</span> &gt; <span class="selector-tag">li</span> &gt; <span class="selector-tag">a</span> &#123;</span><br><span class="line">    <span class="attribute">white-space</span>: nowrap;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>三个要点：</p>
+<ol>
+<li><strong>用 id <code>#menu-new</code>，不要用 class</strong>。移动端抽屉是 <code>ul#menu-new-1</code>（<code>mheader.ejs</code>），只针对 <code>#menu-new</code> 才不会把抽屉也改成横排。</li>
+<li><strong><code>li</code> 显式 <code>float:none</code></strong>。父级改成 flex 后，残留的 <code>float</code> 行为容易踩坑，清掉更稳。</li>
+<li><strong><code>margin</code> 从 15px 收到 10px</strong>。9 项一共省约 90px，避免顶到右侧搜索框。</li>
+</ol>
+<p><code>flex-wrap:nowrap</code> 是强制不换行 —— 窗口再窄也不会掉行（极端窄时已经切到移动端布局了）。</p>
+<h3 id="30-4-自检"><a href="#30-4-自检" class="headerlink" title="30.4 自检"></a>30.4 自检</h3><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">npx hexo clean &amp;&amp; npx hexo generate</span><br><span class="line">grep -n <span class="string">&#x27;menu-new&#x27;</span> public/css/style.css     <span class="comment"># 应看到 3 条规则</span></span><br></pre></td></tr></table></figure>
+
+<p>浏览器控制台一行验证：</p>
+<figure class="highlight js"><table><tr><td class="code"><pre><span class="line">[...<span class="variable language_">document</span>.<span class="title function_">querySelectorAll</span>(<span class="string">&#x27;#menu-new &gt; li&#x27;</span>)].<span class="title function_">map</span>(<span class="function"><span class="params">li</span> =&gt;</span> li.<span class="property">offsetTop</span>)</span><br></pre></td></tr></table></figure>
+
+<p>9 个数字全部相同 &#x3D; 在同一行。</p>
+<blockquote>
+<p>🚨 本地验证的坑：用 <code>python -m http.server</code> 直接起 <code>public/</code> 时，页面里引用的是<br><code>/skyblog/css/style.css</code>，而服务器根目录就是 <code>public/</code>，样式全部 404 ——<br>页面会变成纯文本、菜单看起来是竖排。要在本地模拟，得把 <code>public/</code> 挂到 <code>/skyblog/</code> 路径下，<br>否则会白折腾半天。</p>
+</blockquote>
+<h3 id="30-5-桌面端和移动端是两套菜单"><a href="#30-5-桌面端和移动端是两套菜单" class="headerlink" title="30.5 桌面端和移动端是两套菜单"></a>30.5 桌面端和移动端是两套菜单</h3><table>
+<thead>
+<tr>
+<th>断点</th>
+<th>容器</th>
+<th>布局</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>&gt; 1200px</td>
+<td><code>ul#menu-new</code>（<code>header.ejs</code>）</td>
+<td>顶部横向一行</td>
+</tr>
+<tr>
+<td>≤ 1200px</td>
+<td><code>ul#menu-new-1</code>（<code>mheader.ejs</code>，<code>#mo-nav</code> 抽屉）</td>
+<td>纵向列表</td>
+</tr>
+</tbody></table>
+<p>改顶部排版认准 <code>#menu-new</code>，改抽屉认 <code>#menu-new-1</code>，两边互不影响。<br>同理改头像、页脚署名这类东西时，也要确认改的是哪一套 —— 第 23 步统一移动端页脚就是踩过这个。</p>
+<h3 id="30-6-小结"><a href="#30-6-小结" class="headerlink" title="30.6 小结"></a>30.6 小结</h3><ul>
+<li>CSS 不生效先查<strong>选择器是否匹配</strong>，别急着加 <code>!important</code></li>
+<li><code>float</code> 布局排满会换行，<code>flex + nowrap</code> 才是真正的「永远一行」</li>
+<li>加菜单项导致换行时，优先收窄间距 + 换 flex，而不是删菜单</li>
+<li>本地预览要模拟部署前缀（<code>/skyblog/</code>），否则 CSS&#x2F;JS 全 404，看到的都是假象</li>
+</ul>
+<hr>
 <p><strong>恭喜读到这里！</strong> 现在你已经能从零搭起并上线一个 Hexo + Sakura 博客了。<br>剩下就是多写、多改、多看 <code>npx hexo server</code> 的实时预览。<br>有问题就回看本教程的排错表，或者到 <a target="_blank" rel="noopener" href="https://hexo.io/zh-cn/docs/">Hexo 文档</a> 查。</p>
 
         </div>
@@ -2081,7 +2144,7 @@
     <div class="ins-search-mask"></div>
     <div class="ins-search-container">
         <div class="ins-input-wrapper">
-            <input type="text" class="ins-search-input" placeholder="Type something..."/>
+            <input type="text" class="ins-search-input" placeholder="请输入关键词..."/>
             <span class="ins-close ins-selectable"><i class="fa fa-times-circle"></i></span>
         </div>
         <div class="ins-section-wrapper">
@@ -2093,10 +2156,10 @@
 (function (window) {
     var INSIGHT_CONFIG = {
         TRANSLATION: {
-            POSTS: 'Posts',
-            // PAGES: 'Pages',
-            CATEGORIES: 'Categories',
-            TAGS: 'Tags',
+            POSTS: '文章',
+            // PAGES: '页面',
+            CATEGORIES: '分类',
+            TAGS: '标签',
         },
         ROOT_URL: '/skyblog/',
         CONTENT_URL: '/skyblog/content.json',
