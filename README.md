@@ -2871,33 +2871,47 @@ Sakura 用的是「绝对定位找中点 + 反向位移一半」的老技巧：
 
 所以只要 `.lower` 的宽度由内容决定，这套居中就成立 —— `min-width` 只是历史遗留的兜底，菜单变多以后反而成了枷锁。
 
-### 40.3 修法
+### 40.3 修法：容器铺满头部 + flex 居中
+
+只去掉 `min-width` 还不够 —— 菜单会停在偏右的位置，不在整条头部正中。要两件事一起做：
 
 ```css
 /* 头部菜单容器不再写死最小宽度（原来 min-width:758.4px） */
 .site-top .lower-cantiner {
-    min-width: 0 !important;
+    left: 0 !important;      /* 原来是 left:50%，定位到中点后靠 -50% 回退 */
+    right: 0 !important;     /* 左右都撑满 => 容器宽度 = 整条头部宽度 */
+    min-width: 0 !important; /* 干掉 758.4px 硬下限 */
+    display: flex;
+    justify-content: center; /* 菜单在这个满宽容器里居中 */
 }
 
 .site-top .lower {
-    margin: 15px 0 0 0;    /* 原为 15px 0 0 10px，左边距会造成偏移 */
+    position: static !important;  /* 取消原来的 relative + left:-50% 位移 */
+    left: auto !important;
+    display: flex;
+    margin: 15px 0 0 0 !important; /* 原为 15px 0 0 10px，左边距会让整体右偏 */
 }
 ```
 
-配合上一节的 `#menu-new { display:flex; flex-wrap:nowrap }`，效果是：
+为什么这样改：
 
-- 容器宽度随内容走，不再有 758.4px 的下限
-- 菜单项始终一行（`nowrap` 兜底）
-- 左右居中仍然成立（靠 `left:50%` + `left:-50%`）
+| 原来 | 现在 |
+| --- | --- |
+| `left:50%` + `left:-50%` 靠自身宽度反推中点 | 容器 `left:0;right:0` 铺满头部，`flex` + `justify-content:center` 直接居中 |
+| `min-width:758.4px` 兜底 | 宽度随内容，无下限 |
+| 菜单项多到放不下就换行 | 配合 `#menu-new { flex-wrap:nowrap }` 永不换行 |
+
+`pointer-events` 不用动：容器仍是 `none`、`.lower` 仍是 `auto`，两条原有规则保留，点击不受影响。
 
 ### 40.4 自检
 
 ```bash
 grep -n 'lower-cantiner' public/css/style.css
-# 末尾（约 7886 行）应看到 min-width: 0 !important
+# 末尾（约 7887 行）应看到 left/right/min-width/display:flex 四条
 ```
 
-浏览器里拖动窗口宽度，菜单应始终单行、居中，不会被挤成两行也不会出现莫名其妙的左右偏移。
+浏览器里验证：菜单左右边界到页面左右边界的距离应大致相等（红框居中于整个头部），
+拖动窗口宽度时始终单行、始终居中，不出现左右偏移。
 
 ---
 
