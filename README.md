@@ -50,6 +50,7 @@
 29. [文章页作者信息空头像/空文字修复](#35-文章页作者信息空头像空文字修复)（正文编号 §35）
 30. [404 页链接不再写死 /skyblog/ 前缀](#36-404-页链接不再写死-skyblog-前缀)（正文编号 §36）
 31. [aixmb.com 数据增量同步](#37-aixmbcom-数据增量同步)（正文编号 §37）
+32. [资源导航面板挂到 /nav/](#38-资源导航面板挂到-nav)（正文编号 §38）
 
 ---
 
@@ -2655,6 +2656,97 @@ ls public/2026/12/*/ | head
 ```
 
 实测：`broken refs: 0`，构建 713 个文件，`2026/12` 下生成 01/02/05 三个日期目录。
+
+---
+
+## 38. 资源导航面板挂到 `/nav/`
+
+### 38.1 两个文件
+
+`资源导航面板.html` 与 `资源导航面板_自动Logo.html` 是两份自包含的单页应用（HTML + CSS + JS + 数据全在一个文件里），
+分别对应：
+
+| 源文件 | 落地位置 | 差异 |
+| --- | --- | --- |
+| `资源导航面板.html` | `source/nav/index.html` → `/nav/` | 每条数据带 `cover` 字段，用文章封面当缩略图 |
+| `资源导航面板_自动Logo.html` | `source/nav/auto-logo.html` → `/nav/auto-logo.html` | 不带 `cover`，靠脚本按域名自动抓站点 logo |
+
+数据结构是页面内的一行 `const DATA = [...];`，每条六个字段：
+
+```js
+{"n":"dynv6","u":"https://dynv6.com","f":"免费动态 DNS 服务…","c1":"免费资源","c2":"免费域名","cover":"../img/aixmb/1408/cover.webp"}
+```
+
+### 38.2 三处必须改的地方
+
+**1. 封面路径要换成站点内相对路径**
+
+面板原本是本地文件，`cover` 写的是工作区路径：
+
+```
+hexo-blog/source/img/aixmb/1408/cover.webp     ← 放进博客后必然裂图
+```
+
+改成相对路径（`/nav/` 是单层目录，`../` 正好回到站点根）：
+
+```
+../img/aixmb/1408/cover.webp
+```
+
+> 🚨 别写 `/skyblog/img/...`。子目录部署能用，自定义域名下就 404 了 —— 和第 27 步是同一个坑。
+> `../` 从 `/nav/` 回到站点根，两种部署都对，`/nav/` 和 `/nav/auto-logo.html` 也都成立。
+
+**2. 加进 `skip_render`**
+
+这是第 36 步踩过的坑：Hexo 会把 `source` 下的 `.html` 当普通 page 渲染，套上主题的 header/footer，
+产物会变成 500+ 行、混进整套主题 CSS/JS。
+
+```yaml
+skip_render:
+  - 404.html
+  - nav/*.html   # /nav/ 资源导航面板，自带完整 HTML/CSS/JS，原样复制
+```
+
+**3. 给个入口**
+
+导航菜单加一项，否则页面藏起来没人点得到：
+
+```yaml
+menu:
+  清单: { path: /list/, fa: fa-list-ul }
+  资源: { path: /nav/, fa: fa-th-large }
+  留言板: { path: /comment/, fa: fa-pencil-square-o }
+```
+
+### 38.3 数据更新
+
+面板里的 `DATA` 数组和文章是两条线，博客新增文章后要单独补：
+
+- 带封面的版本要同时给 `cover`（路径见 38.2）
+- 自动 Logo 版本不要写 `cover`
+- 保持 `n / u / f / c1 / c2` 五个键齐全，`c1` 只能取
+  `自建服务 / 免费资源 / 云服务器 / 开源项目 / AI 与技术`（页面顺序由脚本里的 `ORDER` 决定）
+
+当前两份数据都是 **92 条** = 88 篇转载文章 + 4 条博客自身内容（GitHub 入门、你好世界、关于 GitHub、Hexo + Sakura 搭建）。
+
+### 38.4 自检
+
+```bash
+npx hexo clean && npx hexo generate
+
+# 1. 两个文件都生成了，且没被套主题 layout
+ls public/nav/                         # index.html  auto-logo.html
+grep -c 'saukra_css' public/nav/index.html     # 期望 0
+
+# 2. 数据条数与封面路径
+grep -o '"c1":' public/nav/index.html | wc -l                  # 期望 92
+grep -o '\.\./img/aixmb/' public/nav/index.html | wc -l        # 期望 92
+
+# 3. 菜单入口存在
+grep -o 'href="/skyblog/nav/"' public/index.html
+```
+
+浏览器实测：`/nav/` 页脚显示「共 92 篇资源」，首屏 4 张卡片是 dynv6 / EdgeEver / HashPay / NodeCrypt，封面图正常加载，控制台无报错。
 
 ---
 
