@@ -396,6 +396,16 @@
                 
               </li>
             
+              <li>
+                <a href="/skyblog/nav/">
+                  <span class="faa-parent animated-hover">
+                    <i class="fa  fa-th-large" aria-hidden="true"></i>
+                    资源
+                  </span>
+                </a>
+                
+              </li>
+            
           </ul>
         </nav>
       </div>
@@ -474,6 +484,7 @@
 <li><a href="#%E7%AC%AC-26-%E6%AD%A5%E6%96%87%E7%AB%A0%E9%A1%B5%E4%BD%9C%E8%80%85%E4%BF%A1%E6%81%AF%E7%A9%BA%E5%A4%B4%E5%83%8F--%E7%A9%BA%E6%96%87%E5%AD%97%E4%BF%AE%E5%A4%8D">第 26 步：文章页作者信息空头像 &#x2F; 空文字修复</a></li>
 <li><a href="#%E7%AC%AC-27-%E6%AD%A5404-%E9%A1%B5%E9%93%BE%E6%8E%A5%E4%B8%8D%E5%86%8D%E5%86%99%E6%AD%BB-skyblog-%E5%89%8D%E7%BC%80">第 27 步：404 页链接不再写死 &#x2F;skyblog&#x2F; 前缀</a></li>
 <li><a href="#%E7%AC%AC-28-%E6%AD%A5%E4%BB%8E-wordpress-%E7%AB%99%E7%82%B9%E5%A2%9E%E9%87%8F%E5%90%8C%E6%AD%A5%E6%96%87%E7%AB%A0">第 28 步：从 WordPress 站点增量同步文章</a></li>
+<li><a href="#%E7%AC%AC-29-%E6%AD%A5%E6%8A%8A%E7%8B%AC%E7%AB%8B-html-%E5%8D%95%E9%A1%B5%E6%8C%82%E5%88%B0-nav">第 29 步：把独立 HTML 单页挂到 &#x2F;nav&#x2F;</a></li>
 <li><a href="#%E9%99%84%E5%BD%95-a%E5%91%BD%E4%BB%A4%E9%80%9F%E6%9F%A5">附录 A：命令速查</a></li>
 <li><a href="#%E9%99%84%E5%BD%95-b%E8%A1%80%E6%B3%AA%E9%81%BF%E5%9D%91%E6%B8%85%E5%8D%95">附录 B：血泪避坑清单</a></li>
 </ul>
@@ -1883,6 +1894,101 @@
 <li>图片找 <code>data-src</code>，<code>src</code> 往往是懒加载占位图</li>
 </ul>
 <hr>
+<h2 id="第-29-步：把独立-HTML-单页挂到-nav"><a href="#第-29-步：把独立-HTML-单页挂到-nav" class="headerlink" title="第 29 步：把独立 HTML 单页挂到 &#x2F;nav&#x2F;"></a>第 29 步：把独立 HTML 单页挂到 &#x2F;nav&#x2F;</h2><h3 id="29-1-场景"><a href="#29-1-场景" class="headerlink" title="29.1 场景"></a>29.1 场景</h3><p>手上有两份自包含的单页（HTML + CSS + JS + 数据全在一个文件里）——资源导航面板。<br>一个用文章封面当缩略图，另一个靠脚本自动抓站点 logo。想把它们放到博客的 <code>/nav/</code> 下。</p>
+<h3 id="29-2-放哪里"><a href="#29-2-放哪里" class="headerlink" title="29.2 放哪里"></a>29.2 放哪里</h3><p>Hexo 的页面路由 &#x3D; <code>source/</code> 的目录结构，所以：</p>
+<table>
+<thead>
+<tr>
+<th>文件</th>
+<th>放到</th>
+<th>访问地址</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>带封面的面板</td>
+<td><code>source/nav/index.html</code></td>
+<td><code>/nav/</code></td>
+</tr>
+<tr>
+<td>自动 Logo 版</td>
+<td><code>source/nav/auto-logo.html</code></td>
+<td><code>/nav/auto-logo.html</code></td>
+</tr>
+</tbody></table>
+<p>目录下的 <code>index.html</code> 就是 <code>/nav/</code> 的默认页，和静态网站一个道理。</p>
+<h3 id="29-3-三个必须改的地方"><a href="#29-3-三个必须改的地方" class="headerlink" title="29.3 三个必须改的地方"></a>29.3 三个必须改的地方</h3><p><strong>① 封面路径不能是本地工作区路径</strong></p>
+<p>面板原来是本地文件，数据里写的是：</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">hexo-blog/source/img/aixmb/1408/cover.webp     ← 放进博客必然裂图</span><br></pre></td></tr></table></figure>
+
+<p>改成相对路径：</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">../img/aixmb/1408/cover.webp</span><br></pre></td></tr></table></figure>
+
+<p><code>/nav/</code> 是单层目录，<code>../</code> 正好回到站点根。这样 <code>/nav/</code> 和 <code>/nav/auto-logo.html</code> 两个地址都算得对，<br>子目录部署和自定义域名也都算得对 —— <strong>别写成 <code>/skyblog/img/...</code></strong>，那是第 27 步踩过的坑。</p>
+<p><strong>② 加进 <code>skip_render</code></strong></p>
+<p>Hexo 默认会把 <code>source/</code> 下的 <code>.html</code> 当普通 page 渲染，套上主题的 header &#x2F; footer，<br>产物会从 30 KB 膨胀到 500 多行，还混进整套主题 CSS&#x2F;JS。</p>
+<figure class="highlight yaml"><table><tr><td class="code"><pre><span class="line"><span class="attr">skip_render:</span></span><br><span class="line">  <span class="bullet">-</span> <span class="number">404.</span><span class="string">html</span></span><br><span class="line">  <span class="bullet">-</span> <span class="string">nav/*.html</span>   <span class="comment"># 自带完整 HTML/CSS/JS，原样复制，不套主题 layout</span></span><br></pre></td></tr></table></figure>
+
+<p><strong>③ 给个菜单入口</strong></p>
+<p>否则页面藏起来没人点得到：</p>
+<figure class="highlight yaml"><table><tr><td class="code"><pre><span class="line"><span class="attr">menu:</span></span><br><span class="line">  <span class="string">清单:</span> &#123; <span class="attr">path:</span> <span class="string">/list/</span>, <span class="attr">fa:</span> <span class="string">fa-list-ul</span> &#125;</span><br><span class="line">  <span class="string">资源:</span> &#123; <span class="attr">path:</span> <span class="string">/nav/</span>, <span class="attr">fa:</span> <span class="string">fa-th-large</span> &#125;</span><br><span class="line">  <span class="string">留言板:</span> &#123; <span class="attr">path:</span> <span class="string">/comment/</span>, <span class="attr">fa:</span> <span class="string">fa-pencil-square-o</span> &#125;</span><br></pre></td></tr></table></figure>
+
+<blockquote>
+<p>💡 菜单在 <code>_config.sakura.yml</code> 里（站点配置会深合并覆盖主题配置）。<br>图标用 Font Awesome 4 的类名，<code>fa-th-large</code> 这种网格图标适合「资源集合」。</p>
+</blockquote>
+<h3 id="29-4-数据怎么更新"><a href="#29-4-数据怎么更新" class="headerlink" title="29.4 数据怎么更新"></a>29.4 数据怎么更新</h3><p>面板的 <code>DATA</code> 数组和博客文章是<strong>两条线</strong>，新增文章后要单独补数据：</p>
+<figure class="highlight js"><table><tr><td class="code"><pre><span class="line">&#123;<span class="string">&quot;n&quot;</span>:<span class="string">&quot;dynv6&quot;</span>,<span class="string">&quot;u&quot;</span>:<span class="string">&quot;https://dynv6.com&quot;</span>,<span class="string">&quot;f&quot;</span>:<span class="string">&quot;免费动态 DNS 服务…&quot;</span>,<span class="string">&quot;c1&quot;</span>:<span class="string">&quot;免费资源&quot;</span>,<span class="string">&quot;c2&quot;</span>:<span class="string">&quot;免费域名&quot;</span>,<span class="string">&quot;cover&quot;</span>:<span class="string">&quot;../img/aixmb/1408/cover.webp&quot;</span>&#125;</span><br></pre></td></tr></table></figure>
+
+<p>六个字段：</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>含义</th>
+<th>注意</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>n</code></td>
+<td>资源名</td>
+<td>显示在卡片标题</td>
+</tr>
+<tr>
+<td><code>u</code></td>
+<td>官方地址 &#x2F; 仓库</td>
+<td>去掉 <code>?utm_source=...</code> 这类跟踪参数</td>
+</tr>
+<tr>
+<td><code>f</code></td>
+<td>一句话描述</td>
+<td>20~40 字，别照抄文章首段</td>
+</tr>
+<tr>
+<td><code>c1</code></td>
+<td>主分类</td>
+<td>只能是 <code>自建服务 / 免费资源 / 云服务器 / 开源项目 / AI 与技术</code>，顺序由脚本里的 <code>ORDER</code> 决定</td>
+</tr>
+<tr>
+<td><code>c2</code></td>
+<td>子分类</td>
+<td>同一 <code>c1</code> 下尽量复用已有名字，否则侧栏会多出一个新条目</td>
+</tr>
+<tr>
+<td><code>cover</code></td>
+<td>封面</td>
+<td>仅带封面的版本需要；自动 Logo 版不要写这个键</td>
+</tr>
+</tbody></table>
+<p>当前两份都是 <strong>92 条</strong> &#x3D; 88 篇转载文章 + 4 条博客自身内容。</p>
+<h3 id="29-5-自检"><a href="#29-5-自检" class="headerlink" title="29.5 自检"></a>29.5 自检</h3><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">npx hexo clean &amp;&amp; npx hexo generate</span><br><span class="line"></span><br><span class="line"><span class="comment"># 1. 文件生成了，且没套主题 layout</span></span><br><span class="line"><span class="built_in">ls</span> public/nav/                              <span class="comment"># index.html  auto-logo.html</span></span><br><span class="line">grep -c <span class="string">&#x27;saukra_css&#x27;</span> public/nav/index.html  <span class="comment"># 期望 0</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 2. 数据条数 + 封面路径转换</span></span><br><span class="line">grep -o <span class="string">&#x27;&quot;c1&quot;:&#x27;</span> public/nav/index.html | <span class="built_in">wc</span> -l            <span class="comment"># 期望 92</span></span><br><span class="line">grep -o <span class="string">&#x27;\.\./img/aixmb/&#x27;</span> public/nav/index.html | <span class="built_in">wc</span> -l  <span class="comment"># 期望 92</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 3. 菜单入口</span></span><br><span class="line">grep -o <span class="string">&#x27;href=&quot;/skyblog/nav/&quot;&#x27;</span> public/index.html</span><br></pre></td></tr></table></figure>
+
+<p>浏览器实测：页脚「共 92 篇资源」，首屏四张卡片是 dynv6 &#x2F; EdgeEver &#x2F; HashPay &#x2F; NodeCrypt，<br>封面图正常加载，控制台无报错。</p>
+<h3 id="29-6-小结"><a href="#29-6-小结" class="headerlink" title="29.6 小结"></a>29.6 小结</h3><ul>
+<li><code>source/xxx/index.html</code> → <code>/xxx/</code>，<code>index.html</code> 就是目录默认页</li>
+<li>自包含的 HTML 单页一律进 <code>skip_render</code>，否则会被主题 layout 包一层</li>
+<li>单页里的资源路径用 <code>../img/...</code>，既兼容子目录部署也兼容自定义域名</li>
+<li>页面数据是独立维护的，文章更新 ≠ 面板更新，两边都要动</li>
+</ul>
+<hr>
 <p><strong>恭喜读到这里！</strong> 现在你已经能从零搭起并上线一个 Hexo + Sakura 博客了。<br>剩下就是多写、多改、多看 <code>npx hexo server</code> 的实时预览。<br>有问题就回看本教程的排错表，或者到 <a target="_blank" rel="noopener" href="https://hexo.io/zh-cn/docs/">Hexo 文档</a> 查。</p>
 
         </div>
@@ -1975,7 +2081,7 @@
     <div class="ins-search-mask"></div>
     <div class="ins-search-container">
         <div class="ins-input-wrapper">
-            <input type="text" class="ins-search-input" placeholder="请输入关键词..."/>
+            <input type="text" class="ins-search-input" placeholder="Type something..."/>
             <span class="ins-close ins-selectable"><i class="fa fa-times-circle"></i></span>
         </div>
         <div class="ins-section-wrapper">
@@ -1987,10 +2093,10 @@
 (function (window) {
     var INSIGHT_CONFIG = {
         TRANSLATION: {
-            POSTS: '文章',
-            // PAGES: '页面',
-            CATEGORIES: '分类',
-            TAGS: '标签',
+            POSTS: 'Posts',
+            // PAGES: 'Pages',
+            CATEGORIES: 'Categories',
+            TAGS: 'Tags',
         },
         ROOT_URL: '/skyblog/',
         CONTENT_URL: '/skyblog/content.json',
@@ -2312,6 +2418,16 @@ $(document).ready(function() {
               </li>
             
           </ul>
+        
+      </li>
+    
+      <li>
+        <a href="/skyblog/nav/">
+          <span class="faa-parent animated-hover">
+            <i class="fa  fa-th-large" aria-hidden="true"></i>
+            资源
+          </span>
+        </a>
         
       </li>
     
