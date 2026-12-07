@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0" name="viewport">
+  
+  <title itemprop="name">🔥 不用买服务器！Cloudflare 免费搭建 USDT 收款系统，还能对接自己的发卡商城！ | 我的技术博客</title>
+  
+    <link rel="shortcut icon" href="/skyblog/img/favicon.png">
+  
+  <meta http-equiv="x-dns-prefetch-control" content="on">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Noto+SerifMerriweather|Merriweather+Sans|Source+Code+Pro|Ubuntu:400,700|Noto+Serif+SC" media="all">
+  <link rel="dns-prefetch" href="//cdn.jsdelivr.net">
+  <link rel="stylesheet" id="saukra_css-css" href="/skyblog/css/style.css" type="text/css" media="all">
+  <link rel="stylesheet" href="/skyblog/css/lib.min.css" media="all">
+  <link rel="stylesheet" href="/skyblog/css/font.css" media="all">
+  <link rel="stylesheet" href="/skyblog/css/insight.css" media="all">
+  <link rel="stylesheet" href="/skyblog/css/jquery.fancybox.min.css" media="all">
+  <link rel="stylesheet" href="/skyblog/css/zoom.css" media="all">
+  <link rel="stylesheet" type="text/css" href="/skyblog/css/sharejs.css">
+<!--   <link rel="stylesheet" id="saukra_css-css" href="https://2heng.xin/wp-content/cache/autoptimize/css/autoptimize_ad42a61f4c7d4bdd9f91afcff6b5dda5.css
+" type="text/css" media="all"> -->
+  <script>
+  /*Initial Variables*/
+  var mashiro_option = new Object();
+  var mashiro_global = new Object();
+  mashiro_option.NProgressON = true;
+  /* 
+   * 邮箱信息之类的东西可以填在这里，这些js变量基本都作用于sakura-app.js
+   * 这样的设置仅是为了方便在基于PHP开发的主题中设置js变量，既然移植到了Node上，我想或许可以精简这一逻辑吧
+   */
+  mashiro_option.email_domain = "";
+  mashiro_option.email_name = "";
+  mashiro_option.cookie_version_control = "";
+  mashiro_option.qzone_autocomplete = false;
+  mashiro_option.site_name = "Sky";
+  mashiro_option.author_name = "Sky";
+  mashiro_option.site_url = "https://zhixiaotx.github.io/skyblog";
+  mashiro_option.v_appId = "GyC3NzMvd0hT9Yyd2hYIC0MN-gzGzoHsz";
+  mashiro_option.v_appKey = "mgOpfzbkHYqU92CV4IDlAUHQ";
+  mashiro_option.mathjax = "0";
+  mashiro_option.qq_api_url = "https://api.mashiro.top/qqinfo/"; 
+  mashiro_option.qq_avatar_api_url = "https://api.mashiro.top/qqinfo/";
+
+  // mashiro_option.jsdelivr_css_src = "https://cdn.jsdelivr.net/gh/moezx/cdn@3.4.5/css/lib.min.css";
+  // mashiro_option.float_player_on = true;
+
+  /*End of Initial Variables*/
+  </script>
+  <script type="text/javascript">
+  
+  var bg = "/skyblog/img/wallpaper/anime-scene.webp,/skyblog/img/wallpaper/china-city.webp,/skyblog/img/wallpaper/night-clouds.webp,/skyblog/img/wallpaper/city-night.webp,/skyblog/img/wallpaper/beach-sailboat.webp,/skyblog/img/wallpaper/country-cottage.webp,/skyblog/img/wallpaper/hammock.webp,/skyblog/img/wallpaper/bookshelf.webp".split(",");
+  var bgindex = Math.floor(Math.random()*bg.length);
+  if (!!window.ActiveXObject || "ActiveXObject" in window) { //is IE?
+    alert('朋友，IE浏览器未适配哦~');
+  }
+  </script>
+  <style type="text/css">
+  .hljs-ln{border-collapse:collapse}.hljs-ln td{padding:0}.hljs-ln-n:before{content:attr(data-line-number)}
+  </style>
+  <style type="text/css">.site-top .lower nav{display:block !important;}.author-profile i,.post-like a,.post-share .show-share,.sub-text,.we-info a,span.sitename,.post-more i:hover,#pagination a:hover,.post-content a:hover,.float-content i:hover{color:#FE9600}.feature i,.download,.navigator i:hover,.links ul li:before,.ar-time i,span.ar-circle,.object,.comment .comment-reply-link,.siren-checkbox-radio:checked + .siren-checkbox-radioInput:after{background:#FE9600}::-webkit-scrollbar-thumb{background:#FE9600}.download,.navigator i:hover,.link-title,.links ul li:hover,#pagination a:hover,.comment-respond input[type='submit']:hover{border-color:#FE9600}.entry-content a:hover,.site-info a:hover,.comment h4 a,#comments-navi a.prev,#comments-navi a.next,.comment h4 a:hover,.site-top ul li a:hover,.entry-title a:hover,#archives-temp h3,span.page-numbers.current,.sorry li a:hover,.site-title a:hover,i.iconfont.js-toggle-search.iconsearch:hover,.comment-respond input[type='submit']:hover{color:#FE9600}.comments .comments-main{display:block !important;}.comments .comments-hidden{display:none !important;}background-position:center center;background-attachment:inherit;}
+  </style>
+<meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/skyblog/atom.xml" title="我的技术博客" type="application/atom+xml">
+</head>
+
+<body class="page-template page-template-user page-template-page-analytics page-template-userpage-analytics-php page page-id-1297 chinese-font serif isWebKit">
+  <div class="scrollbar" id="bar">
+  </div>
+  <a href="#" class="cd-top faa-float animated"></a>
+  <section id="main-container">
+    <div class="headertop ">
+  <div id="banner_wave_1"></div>
+  <div id="banner_wave_2"></div>
+  <figure id="centerbg" class="centerbg">
+    <div class="focusinfo no-select">
+      <div class="header-tou">
+        <a href="https://zhixiaotx.github.io/skyblog">
+          
+          
+          <img src="/skyblog/img/favicon.png">
+          
+        </a>
+      </div>
+      <div class="header-info">
+        <p>基于 Hexo + Sakura 搭建的二次元技术博客</p>
+        <div class="top-social_v2">
+          <li id="bg-pre">
+            <img class="flipx" src="https://cdn.jsdelivr.net/gh/honjun/cdn@1.6/img/other/next-b.svg">
+          </li>
+          
+            
+              
+              
+              
+                <li>
+                  <a href="https://github.com/zhixiaotx" target="_blank" class="social-github" title="github">
+                    <img src="/skyblog/img/social/github.svg">
+                  </a>
+                </li>
+              
+            
+              
+              
+              
+                <li>
+                  <a href="https://weibo.com/" target="_blank" class="social-github" title="sina">
+                    <img src="/skyblog/img/social/sina.svg">
+                  </a>
+                </li>
+              
+            
+              
+              
+              
+                <li>
+                  <a href="https://music.163.com/" target="_blank" class="social-github" title="wangyiyun">
+                    <img src="/skyblog/img/social/wangyiyun.svg">
+                  </a>
+                </li>
+              
+            
+              
+              
+              
+                <li>
+                  <a href="https://www.zhihu.com/" target="_blank" class="social-github" title="zhihu">
+                    <img src="/skyblog/img/social/zhihu.svg">
+                  </a>
+                </li>
+              
+            
+              
+              
+              
+                <li>
+                  <a href="mailto:liuliu19901110@gmail.com" target="_blank" class="social-github" title="email">
+                    <img src="/skyblog/img/social/email.svg">
+                  </a>
+                </li>
+              
+            
+              
+              
+              
+                <li class="wechat">
+                  <a target="_blank" rel="noopener" href="https://weixin.qq.com/">
+                    <img src="/skyblog/img/social/wechat.svg">
+                  </a>
+                  <div class="wechatInner">
+                    
+                    <img src="/skyblog/img/custom/wechat.webp">
+                  </div>
+                </li>
+              
+            
+              
+              
+              
+                <li class="wechat">
+                  <a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/">
+                    <img src="/skyblog/img/social/wechat.svg">
+                  </a>
+                  <div class="wechatInner">
+                    
+                    <img src="/skyblog/img/custom/wechat-mp.webp">
+                  </div>
+                </li>
+              
+            
+          
+          <li id="bg-next">
+            <img src="https://cdn.jsdelivr.net/gh/honjun/cdn@1.6/img/other/next-b.svg">
+          </li>
+        </div>
+      </div>
+    </div>
+  </figure>
+  
+  <div id="video-container" style="display:none">
+    <video style="object-fit: fill" id="bgvideo" class="video" video-name="" src="" width="auto" preload="none">
+    </video>
+  </div>
+  <div class="headertop-down faa-float animated" onclick="headertop_down()">
+    <span>
+      <i class="fa fa-chevron-down" aria-hidden="true">
+      </i>
+    </span>
+  </div>
+</div>
+    <div id="page" class="site wrapper">
+      <header class="site-header no-select gizle sabit" role="banner">
+  <div class="site-top">
+    <div class="site-branding">
+      <span class="site-title">
+        <span class="logolink moe-mashiro">
+          <a href="/skyblog/" style="display:inline-flex;align-items:center;gap:8px;float:left">
+            
+            
+            <img class="site-logo-avatar" src="/skyblog/img/favicon.png" alt="Sky" style="width:30px;height:30px;border-radius:50%;object-fit:cover;margin:0;flex:0 0 auto;opacity:1;box-shadow:0 0 4px rgba(0,0,0,.15)">
+            <span class="sakurasono"></span>
+            <span class="shironeko">Sky</span>
+          </a>
+        </span>
+      </span>
+    </div>
+    <div class="searchbox search-form-submit">
+      <i class="iconfont js-toggle-search iconsearch icon-search">
+      </i>
+    </div>
+    <div id="show-nav" class="showNav mobile-fit">
+      <div class="line line1">
+      </div>
+      <div class="line line2">
+      </div>
+      <div class="line line3">
+      </div>
+    </div>
+    <div class="lower-cantiner">
+      <div class="lower">
+        <nav class="mobile-fit-control hide">
+          <ul id="menu-new" class="menu">
+            
+              <li>
+                <a href="/skyblog/">
+                  <span class="faa-parent animated-hover">
+                    <i class="fa  fa-home" aria-hidden="true"></i>
+                    首页
+                  </span>
+                </a>
+                
+              </li>
+            
+              <li>
+                <a href="/skyblog/archives/">
+                  <span class="faa-parent animated-hover">
+                    <i class="fa  fa-archive" aria-hidden="true"></i>
+                    归档
+                  </span>
+                </a>
+                
+                  <ul class="sub-menu">
+                    
+                      <li>
+                        <a href="/skyblog/categories/%E6%8A%80%E6%9C%AF/">
+                          <i class="fa fa-code" aria-hidden="true"></i>
+                          技术
+                        </a>
+                      </li>
+                    
+                      <li>
+                        <a href="/skyblog/categories/%E7%94%9F%E6%B4%BB/">
+                          <i class="fa fa-file-text-o" aria-hidden="true"></i>
+                          生活
+                        </a>
+                      </li>
+                    
+                      <li>
+                        <a href="/skyblog/categories/%E8%B5%84%E6%BA%90/">
+                          <i class="fa fa-cloud-download" aria-hidden="true"></i>
+                          资源
+                        </a>
+                      </li>
+                    
+                      <li>
+                        <a href="/skyblog/categories/%E9%9A%8F%E6%83%B3/">
+                          <i class="fa fa-commenting-o" aria-hidden="true"></i>
+                          随想
+                        </a>
+                      </li>
+                    
+                      <li>
+                        <a href="/skyblog/categories/%E8%BD%AC%E8%BD%BD/">
+                          <i class="fa fa-book" aria-hidden="true"></i>
+                          转载
+                        </a>
+                      </li>
+                    
+                  </ul>
+                
+              </li>
+            
+              <li>
+                <a href="/skyblog/tags/">
+                  <span class="faa-parent animated-hover">
+                    <i class="fa  fa-tags" aria-hidden="true"></i>
+                    标签
+                  </span>
+                </a>
+                
+              </li>
+            
+              <li>
+                <a href="/skyblog/categories/">
+                  <span class="faa-parent animated-hover">
+                    <i class="fa  fa-folder-open" aria-hidden="true"></i>
+                    分类
+                  </span>
+                </a>
+                
+              </li>
+            
+              <li>
+                <a href="/skyblog/list/">
+                  <span class="faa-parent animated-hover">
+                    <i class="fa  fa-list-ul" aria-hidden="true"></i>
+                    清单
+                  </span>
+                </a>
+                
+                  <ul class="sub-menu">
+                    
+                      <li>
+                        <a href="/skyblog/tags/%E6%82%A6%E8%AF%BB/">
+                          <i class="fa fa-th-list faa-bounce" aria-hidden="true"></i>
+                          书单
+                        </a>
+                      </li>
+                    
+                      <li>
+                        <a href="/skyblog/bangumi/">
+                          <i class="fa fa-film faa-vertical" aria-hidden="true"></i>
+                          番组
+                        </a>
+                      </li>
+                    
+                      <li>
+                        <a href="/skyblog/music/">
+                          <i class="fa fa-headphones" aria-hidden="true"></i>
+                          歌单
+                        </a>
+                      </li>
+                    
+                      <li>
+                        <a href="/skyblog/tags/%E5%9B%BE%E9%9B%86/">
+                          <i class="fa fa-photo" aria-hidden="true"></i>
+                          图集
+                        </a>
+                      </li>
+                    
+                  </ul>
+                
+              </li>
+            
+              <li>
+                <a href="/skyblog/comment/">
+                  <span class="faa-parent animated-hover">
+                    <i class="fa  fa-pencil-square-o" aria-hidden="true"></i>
+                    留言板
+                  </span>
+                </a>
+                
+              </li>
+            
+              <li>
+                <a href="/skyblog/links/">
+                  <span class="faa-parent animated-hover">
+                    <i class="fa  fa-link" aria-hidden="true"></i>
+                    友人帐
+                  </span>
+                </a>
+                
+              </li>
+            
+              <li>
+                <a href="/skyblog/about/">
+                  <span class="faa-parent animated-hover">
+                    <i class="fa  fa-heart" aria-hidden="true"></i>
+                    关于
+                  </span>
+                </a>
+                
+                  <ul class="sub-menu">
+                    
+                      <li>
+                        <a href="/skyblog/about/">
+                          <i class="fa fa-meetup" aria-hidden="true"></i>
+                          我？
+                        </a>
+                      </li>
+                    
+                      <li>
+                        <a href="/skyblog/theme-sakura/">
+                          <i class="fa iconfont icon-sakura" aria-hidden="true"></i>
+                          主题
+                        </a>
+                      </li>
+                    
+                      <li>
+                        <a href="/skyblog/lab/">
+                          <i class="fa fa-cogs" aria-hidden="true"></i>
+                          Lab
+                        </a>
+                      </li>
+                    
+                  </ul>
+                
+              </li>
+            
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </div>
+</header>
+
+      <link rel="stylesheet" type="text/css" href="/skyblog/css/sharejs.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tocbot/4.4.2/tocbot.css">
+
+<div class="pattern-center-blank"></div>
+
+  <div class="pattern-center single-center">
+    <!-- 有配图默认渲染第一张 -->
+    <div class="pattern-attachment-img lazyload" style="background-image: url(/skyblog/img/aixmb/1358/cover.webp);" src="https://cdn.jsdelivr.net/gh/honjun/cdn@1.6/img/loader/orange.progress-bar-stripe-loader.svg" data-src="/skyblog/img/aixmb/1358/cover.webp">
+    </div>
+    <header class="pattern-header single-header">
+      <h1 class="entry-title">
+      🔥 不用买服务器！Cloudflare 免费搭建 USDT 收款系统，还能对接自己的发卡商城！</h1>
+      <p class="entry-census">
+        <span>
+          <a href="/skyblog/about/">
+            <img src="/skyblog/img/favicon.png" alt="Sky">
+          </a>
+        </span>
+        <span>
+          <a href="/skyblog/about/">Sky</a>
+        </span>
+        <span class="bull">
+        ·</span>
+        2026-12-1<span class="bull">
+        ·</span>
+      <span id="busuanzi_value_page_pv"></span>次阅读</p>
+    </header>
+  </div>
+
+<div id="content" class="site-content">
+  <div id="primary" class="content-area">
+    <main id="main" class="site-main" role="main">
+      <article id="post-1" class="post-1 post type-post status-publish format-standard has-post-thumbnail hentry category-uncategorized">
+        <div class="toc"></div>
+        <!--<div class="toc-entry-content"><!-- 套嵌目录使用（主要为了支援评论）-->
+        
+        <div class="entry-content">
+          <p>前几期分享过一个可以通过 Cloudflare 部署的开源发卡系统 CFFK，不少朋友对自己搭建数字商品商城比较感兴趣。</p>
+<p>不过，商城搭建好了，还有一个很现实的问题：</p>
+<p><strong>🧐 商品可以自己管理，订单可以自动发货，那么收款怎么办？</strong></p>
+<p>特别是想给自己的网站增加 USDT 等数字货币支付方式，很多人第一反应就是寻找第三方支付服务。要么需要注册不同平台的账号，要么需要研究各种接口，接入过程并不简单。</p>
+<p>最近又发现了一个挺有意思的 GitHub 开源项目：<strong>HashPay</strong>。</p>
+<p>它是一个运行在 Cloudflare Workers 上的加密货币收款网关，可以自己部署，支持多条区块链、交易所和第三方钱包收款，还提供 REST API 接口。</p>
+<p>更有意思的是，它可以和之前分享的 CFFK 开源发卡系统搭配使用。</p>
+<p>也就是说，之前我们搭建好了自己的发卡商城，这次再把收款通道接上，就能进一步完善整个数字商品交易流程了！🚀</p>
+<hr>
+<h2 id="一、HashPay-是什么？🤔"><a href="#一、HashPay-是什么？🤔" class="headerlink" title="一、HashPay 是什么？🤔"></a>一、HashPay 是什么？🤔</h2><p>HashPay 是 TGDash 开发的开源加密货币收款网关，主要运行在 Cloudflare Workers 上。</p>
+<p>它的作用可以简单理解为：</p>
+<p><strong>💡 给网站提供一套可以自行部署的数字货币收款服务。</strong></p>
+<p>以前想给网站增加 USDT 收款功能，可能需要寻找不同的支付服务商，再研究接口、订单状态和支付回调。</p>
+<p>而 HashPay 把这些功能整合在一个项目中。</p>
+<p>它支持创建收款订单、生成收银台链接、查询订单状态，并在支付完成后向商户发送回调通知。</p>
+<p>对于想自己搭建网站、商城或者数字商品平台的人来说，这种方案值得研究。</p>
+<h2 id="二、支持哪些数字货币和收款网络？💰"><a href="#二、支持哪些数字货币和收款网络？💰" class="headerlink" title="二、支持哪些数字货币和收款网络？💰"></a>二、支持哪些数字货币和收款网络？💰</h2><p>这是 HashPay 比较值得关注的功能之一。</p>
+<p>它并不局限于某一条区块链，而是支持多个网络及不同资产。</p>
+<p>根据项目 README，目前列出的支持范围包括：</p>
+<p><strong>1️⃣ TRON &#x2F; TRC20</strong></p>
+<ul>
+<li>💵 USDT</li>
+<li>💵 TRX</li>
+</ul>
+<p><strong>2️⃣ Ethereum &#x2F; ERC20</strong></p>
+<ul>
+<li>💵 USDT</li>
+<li>💵 USDC</li>
+<li>💵 ETH</li>
+</ul>
+<p><strong>3️⃣ Base</strong></p>
+<ul>
+<li>💵 USDT</li>
+<li>💵 USDC</li>
+<li>💵 ETH</li>
+</ul>
+<p><strong>4️⃣ BNB Smart Chain &#x2F; BEP20</strong></p>
+<ul>
+<li>💵 USDT</li>
+<li>💵 USDC</li>
+<li>💵 BNB</li>
+</ul>
+<p><strong>5️⃣ Polygon</strong></p>
+<ul>
+<li>💵 USDT</li>
+<li>💵 USDC</li>
+<li>💵 MATIC</li>
+</ul>
+<p><strong>6️⃣ X Layer</strong></p>
+<ul>
+<li>💵 USDT</li>
+<li>💵 USDC</li>
+</ul>
+<p><strong>7️⃣ TON</strong></p>
+<ul>
+<li>💵 USDT</li>
+<li>💵 GRAM</li>
+</ul>
+<p><strong>8️⃣ Aptos</strong></p>
+<ul>
+<li>💵 USDT</li>
+<li>💵 USDC</li>
+</ul>
+<p><strong>9️⃣ Solana</strong></p>
+<ul>
+<li>💵 USDT</li>
+<li>💵 USDC</li>
+</ul>
+<p>除了直接通过区块链网络收款，项目还列出了以下渠道：</p>
+<ul>
+<li>🏦 Binance 币安</li>
+<li>🏦 OKX 欧易</li>
+<li>🏦 OKPay</li>
+</ul>
+<p>不同网络支持的资产并不完全相同，实际使用时需要以项目当前版本和后台配置为准。</p>
+<p>对于经常接触多链资产的用户来说，不用为每一种网络单独寻找一套收款程序，确实方便不少。</p>
+<h2 id="三、它有哪些实用功能？🛠️"><a href="#三、它有哪些实用功能？🛠️" class="headerlink" title="三、它有哪些实用功能？🛠️"></a>三、它有哪些实用功能？🛠️</h2><h3 id="1️⃣-多链收款支持"><a href="#1️⃣-多链收款支持" class="headerlink" title="1️⃣ 多链收款支持"></a>1️⃣ 多链收款支持</h3><p>支持多种区块链网络，可以根据实际业务需求选择对应的收款方式。</p>
+<p>例如 USDT，就可以根据支持情况选择 TRC20、ERC20、BEP20、Solana 等网络。</p>
+<p>不同网络的转账费用、确认速度和使用条件可能不同，付款方与收款方必须确认使用的是同一条网络，避免转错链。</p>
+<h3 id="2️⃣-支持-Telegram-机器人收款-🤖"><a href="#2️⃣-支持-Telegram-机器人收款-🤖" class="headerlink" title="2️⃣ 支持 Telegram 机器人收款 🤖"></a>2️⃣ 支持 Telegram 机器人收款 🤖</h3><p>HashPay 支持通过 Telegram Inline 方式发起收款。</p>
+<p>也就是说，除了网站接入之外，还可以将收款功能用于 Telegram 机器人相关场景。</p>
+<p>项目使用 Telegram Bot API，并通过机器人 Token 完成相关配置。</p>
+<p>对于有机器人开发需求的朋友来说，这是一个比较实用的扩展方向。</p>
+<h3 id="3️⃣-提供-REST-API-接口-🔌"><a href="#3️⃣-提供-REST-API-接口-🔌" class="headerlink" title="3️⃣ 提供 REST API 接口 🔌"></a>3️⃣ 提供 REST API 接口 🔌</h3><p>如果你已经有自己的商城、网站或者其他业务系统，可以通过 API 接入 HashPay。</p>
+<p>商户可以创建收款订单，获取对应的收银台地址，再让用户前往完成支付。</p>
+<p>支付系统也可以查询订单状态，不必把所有支付逻辑都写在自己的商城里面。</p>
+<p>对于需要二次开发的朋友来说，这一点尤其重要。</p>
+<h3 id="4️⃣-支持支付完成回调-🔔"><a href="#4️⃣-支持支付完成回调-🔔" class="headerlink" title="4️⃣ 支持支付完成回调 🔔"></a>4️⃣ 支持支付完成回调 🔔</h3><p>用户完成支付之后，HashPay 可以向商户配置的回调地址发送通知。</p>
+<p>商户系统接收到通知后，可以根据订单编号、金额和支付状态进行核验，再执行后续业务逻辑。</p>
+<p>例如：</p>
+<ul>
+<li>✅ 更新订单状态</li>
+<li>✅ 确认支付结果</li>
+<li>📦 触发商品交付</li>
+<li>📝 记录交易信息</li>
+</ul>
+<p>如果搭配自动发卡系统，就可以把收款和卡密交付连接起来。</p>
+<p>⚠️ <strong>安全提醒：</strong> 商户仍然应做好回调签名、时间戳、订单金额和重复通知校验，不能仅凭浏览器跳转页面就认定付款成功。</p>
+<h3 id="5️⃣-商户管理和独立密钥-🔐"><a href="#5️⃣-商户管理和独立密钥-🔐" class="headerlink" title="5️⃣ 商户管理和独立密钥 🔐"></a>5️⃣ 商户管理和独立密钥 🔐</h3><p>HashPay 提供商户管理功能。</p>
+<p>创建商户后，系统会生成 RSA 密钥对。</p>
+<p>公钥保存在 HashPay 中，用于验证商户请求签名以及加密回调通知；商户私钥由商户自己保存，用于请求签名和回调解密。</p>
+<p>这意味着，接入 API 时可以通过签名机制验证请求来源，避免简单地依赖普通参数传递。</p>
+<p>🔒 私钥非常重要，创建或轮换时应妥善保存，不能随意公开，更不能提交到 GitHub 仓库。</p>
+<h3 id="6️⃣-兼容易支付接口-🔄"><a href="#6️⃣-兼容易支付接口-🔄" class="headerlink" title="6️⃣ 兼容易支付接口 🔄"></a>6️⃣ 兼容易支付接口 🔄</h3><p>这个功能也值得关注。</p>
+<p>HashPay 提供易支付兼容模式，可以创建对应的易支付兼容商户。</p>
+<p>项目文档列出了对 <strong>&#x2F;submit.php、&#x2F;mapi.php</strong> 等接口的兼容支持。</p>
+<p>对于一些已经使用易支付接口的网站和商城来说，这种兼容方式可以减少重新开发支付模块的工作量。</p>
+<p>具体能否直接接入，还需要根据原有程序的接口实现和参数要求进行测试。</p>
+<h3 id="7️⃣-支付通知加密与失败重试-📩"><a href="#7️⃣-支付通知加密与失败重试-📩" class="headerlink" title="7️⃣ 支付通知加密与失败重试 📩"></a>7️⃣ 支付通知加密与失败重试 📩</h3><p>HashPay 的回调通知采用 RSA-OAEP-256 和 AES-256-GCM 加密信封。</p>
+<p>商户需要使用自己的私钥解密通知内容，再读取订单信息。</p>
+<p>如果商户回调处理失败，项目最多会进行 8 次重试，间隔逐步增加。</p>
+<p>这对于支付系统来说很重要，因为网络波动、服务器暂时不可用等情况，都可能导致通知无法一次送达。</p>
+<h2 id="四、为什么它可以部署在-Cloudflare？☁️"><a href="#四、为什么它可以部署在-Cloudflare？☁️" class="headerlink" title="四、为什么它可以部署在 Cloudflare？☁️"></a>四、为什么它可以部署在 Cloudflare？☁️</h2><p>很多人看到支付网关，第一反应可能是需要购买 VPS、安装数据库、配置运行环境，还要考虑服务器维护。</p>
+<p>HashPay 的架构不太一样。</p>
+<p>它使用 Cloudflare Workers 作为运行环境，并结合 Cloudflare D1、Queues、Cron Triggers 等服务完成相关功能。</p>
+<p>项目采用的技术栈包括：</p>
+<ul>
+<li>☁️ Cloudflare Workers：运行后端服务</li>
+<li>🗄️ Cloudflare D1：数据库</li>
+<li>📂 Cloudflare Worker Assets：静态资源</li>
+<li>📬 Cloudflare Queues：队列任务</li>
+<li>⏰ Cloudflare Cron Triggers：定时任务</li>
+<li>⚙️ Hono：后端 API 框架</li>
+<li>🎨 Vue 3：前端界面</li>
+</ul>
+<p>这套架构不需要自己维护传统 VPS 服务器。</p>
+<p>对于个人开发者和喜欢折腾 Cloudflare 的朋友来说，可以利用现有的 Cloudflare 服务部署和管理整个项目。</p>
+<p>⚠️ <strong>关于免费部署：</strong> 这里说的零成本部署，是指在 Cloudflare 免费计划的适用范围和资源额度内使用，并不代表无限量免费。实际使用前，需要了解 Workers、D1、Queues 等服务的配额及可能产生的费用。</p>
+<h2 id="五、重点来了：HashPay-CFFK-发卡系统！🔥"><a href="#五、重点来了：HashPay-CFFK-发卡系统！🔥" class="headerlink" title="五、重点来了：HashPay + CFFK 发卡系统！🔥"></a>五、重点来了：HashPay + CFFK 发卡系统！🔥</h2><p>这也是我觉得这两个项目搭配起来比较有意思的地方。</p>
+<p>之前已经分享过 CFFK 开源发卡系统。</p>
+<p>它可以部署在 Cloudflare 上，用来搭建自己的数字商品商城，支持商品管理、卡密管理、订单管理、自动发货等功能。</p>
+<p>但是，一个完整的商城除了商品和订单，还需要支付渠道。</p>
+<p>这次的 HashPay 正好可以作为独立的加密货币收款网关。</p>
+<p>两个项目组合起来，可以形成这样的业务流程：</p>
+<p><strong>🛒 第一步：搭建 CFFK 发卡商城</strong></p>
+<p>先部署自己的商城，配置商品、分类、库存和卡密等内容。</p>
+<p><strong>☁️ 第二步：部署 HashPay 收款网关</strong></p>
+<p>利用 Cloudflare Workers 部署 HashPay，完成必要的环境变量、数据库及 Telegram Bot 等配置。</p>
+<p><strong>🔑 第三步：配置商户和支付接口</strong></p>
+<p>在 HashPay 后台创建商户，保存好对应的密钥，再按照接口要求配置支付请求和回调。</p>
+<p><strong>🔗 第四步：完成两个项目的对接</strong></p>
+<p>按照本期视频演示完成 CFFK 与 HashPay 的支付接口配置。</p>
+<p><strong>🧪 第五步：进行完整测试</strong></p>
+<p>从商城创建订单开始，测试收银台、支付状态、回调通知以及后续自动发货流程。</p>
+<h3 id="🚀-最终可以实现什么效果？"><a href="#🚀-最终可以实现什么效果？" class="headerlink" title="🚀 最终可以实现什么效果？"></a>🚀 最终可以实现什么效果？</h3><p>用户在 CFFK 商城选择商品</p>
+<p>⬇️</p>
+<p>创建订单</p>
+<p>⬇️</p>
+<p>进入 HashPay 收银台</p>
+<p>⬇️</p>
+<p>完成对应网络的支付</p>
+<p>⬇️</p>
+<p>商户核验支付结果</p>
+<p>⬇️</p>
+<p>商城处理订单及商品交付</p>
+<p>这样一来，原本独立的发卡商城和收款网关，就可以形成一套相互配合的系统。</p>
+<p>对于想研究数字商品商城、支付接口和 Cloudflare 部署的朋友来说，这个组合很值得体验。</p>
+<h2 id="六、哪些人适合研究这个项目？👀"><a href="#六、哪些人适合研究这个项目？👀" class="headerlink" title="六、哪些人适合研究这个项目？👀"></a>六、哪些人适合研究这个项目？👀</h2><p>我觉得下面几类用户可以重点关注：</p>
+<p><strong>👨‍💻 1. 已经搭建了自己商城的人</strong></p>
+<p>如果你的网站已经有商品和订单管理功能，可以研究如何通过 API 增加新的支付渠道。</p>
+<p><strong>🛍️ 2. 想搭建数字商品平台的人</strong></p>
+<p>例如卡密、兑换码、数字资料等虚拟商品，可以研究商城与收款网关的组合方案。</p>
+<p><strong>☁️ 3. Cloudflare 爱好者</strong></p>
+<p>如果你平时就在研究 Workers、D1、Queues 等服务，HashPay 是一个比较完整的实战项目。</p>
+<p><strong>🔌 4. 有 API 开发需求的人</strong></p>
+<p>项目提供了商户 API、签名验证、订单查询和加密回调等功能，可以作为支付接口开发的参考。</p>
+<h2 id="七、写在最后-✍️"><a href="#七、写在最后-✍️" class="headerlink" title="七、写在最后 ✍️"></a>七、写在最后 ✍️</h2><p>之前分享 CFFK 的时候，重点是如何利用 Cloudflare 搭建一个属于自己的发卡商城。</p>
+<p>这次的 HashPay，则把重点放在收款这一环节。</p>
+<p>一个负责商城、商品、订单和交付，另一个负责加密货币支付接口和订单通知。</p>
+<p>两个开源项目搭配起来，可以进一步完善整个数字商品交易系统。</p>
+<p>而且它们都可以利用 Cloudflare 相关服务进行部署，不必一开始就准备传统 VPS 服务器。</p>
+<p>⚠️ <strong>最后提醒一下：</strong> 支付系统涉及真实资金和交易数据，正式使用前一定要做好安全测试、密钥管理、订单核验和异常处理；还要确认所在地区及业务场景符合适用法律法规、平台规则和支付服务要求。不同链的手续费、确认时间和交易风险也需要提前了解。</p>
+<p>🎬 这次我也专门录制了 HashPay 的详细部署，以及与之前 CFFK 发卡系统对接的实操视频。</p>
+<p>如果你之前已经跟着教程搭建过 CFFK，这次可以继续把收款功能研究起来。</p>
+<p>🚀 喜欢 Cloudflare 免费部署、GitHub 开源项目和实用网站搭建教程的朋友，可以收藏一下！</p>
+<h2 id="代码指令："><a href="#代码指令：" class="headerlink" title="代码指令："></a><strong>代码指令：</strong></h2><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>TGBOT_TOKEN</code></td>
+<td>Telegram Bot Token，在 @Botfather 中创建机器人获取，这将作为通知及创建收款单的机器人。</td>
+</tr>
+<tr>
+<td><code>APP_SECRET</code></td>
+<td>随机生成，推荐32位，用于整个系统的加密，请勿设置过于简单</td>
+</tr>
+</tbody></table>
+<p><strong>@Botfather创建机器人开始指令</strong></p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">/newbot</span><br></pre></td></tr></table></figure>
+
+<p><strong>（设置名称）_bot</strong></p>
+<h2 id="相关截图："><a href="#相关截图：" class="headerlink" title="相关截图："></a><strong>相关截图：</strong></h2><p><img src="/skyblog/img/aixmb/1358/01.webp" alt="Ai星码博客"> <img src="/skyblog/img/aixmb/1358/02.webp" alt="Ai星码博客"> <img src="/skyblog/img/aixmb/1358/03.webp" alt="Ai星码博客"></p>
+<p><img src="/skyblog/img/aixmb/1358/04.webp" alt="Ai星码博客"></p>
+<h2 id="项目地址：点击进入"><a href="#项目地址：点击进入" class="headerlink" title="项目地址：点击进入"></a><strong>项目地址：<a target="_blank" rel="noopener" href="https://github.com/TGDash/HashPay?utm_source=chatgpt.com">点击进入</a></strong></h2><h2 id="CFFK发卡部署教程：https-aixmb-com-1340-html"><a href="#CFFK发卡部署教程：https-aixmb-com-1340-html" class="headerlink" title="CFFK发卡部署教程：https://aixmb.com/1340.html"></a><strong>CFFK发卡部署教程：<a target="_blank" rel="noopener" href="https://aixmb.com/1340.html">https://aixmb.com/1340.html</a></strong></h2>
+        </div>
+        <!-- .entry-content -->
+        <div class="single-reward">
+          <div class="reward-open">赏
+            <div class="reward-main">
+              <ul class="reward-row">
+                <li class="alipay-code"><img src="/skyblog/img/custom/donate/AliPayQR.webp"></li>
+                <li class="wechat-code"><img src="/skyblog/img/custom/donate/WeChanQR.webp"></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div style="text-align:center; width: 100%" class="social-share share-mobile" data-disabled="diandian, tencent"></div>
+        <footer class="post-footer">
+          <div class="post-tags">
+          </div>
+          <div class="post-share">
+            <div class="social-share sharehidden share-component"></div>
+            <i class="iconfont show-share icon-forward"></i>
+          </div>
+        </footer><!-- .entry-footer -->
+      </article>
+      <!-- #post-## -->
+      <div class="toc" style="background: none;"></div>
+      <section class="post-squares nextprev">
+        
+          
+            <div class="post-nepre half previous">
+          
+            <a href="/skyblog/2026/12/02/1372-%F0%9F%94%A5%20AI%20%E5%A6%82%E4%BD%95%E8%87%AA%E5%8A%A8%E5%8C%96%E9%83%A8%E7%BD%B2%E7%BD%91%E7%AB%99%EF%BC%9F%E4%B8%8D%E7%94%A8%E4%B9%B0%E6%9C%8D%E5%8A%A1%E5%99%A8%EF%BC%81Cloudflare%20%E9%9B%B6%E6%88%90%E6%9C%AC%E6%90%AD%E5%BB%BA%E7%A7%81%E4%BA%BA%E7%AC%94%E8%AE%B0%E7%B3%BB%E7%BB%9F%EF%BC%8C%E5%B0%8F%E7%99%BD%E4%B9%9F%E8%83%BD%E5%AD%A6%E4%BC%9A%EF%BC%81/" rel="prev">
+              <div class="background">
+                <img class="lazyload" src="https://cdn.jsdelivr.net/gh/honjun/cdn@1.6/img/loader/orange.progress-bar-stripe-loader.svg" data-src="/skyblog/img/aixmb/1372/cover.webp" style="width: 100%; height: 100%; object-fit: cover; pointer-events: none;" onerror="imgError(this,3)">
+              </div>
+              <span class="label">
+              Previous Post</span>
+              <div class="info">
+                <h3>
+                🔥 AI 如何自动化部署网站？不用买服务器！Cloudflare 零成本搭建私人笔记系统，小白也能学会！</h3>
+                <hr>
+              </div>
+            </a>
+          </div>
+        
+        
+          
+            <div class="post-nepre half next">
+          
+            <a href="/skyblog/2026/11/29/1351-%E4%B8%8D%E6%83%B3%E8%81%8A%E5%A4%A9%E8%AE%B0%E5%BD%95%E8%A2%AB%E4%BF%9D%E5%AD%98%EF%BC%9F%E8%BF%99%E4%B8%AA%E5%BC%80%E6%BA%90%E5%8A%A0%E5%AF%86%E8%81%8A%E5%A4%A9%E7%B3%BB%E7%BB%9F%E5%A4%AA%E6%9C%89%E6%84%8F%E6%80%9D%E4%BA%86%EF%BC%81Cloudflare%20%E5%85%8D%E8%B4%B9%E9%83%A8%E7%BD%B2%EF%BC%8C%E8%87%AA%E5%B7%B1%E6%90%AD%E5%BB%BA%E7%A7%81%E5%AF%86%E8%81%8A%E5%A4%A9%E5%AE%A4/" rel="next">
+              <div class="background">
+                <img class="lazyload" src="https://cdn.jsdelivr.net/gh/honjun/cdn@1.6/img/loader/orange.progress-bar-stripe-loader.svg" data-src="/skyblog/img/aixmb/1351/cover.webp" style="width: 100%; height: 100%; object-fit: cover; pointer-events: none;" onerror="imgError(this,3)">
+              </div>
+              <span class="label">
+              Next Post</span>
+              <div class="info">
+                <h3>
+                不想聊天记录被保存？这个开源加密聊天系统太有意思了！Cloudflare 免费部署，自己搭建私密聊天室</h3>
+                <hr>
+              </div>
+            </a>
+          </div>
+        
+      </section>
+      
+
+
+
+      <section class="author-profile">
+        <div class="info" itemprop="author" itemscope="" itemtype="https://schema.org/Person">
+          <a href="/skyblog/about/" class="profile gravatar"><img src="/skyblog/img/favicon.png" itemprop="image" alt="Sky" height="70" width="70"></a>
+          <div class="meta">
+            <span class="title">Author</span>
+            <h3 itemprop="name">
+            <a href="/skyblog/about/" itemprop="url" rel="author">Sky</a>
+            </h3>
+          </div>
+        </div>
+        <hr>
+        <p><i class="iconfont icon-write"></i>用文字记录技术与生活，欢迎交流。</p>
+      </section>
+    </main><!-- #main -->
+  </div><!-- #primary -->
+</div>
+
+
+
+    </div>    
+    <div class="ins-search">
+    <div class="ins-search-mask"></div>
+    <div class="ins-search-container">
+        <div class="ins-input-wrapper">
+            <input type="text" class="ins-search-input" placeholder="Type something..."/>
+            <span class="ins-close ins-selectable"><i class="fa fa-times-circle"></i></span>
+        </div>
+        <div class="ins-section-wrapper">
+            <div class="ins-section-container"></div>
+        </div>
+    </div>
+</div>
+<script>
+(function (window) {
+    var INSIGHT_CONFIG = {
+        TRANSLATION: {
+            POSTS: 'Posts',
+            // PAGES: 'Pages',
+            CATEGORIES: 'Categories',
+            TAGS: 'Tags',
+        },
+        ROOT_URL: '/skyblog/',
+        CONTENT_URL: '/skyblog/content.json',
+    };
+    window.INSIGHT_CONFIG = INSIGHT_CONFIG;
+})(window);
+</script>
+    <!-- <footer id="footer">
+  
+  <div class="outer">
+    <div id="footer-info" class="inner">
+      &copy; 2026 Sky<br>
+      powered_by <a href="http://hexo.io/" target="_blank">Hexo</a>
+    </div>
+  </div>
+</footer> -->
+<footer id="colophon" class="site-footer" role="contentinfo">
+  <div class="site-info">
+    <div class="footertext">
+      <div class="img-preload">
+        <img src="https://cdn.jsdelivr.net/gh/honjun/cdn@1.6/img/other/wordpress-rotating-ball-o.svg">
+        <img src="https://cdn.jsdelivr.net/gh/honjun/cdn@1.6/img/other/disqus-preloader.svg">
+      </div>
+      <p style="color: #666666;"></p>
+    </div>
+    <div class="footer-device">
+    <p style="font-family: 'Ubuntu', sans-serif;">
+        <span style="color: #b9b9b9;">© 2026 <a href="/skyblog/" style="color: #b9b9b9;;text-decoration: underline dotted rgba(0, 0, 0, .1);">Sky</a> · 基于 <a href="https://hexo.io/" target="_blank" style="color: #b9b9b9;;text-decoration: underline dotted rgba(0, 0, 0, .1);">Hexo</a> + <a href="https://github.com/honjun/hexo-theme-sakura" target="_blank" style="color: #b9b9b9;;text-decoration: underline dotted rgba(0, 0, 0, .1);">Sakura</a> <i class="iconfont icon-sakura rotating" style="color: #ffc0cb;display:inline-block"></i> 搭建 · 托管于 <a href="https://pages.github.com/" target="_blank" style="color: #b9b9b9;;text-decoration: underline dotted rgba(0, 0, 0, .1);">GitHub Pages</a>
+        </span>
+      </p>
+    </div>
+  </div><!-- .site-info -->
+</footer>
+
+
+
+<!-- <script src="/skyblog/js/tocbot.js"></script> -->
+<script type="text/javascript" src="/skyblog/js/lib.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/clipboard@2/dist/clipboard.min.js"></script>
+<script type="text/javascript" src="/skyblog/js/InsightSearch.js"></script>
+<script type="text/javascript" src="/skyblog/js/jquery.fancybox.min.js"></script>
+<script type="text/javascript" src="/skyblog/js/zoom.min.js"></script>
+<script type="text/javascript" src="/skyblog/js/sakura-app.js"></script>
+<script src="//cdn1.lncld.net/static/js/3.0.4/av-min.js"></script>
+<script src='//unpkg.com/valine@1.3.4/dist/Valine.min.js'></script>
+<script src="/skyblog/js/botui.js"></script>
+<!-- 不蒜子 网页计数器 -->
+<script src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+<!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/tocbot/4.4.2/tocbot.min.js"></script> -->
+<!-- 看板娘（Live2D 猫咪 tororo，脚本与模型均为本地资源，不依赖第三方 CDN） -->
+<script type="text/javascript" src="/skyblog/live2d/lib/L2Dwidget.min.js"></script>
+<script type="text/javascript">
+/* <![CDATA[ */
+if (window.L2Dwidget) {
+  L2Dwidget.init({
+    model: {
+      jsonPath: '/skyblog/live2d/models/tororo/tororo.model.json',
+      scale: 1
+    },
+    display: { superSample: 2, width: 150, height: 300, position: 'left', hOffset: 0, vOffset: 240 },
+    mobile: { show: false, scale: 0.5 },
+    react: { enable: true, opacityDefault: 0.7, opacityOnHover: 0.2 },
+    dialog: { enable: false }
+  });
+}
+/* ]]> */
+</script>
+<script type="text/javascript">
+/* <![CDATA[ */
+if (/Android|webOS|iPhone|iPod|BlackBerry/i.test(navigator.userAgent)) {
+  var Poi = {"pjax":"0","movies":{"url": "","name":"","live":"close"},"windowheight":"fixed","codelamp":"close","ajaxurl":"","order":"asc","formpostion":"bottom"};
+} else {
+  var Poi = {"pjax":"0","movies":{"url": "","name":"","live":"open"},"windowheight":"auto","codelamp":"close","ajaxurl":"","order":"asc","formpostion":"bottom"};
+}
+/* ]]> */
+
+</script>
+<script>
+$(document).ready(function() {
+  if ($(".toc").length > 0 && document.body.clientWidth > 1200) {
+    if ($(".pattern-center").length > 0) { //有图的情况
+      tocbot.init({
+          // Where to render the table of contents.
+          tocSelector: '.toc', // 放置目录的容器
+          // Where to grab the headings to build the table of contents.
+          contentSelector: '.entry-content', // 正文内容所在
+          // Which headings to grab inside of the contentSelector element.
+          scrollSmooth: true,
+          headingSelector: 'h1, h2, h3, h4, h5', // 需要索引的标题级别
+          headingsOffset: -400,
+          scrollSmoothOffset: -85
+      });
+    } else {
+      tocbot.init({
+          // Where to render the table of contents.
+          tocSelector: '.toc', // 放置目录的容器
+          // Where to grab the headings to build the table of contents.
+          contentSelector: '.entry-content', // 正文内容所在
+          // Which headings to grab inside of the contentSelector element.
+          scrollSmooth: true,
+          headingSelector: 'h1, h2, h3, h4, h5', // 需要索引的标题级别
+          headingsOffset: -85,
+          scrollSmoothOffset: -85
+      });
+    }
+    var offsetTop = $('.toc').offset().top - 95;
+    window.onscroll = function() {
+      var scrollTop = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop;
+      if (scrollTop >= offsetTop) {
+        $('.toc').addClass('toc-fixed');
+      } else {
+        $('.toc').removeClass('toc-fixed');
+      }
+    }
+  }
+});
+</script>
+
+    <div class="openNav no-select" style="height: 50px;">
+      <div class="iconflat no-select" style="width: 50px; height: 50px;">
+        <div class="icon"></div>
+      </div>
+      <div class="site-branding search-form-submit">
+        <i class="iconfont js-toggle-search iconsearch icon-search"></i>
+      </div>
+    </div>
+  </section>
+  <div id="mo-nav" class="">
+  <div class="m-avatar">
+    
+    <img src="/skyblog/img/favicon.png">
+  </div>
+  <p style="text-align: center; color: #333; font-weight: 900; font-family: 'Ubuntu', sans-serif; letter-spacing: 1.5px">Sky</p>
+  <p style="text-align: center; word-spacing: 20px;">
+    
+      
+        <a href="https://github.com/zhixiaotx" class="fa fa-github" target="_blank" style="color: #333; margin-left:20px"></a>
+      
+        <a href="https://weibo.com/" class="fa fa-weibo" target="_blank" style="color: #dd4b39; margin-left:20px"></a>
+      
+        <a href="https://im.qq.com/" class="fa fa-qq" target="_blank" style="color: #25c6fe; margin-left:20px"></a>
+      
+        <a href="mailto:liuliu19901110@gmail.com" class="fa fa-envelope" target="_blank" style="color: #dd4b39; margin-left:20px"></a>
+      
+    
+  </p>
+  <ul id="menu-new-1" class="menu">
+    
+      <li>
+        <a href="/skyblog/">
+          <span class="faa-parent animated-hover">
+            <i class="fa  fa-home" aria-hidden="true"></i>
+            首页
+          </span>
+        </a>
+        
+      </li>
+    
+      <li>
+        <a href="/skyblog/archives/">
+          <span class="faa-parent animated-hover">
+            <i class="fa  fa-archive" aria-hidden="true"></i>
+            归档
+          </span>
+        </a>
+        
+          <ul class="sub-menu">
+            
+              <li>
+                <a href="/skyblog/categories/%E6%8A%80%E6%9C%AF/">
+                  <i class="fa fa-code" aria-hidden="true"></i>
+                  技术
+                </a>
+              </li>
+            
+              <li>
+                <a href="/skyblog/categories/%E7%94%9F%E6%B4%BB/">
+                  <i class="fa fa-file-text-o" aria-hidden="true"></i>
+                  生活
+                </a>
+              </li>
+            
+              <li>
+                <a href="/skyblog/categories/%E8%B5%84%E6%BA%90/">
+                  <i class="fa fa-cloud-download" aria-hidden="true"></i>
+                  资源
+                </a>
+              </li>
+            
+              <li>
+                <a href="/skyblog/categories/%E9%9A%8F%E6%83%B3/">
+                  <i class="fa fa-commenting-o" aria-hidden="true"></i>
+                  随想
+                </a>
+              </li>
+            
+              <li>
+                <a href="/skyblog/categories/%E8%BD%AC%E8%BD%BD/">
+                  <i class="fa fa-book" aria-hidden="true"></i>
+                  转载
+                </a>
+              </li>
+            
+          </ul>
+        
+      </li>
+    
+      <li>
+        <a href="/skyblog/tags/">
+          <span class="faa-parent animated-hover">
+            <i class="fa  fa-tags" aria-hidden="true"></i>
+            标签
+          </span>
+        </a>
+        
+      </li>
+    
+      <li>
+        <a href="/skyblog/categories/">
+          <span class="faa-parent animated-hover">
+            <i class="fa  fa-folder-open" aria-hidden="true"></i>
+            分类
+          </span>
+        </a>
+        
+      </li>
+    
+      <li>
+        <a href="/skyblog/list/">
+          <span class="faa-parent animated-hover">
+            <i class="fa  fa-list-ul" aria-hidden="true"></i>
+            清单
+          </span>
+        </a>
+        
+          <ul class="sub-menu">
+            
+              <li>
+                <a href="/skyblog/tags/%E6%82%A6%E8%AF%BB/">
+                  <i class="fa fa-th-list faa-bounce" aria-hidden="true"></i>
+                  书单
+                </a>
+              </li>
+            
+              <li>
+                <a href="/skyblog/bangumi/">
+                  <i class="fa fa-film faa-vertical" aria-hidden="true"></i>
+                  番组
+                </a>
+              </li>
+            
+              <li>
+                <a href="/skyblog/music/">
+                  <i class="fa fa-headphones" aria-hidden="true"></i>
+                  歌单
+                </a>
+              </li>
+            
+              <li>
+                <a href="/skyblog/tags/%E5%9B%BE%E9%9B%86/">
+                  <i class="fa fa-photo" aria-hidden="true"></i>
+                  图集
+                </a>
+              </li>
+            
+          </ul>
+        
+      </li>
+    
+      <li>
+        <a href="/skyblog/comment/">
+          <span class="faa-parent animated-hover">
+            <i class="fa  fa-pencil-square-o" aria-hidden="true"></i>
+            留言板
+          </span>
+        </a>
+        
+      </li>
+    
+      <li>
+        <a href="/skyblog/links/">
+          <span class="faa-parent animated-hover">
+            <i class="fa  fa-link" aria-hidden="true"></i>
+            友人帐
+          </span>
+        </a>
+        
+      </li>
+    
+      <li>
+        <a href="/skyblog/about/">
+          <span class="faa-parent animated-hover">
+            <i class="fa  fa-heart" aria-hidden="true"></i>
+            关于
+          </span>
+        </a>
+        
+          <ul class="sub-menu">
+            
+              <li>
+                <a href="/skyblog/about/">
+                  <i class="fa fa-meetup" aria-hidden="true"></i>
+                  我？
+                </a>
+              </li>
+            
+              <li>
+                <a href="/skyblog/theme-sakura/">
+                  <i class="fa iconfont icon-sakura" aria-hidden="true"></i>
+                  主题
+                </a>
+              </li>
+            
+              <li>
+                <a href="/skyblog/lab/">
+                  <i class="fa fa-cogs" aria-hidden="true"></i>
+                  Lab
+                </a>
+              </li>
+            
+          </ul>
+        
+      </li>
+    
+  </ul>
+  <p style="text-align: center; font-size: 13px; color: #b9b9b9; padding: 0 12px 10px; line-height: 1.8;">
+    <span style="color: #b9b9b9;">© 2026 <a href="/skyblog/" style="color: #b9b9b9; text-decoration: underline dotted rgba(0, 0, 0, .1);">Sky</a> · 基于 <a href="https://hexo.io/" target="_blank" style="color: #b9b9b9; text-decoration: underline dotted rgba(0, 0, 0, .1);">Hexo</a> + <a href="https://github.com/honjun/hexo-theme-sakura" target="_blank" style="color: #b9b9b9; text-decoration: underline dotted rgba(0, 0, 0, .1);">Sakura</a> <i class="iconfont icon-sakura rotating" style="color: #ffc0cb; display: inline-block;"></i> 搭建 · 托管于 <a href="https://pages.github.com/" target="_blank" style="color: #b9b9b9; text-decoration: underline dotted rgba(0, 0, 0, .1);">GitHub Pages</a></span>
+  </p>
+</div>
+<button onclick="topFunction()" class="mobile-cd-top" id="moblieGoTop" title="Go to top" style="display: none;"><i class="fa fa-chevron-up" aria-hidden="true"></i></button>
+  
+<!-- 音乐播放器：myhkw.cn 免插件版（换歌单后同步改 _config.sakura.yml 里的 music.id / music.key） -->
+<script type="text/javascript" id="myhk"
+  src="https://myhkw.cn/api/player/178355703190"
+  key="178355703190"
+  m="1"></script>
+
+
+</body>
+</html>

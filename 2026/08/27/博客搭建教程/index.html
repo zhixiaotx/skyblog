@@ -473,6 +473,7 @@
 <li><a href="#%E7%AC%AC-25-%E6%AD%A5%E5%85%B3%E4%BA%8E%E4%B8%A4%E7%AF%87%E6%96%87%E7%AB%A0%E6%94%B9%E9%A1%B6%E7%BA%A7%E8%B7%AF%E5%BE%84--%E6%B8%85%E5%8D%95%E7%95%99%E8%A8%80%E6%9D%BF%E6%94%B9%E5%8D%A0%E4%BD%8D%E9%A1%B5">第 25 步：关于两篇文章改顶级路径 + 清单&#x2F;留言板改占位页</a></li>
 <li><a href="#%E7%AC%AC-26-%E6%AD%A5%E6%96%87%E7%AB%A0%E9%A1%B5%E4%BD%9C%E8%80%85%E4%BF%A1%E6%81%AF%E7%A9%BA%E5%A4%B4%E5%83%8F--%E7%A9%BA%E6%96%87%E5%AD%97%E4%BF%AE%E5%A4%8D">第 26 步：文章页作者信息空头像 &#x2F; 空文字修复</a></li>
 <li><a href="#%E7%AC%AC-27-%E6%AD%A5404-%E9%A1%B5%E9%93%BE%E6%8E%A5%E4%B8%8D%E5%86%8D%E5%86%99%E6%AD%BB-skyblog-%E5%89%8D%E7%BC%80">第 27 步：404 页链接不再写死 &#x2F;skyblog&#x2F; 前缀</a></li>
+<li><a href="#%E7%AC%AC-28-%E6%AD%A5%E4%BB%8E-wordpress-%E7%AB%99%E7%82%B9%E5%A2%9E%E9%87%8F%E5%90%8C%E6%AD%A5%E6%96%87%E7%AB%A0">第 28 步：从 WordPress 站点增量同步文章</a></li>
 <li><a href="#%E9%99%84%E5%BD%95-a%E5%91%BD%E4%BB%A4%E9%80%9F%E6%9F%A5">附录 A：命令速查</a></li>
 <li><a href="#%E9%99%84%E5%BD%95-b%E8%A1%80%E6%B3%AA%E9%81%BF%E5%9D%91%E6%B8%85%E5%8D%95">附录 B：血泪避坑清单</a></li>
 </ul>
@@ -1772,6 +1773,114 @@
 <li>普通页面用相对路径就够；404 这类兜底页用「相对路径兜底 + HEAD 探测确认」</li>
 <li>探测期间先禁用按钮，避免用户点到还没修正的地址</li>
 <li><code>skip_render</code> 能让自带完整 HTML 的独立文件逃过主题 layout</li>
+</ul>
+<hr>
+<h2 id="第-28-步：从-WordPress-站点增量同步文章"><a href="#第-28-步：从-WordPress-站点增量同步文章" class="headerlink" title="第 28 步：从 WordPress 站点增量同步文章"></a>第 28 步：从 WordPress 站点增量同步文章</h2><h3 id="28-1-场景"><a href="#28-1-场景" class="headerlink" title="28.1 场景"></a>28.1 场景</h3><p>博客里的文章全部来自另一个 WordPress 站点 <a target="_blank" rel="noopener" href="https://aixmb.com/">AI星码</a>，对方一直在更新。<br>我们需要「<strong>只把新增的搬过来</strong>」，而不是每次全量重抓 —— 全量会覆盖手工调过的正文、重复下载几百张图。</p>
+<h3 id="28-2-WordPress-自带-REST-API"><a href="#28-2-WordPress-自带-REST-API" class="headerlink" title="28.2 WordPress 自带 REST API"></a>28.2 WordPress 自带 REST API</h3><p>WordPress 5.0+ 默认开放 JSON API，不用登录、不用爬 HTML：</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">curl <span class="string">&quot;https://aixmb.com/wp-json/wp/v2/posts?per_page=100&amp;page=1&quot;</span></span><br></pre></td></tr></table></figure>
+
+<p>响应头里还有总数，方便先探路：</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">X-WP-Total: 88</span><br><span class="line">X-WP-TotalPages: 1</span><br></pre></td></tr></table></figure>
+
+<p>常用端点：</p>
+<table>
+<thead>
+<tr>
+<th>端点</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>/wp-json/wp/v2/posts</code></td>
+<td>文章列表（<code>per_page</code> 最大 100）</td>
+</tr>
+<tr>
+<td><code>/wp-json/wp/v2/posts/{id}</code></td>
+<td>单篇全文（列表里的 <code>content</code> 常被截断）</td>
+</tr>
+<tr>
+<td><code>/wp-json/wp/v2/categories</code></td>
+<td>分类 id → 名称</td>
+</tr>
+<tr>
+<td><code>/wp-json/wp/v2/media/{id}</code></td>
+<td>附件，<code>source_url</code> 就是封面原图</td>
+</tr>
+</tbody></table>
+<h3 id="28-3-增量判断：靠文件名里的-id"><a href="#28-3-增量判断：靠文件名里的-id" class="headerlink" title="28.3 增量判断：靠文件名里的 id"></a>28.3 增量判断：靠文件名里的 id</h3><p>导入时把 WordPress 的 post id 写进文件名：</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">source/_posts/&#123;id&#125;-&#123;标题&#125;.md</span><br></pre></td></tr></table></figure>
+
+<p>这样判断增量只要一行：</p>
+<figure class="highlight python"><table><tr><td class="code"><pre><span class="line">local = &#123;&#125;</span><br><span class="line"><span class="keyword">for</span> name <span class="keyword">in</span> os.listdir(POSTS_DIR):</span><br><span class="line">    m = re.<span class="keyword">match</span>(<span class="string">r&quot;^(\d+)-&quot;</span>, name)</span><br><span class="line">    <span class="keyword">if</span> m:</span><br><span class="line">        local[m.group(<span class="number">1</span>)] = name</span><br><span class="line"></span><br><span class="line">targets = [p <span class="keyword">for</span> p <span class="keyword">in</span> remote <span class="keyword">if</span> <span class="built_in">str</span>(p[<span class="string">&quot;id&quot;</span>]) <span class="keyword">not</span> <span class="keyword">in</span> local]</span><br></pre></td></tr></table></figure>
+
+<p>id 是稳定不变的，标题改了最多是文件改名，<strong>不会重复导入</strong>。<br>比「按标题比对」可靠得多 —— 标题里的 emoji、全角符号、空格稍有变化就匹配不上了。</p>
+<h3 id="28-4-本轮同步（2026-12-05）"><a href="#28-4-本轮同步（2026-12-05）" class="headerlink" title="28.4 本轮同步（2026-12-05）"></a>28.4 本轮同步（2026-12-05）</h3><figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">远端 88 篇   本地 84 篇   待处理 4 篇</span><br></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>id</th>
+<th>日期</th>
+<th>标题</th>
+<th>配图</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1408</td>
+<td>2026-12-05</td>
+<td>🆓 又发现一个长期免费的域名！支持 IPv4、IPv6，NAS 和个人服务器都能用！</td>
+<td>cover + 01.png</td>
+</tr>
+<tr>
+<td>1372</td>
+<td>2026-12-02</td>
+<td>🔥 AI 如何自动化部署网站？不用买服务器！Cloudflare 零成本搭建私人笔记系统</td>
+<td>cover + 01.webp</td>
+</tr>
+<tr>
+<td>1358</td>
+<td>2026-12-01</td>
+<td>🔥 不用买服务器！Cloudflare 免费搭建 USDT 收款系统，还能对接自己的发卡商城！</td>
+<td>cover + 01~04.webp</td>
+</tr>
+<tr>
+<td>1351</td>
+<td>2026-11-29</td>
+<td>不想聊天记录被保存？这个开源加密聊天系统太有意思了！Cloudflare 免费部署</td>
+<td>cover + 01~02.webp</td>
+</tr>
+</tbody></table>
+<p>文章 84 → 88 篇，构建文件 693 → 713 个，全站图片引用 0 处失效。</p>
+<h3 id="28-5-转换规则"><a href="#28-5-转换规则" class="headerlink" title="28.5 转换规则"></a>28.5 转换规则</h3><p><strong>front-matter</strong> 只留五个键，和老文章保持一致：</p>
+<figure class="highlight yaml"><table><tr><td class="code"><pre><span class="line"><span class="meta">---</span></span><br><span class="line"><span class="attr">title:</span> <span class="string">&quot;标题原文&quot;</span></span><br><span class="line"><span class="attr">date:</span> <span class="number">2026-12-05 13:48:16</span>        <span class="comment"># WP 的 date，不加引号</span></span><br><span class="line"><span class="attr">updated:</span> <span class="number">2026-12-05 19:46:55</span>     <span class="comment"># WP 的 modified</span></span><br><span class="line"><span class="attr">photos:</span></span><br><span class="line">  <span class="bullet">-</span> <span class="string">&quot;/img/aixmb/1408/cover.webp&quot;</span></span><br><span class="line"><span class="attr">categories:</span></span><br><span class="line">  <span class="bullet">-</span> <span class="string">&quot;免费资源&quot;</span></span><br><span class="line"><span class="meta">---</span></span><br></pre></td></tr></table></figure>
+
+<blockquote>
+<p>💡 不要「顺手」补上 <code>tags</code> &#x2F; <code>description</code> &#x2F; <code>author</code> —— 已有的 84 篇都没有，<br>补了新文章就会和旧文章样式不一致。<strong>格式一致性优先于「完整性」。</strong></p>
+</blockquote>
+<p><strong>图片</strong>：封面取 <code>featured_media</code> → <code>cover.{ext}</code>；正文图按出现顺序 <code>01.{ext}</code> <code>02.{ext}</code>。<br>扩展名沿用原图，已存在的跳过，所以重复跑不会重复下载。</p>
+<p><strong>三个必须清洗的点</strong>：</p>
+<ol>
+<li><p><strong>删「视频讲解 &#x2F; YouTube &#x2F; 哔哩哔哩」标题块</strong> —— 本地博客没有对应内容，留着就是三个空标题</p>
+</li>
+<li><p><strong>还原 <code>golink</code> 跳转</strong> —— 原文外链被站点包成 <code>?golink=&lt;base64&gt;&amp;nonce=xxx</code>：</p>
+<figure class="highlight python"><table><tr><td class="code"><pre><span class="line">token = re.search(<span class="string">r&quot;golink=([^&amp;]+)&quot;</span>, href).group(<span class="number">1</span>)</span><br><span class="line">token += <span class="string">&quot;=&quot;</span> * (-<span class="built_in">len</span>(token) % <span class="number">4</span>)          <span class="comment"># 补 padding，否则 b64decode 会报错</span></span><br><span class="line">real = base64.b64decode(token).decode(<span class="string">&quot;utf-8&quot;</span>)</span><br></pre></td></tr></table></figure>
+
+<p>不还原就会把你的读者导到别人的跳转页。</p>
+</li>
+<li><p><strong>图片取 <code>data-src</code> 不取 <code>src</code></strong> —— 站点的 <code>src</code> 全是 <code>thumbnail-lg.svg</code> 占位图，<br>真正的原图在 <code>data-src</code>。</p>
+</li>
+</ol>
+<h3 id="28-6-怎么跑"><a href="#28-6-怎么跑" class="headerlink" title="28.6 怎么跑"></a>28.6 怎么跑</h3><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line"><span class="comment"># 1. 先看差异，不写文件</span></span><br><span class="line">python tools/import_aixmb.py --dry-run</span><br><span class="line"></span><br><span class="line"><span class="comment"># 2. 增量同步（默认只补缺失）</span></span><br><span class="line">python tools/import_aixmb.py</span><br><span class="line"></span><br><span class="line"><span class="comment"># 3. 只处理指定几篇</span></span><br><span class="line">python tools/import_aixmb.py --ids 1408 1372</span><br><span class="line"></span><br><span class="line"><span class="comment"># 4. 强制重生成（会覆盖手工改动，慎用）</span></span><br><span class="line">python tools/import_aixmb.py --ids 1408 --force</span><br><span class="line"></span><br><span class="line"><span class="comment"># 5. 连远端改过的文章一起刷新</span></span><br><span class="line">python tools/import_aixmb.py --update</span><br></pre></td></tr></table></figure>
+
+<h3 id="28-7-自检"><a href="#28-7-自检" class="headerlink" title="28.7 自检"></a>28.7 自检</h3><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line"><span class="comment"># 1. 还有没有遗漏（应为 0 篇）</span></span><br><span class="line">python tools/import_aixmb.py --dry-run</span><br><span class="line"></span><br><span class="line"><span class="comment"># 2. 全站图片引用是否都能对上文件</span></span><br><span class="line">python -c <span class="string">&quot;</span></span><br><span class="line"><span class="string">import glob, os, re</span></span><br><span class="line"><span class="string">bad = 0</span></span><br><span class="line"><span class="string">for p in glob.glob(&#x27;source/_posts/[0-9]*.md&#x27;):</span></span><br><span class="line"><span class="string">    for pid, name in re.findall(r&#x27;/img/aixmb/(\d+)/([^)\s\&quot;\&#x27;]+)&#x27;, open(p, encoding=&#x27;utf-8&#x27;).read()):</span></span><br><span class="line"><span class="string">        if not os.path.exists(f&#x27;source/img/aixmb/&#123;pid&#125;/&#123;name&#125;&#x27;):</span></span><br><span class="line"><span class="string">            bad += 1</span></span><br><span class="line"><span class="string">print(&#x27;broken refs:&#x27;, bad)</span></span><br><span class="line"><span class="string">&quot;</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 3. 构建后看新页面是否生成</span></span><br><span class="line">npx hexo clean &amp;&amp; npx hexo generate</span><br><span class="line"><span class="built_in">ls</span> public/2026/12/</span><br></pre></td></tr></table></figure>
+
+<p>实测输出：<code>待处理 0 篇</code>、<code>broken refs: 0</code>、<code>public/2026/12/</code> 下有 <code>01 02 05</code> 三个日期目录。</p>
+<h3 id="28-8-小结"><a href="#28-8-小结" class="headerlink" title="28.8 小结"></a>28.8 小结</h3><ul>
+<li>WordPress 站点优先用 REST API，不要爬 HTML</li>
+<li>增量靠<strong>稳定 id</strong>（写进文件名），不要靠标题</li>
+<li>转换前先看 2~3 篇已有产物，把格式对齐再批量跑</li>
+<li>外链的 <code>golink</code> 包装记得解码，否则是把读者送给别人</li>
+<li>图片找 <code>data-src</code>，<code>src</code> 往往是懒加载占位图</li>
 </ul>
 <hr>
 <p><strong>恭喜读到这里！</strong> 现在你已经能从零搭起并上线一个 Hexo + Sakura 博客了。<br>剩下就是多写、多改、多看 <code>npx hexo server</code> 的实时预览。<br>有问题就回看本教程的排错表，或者到 <a target="_blank" rel="noopener" href="https://hexo.io/zh-cn/docs/">Hexo 文档</a> 查。</p>

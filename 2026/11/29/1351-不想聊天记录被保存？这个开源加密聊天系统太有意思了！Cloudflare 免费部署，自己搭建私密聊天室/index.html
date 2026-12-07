@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0" name="viewport">
+  
+  <title itemprop="name">不想聊天记录被保存？这个开源加密聊天系统太有意思了！Cloudflare 免费部署，自己搭建私密聊天室 | 我的技术博客</title>
+  
+    <link rel="shortcut icon" href="/skyblog/img/favicon.png">
+  
+  <meta http-equiv="x-dns-prefetch-control" content="on">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Noto+SerifMerriweather|Merriweather+Sans|Source+Code+Pro|Ubuntu:400,700|Noto+Serif+SC" media="all">
+  <link rel="dns-prefetch" href="//cdn.jsdelivr.net">
+  <link rel="stylesheet" id="saukra_css-css" href="/skyblog/css/style.css" type="text/css" media="all">
+  <link rel="stylesheet" href="/skyblog/css/lib.min.css" media="all">
+  <link rel="stylesheet" href="/skyblog/css/font.css" media="all">
+  <link rel="stylesheet" href="/skyblog/css/insight.css" media="all">
+  <link rel="stylesheet" href="/skyblog/css/jquery.fancybox.min.css" media="all">
+  <link rel="stylesheet" href="/skyblog/css/zoom.css" media="all">
+  <link rel="stylesheet" type="text/css" href="/skyblog/css/sharejs.css">
+<!--   <link rel="stylesheet" id="saukra_css-css" href="https://2heng.xin/wp-content/cache/autoptimize/css/autoptimize_ad42a61f4c7d4bdd9f91afcff6b5dda5.css
+" type="text/css" media="all"> -->
+  <script>
+  /*Initial Variables*/
+  var mashiro_option = new Object();
+  var mashiro_global = new Object();
+  mashiro_option.NProgressON = true;
+  /* 
+   * 邮箱信息之类的东西可以填在这里，这些js变量基本都作用于sakura-app.js
+   * 这样的设置仅是为了方便在基于PHP开发的主题中设置js变量，既然移植到了Node上，我想或许可以精简这一逻辑吧
+   */
+  mashiro_option.email_domain = "";
+  mashiro_option.email_name = "";
+  mashiro_option.cookie_version_control = "";
+  mashiro_option.qzone_autocomplete = false;
+  mashiro_option.site_name = "Sky";
+  mashiro_option.author_name = "Sky";
+  mashiro_option.site_url = "https://zhixiaotx.github.io/skyblog";
+  mashiro_option.v_appId = "GyC3NzMvd0hT9Yyd2hYIC0MN-gzGzoHsz";
+  mashiro_option.v_appKey = "mgOpfzbkHYqU92CV4IDlAUHQ";
+  mashiro_option.mathjax = "0";
+  mashiro_option.qq_api_url = "https://api.mashiro.top/qqinfo/"; 
+  mashiro_option.qq_avatar_api_url = "https://api.mashiro.top/qqinfo/";
+
+  // mashiro_option.jsdelivr_css_src = "https://cdn.jsdelivr.net/gh/moezx/cdn@3.4.5/css/lib.min.css";
+  // mashiro_option.float_player_on = true;
+
+  /*End of Initial Variables*/
+  </script>
+  <script type="text/javascript">
+  
+  var bg = "/skyblog/img/wallpaper/anime-scene.webp,/skyblog/img/wallpaper/china-city.webp,/skyblog/img/wallpaper/night-clouds.webp,/skyblog/img/wallpaper/city-night.webp,/skyblog/img/wallpaper/beach-sailboat.webp,/skyblog/img/wallpaper/country-cottage.webp,/skyblog/img/wallpaper/hammock.webp,/skyblog/img/wallpaper/bookshelf.webp".split(",");
+  var bgindex = Math.floor(Math.random()*bg.length);
+  if (!!window.ActiveXObject || "ActiveXObject" in window) { //is IE?
+    alert('朋友，IE浏览器未适配哦~');
+  }
+  </script>
+  <style type="text/css">
+  .hljs-ln{border-collapse:collapse}.hljs-ln td{padding:0}.hljs-ln-n:before{content:attr(data-line-number)}
+  </style>
+  <style type="text/css">.site-top .lower nav{display:block !important;}.author-profile i,.post-like a,.post-share .show-share,.sub-text,.we-info a,span.sitename,.post-more i:hover,#pagination a:hover,.post-content a:hover,.float-content i:hover{color:#FE9600}.feature i,.download,.navigator i:hover,.links ul li:before,.ar-time i,span.ar-circle,.object,.comment .comment-reply-link,.siren-checkbox-radio:checked + .siren-checkbox-radioInput:after{background:#FE9600}::-webkit-scrollbar-thumb{background:#FE9600}.download,.navigator i:hover,.link-title,.links ul li:hover,#pagination a:hover,.comment-respond input[type='submit']:hover{border-color:#FE9600}.entry-content a:hover,.site-info a:hover,.comment h4 a,#comments-navi a.prev,#comments-navi a.next,.comment h4 a:hover,.site-top ul li a:hover,.entry-title a:hover,#archives-temp h3,span.page-numbers.current,.sorry li a:hover,.site-title a:hover,i.iconfont.js-toggle-search.iconsearch:hover,.comment-respond input[type='submit']:hover{color:#FE9600}.comments .comments-main{display:block !important;}.comments .comments-hidden{display:none !important;}background-position:center center;background-attachment:inherit;}
+  </style>
+<meta name="generator" content="Hexo 8.1.2"><link rel="alternate" href="/skyblog/atom.xml" title="我的技术博客" type="application/atom+xml">
+</head>
+
+<body class="page-template page-template-user page-template-page-analytics page-template-userpage-analytics-php page page-id-1297 chinese-font serif isWebKit">
+  <div class="scrollbar" id="bar">
+  </div>
+  <a href="#" class="cd-top faa-float animated"></a>
+  <section id="main-container">
+    <div class="headertop ">
+  <div id="banner_wave_1"></div>
+  <div id="banner_wave_2"></div>
+  <figure id="centerbg" class="centerbg">
+    <div class="focusinfo no-select">
+      <div class="header-tou">
+        <a href="https://zhixiaotx.github.io/skyblog">
+          
+          
+          <img src="/skyblog/img/favicon.png">
+          
+        </a>
+      </div>
+      <div class="header-info">
+        <p>基于 Hexo + Sakura 搭建的二次元技术博客</p>
+        <div class="top-social_v2">
+          <li id="bg-pre">
+            <img class="flipx" src="https://cdn.jsdelivr.net/gh/honjun/cdn@1.6/img/other/next-b.svg">
+          </li>
+          
+            
+              
+              
+              
+                <li>
+                  <a href="https://github.com/zhixiaotx" target="_blank" class="social-github" title="github">
+                    <img src="/skyblog/img/social/github.svg">
+                  </a>
+                </li>
+              
+            
+              
+              
+              
+                <li>
+                  <a href="https://weibo.com/" target="_blank" class="social-github" title="sina">
+                    <img src="/skyblog/img/social/sina.svg">
+                  </a>
+                </li>
+              
+            
+              
+              
+              
+                <li>
+                  <a href="https://music.163.com/" target="_blank" class="social-github" title="wangyiyun">
+                    <img src="/skyblog/img/social/wangyiyun.svg">
+                  </a>
+                </li>
+              
+            
+              
+              
+              
+                <li>
+                  <a href="https://www.zhihu.com/" target="_blank" class="social-github" title="zhihu">
+                    <img src="/skyblog/img/social/zhihu.svg">
+                  </a>
+                </li>
+              
+            
+              
+              
+              
+                <li>
+                  <a href="mailto:liuliu19901110@gmail.com" target="_blank" class="social-github" title="email">
+                    <img src="/skyblog/img/social/email.svg">
+                  </a>
+                </li>
+              
+            
+              
+              
+              
+                <li class="wechat">
+                  <a target="_blank" rel="noopener" href="https://weixin.qq.com/">
+                    <img src="/skyblog/img/social/wechat.svg">
+                  </a>
+                  <div class="wechatInner">
+                    
+                    <img src="/skyblog/img/custom/wechat.webp">
+                  </div>
+                </li>
+              
+            
+              
+              
+              
+                <li class="wechat">
+                  <a target="_blank" rel="noopener" href="https://mp.weixin.qq.com/">
+                    <img src="/skyblog/img/social/wechat.svg">
+                  </a>
+                  <div class="wechatInner">
+                    
+                    <img src="/skyblog/img/custom/wechat-mp.webp">
+                  </div>
+                </li>
+              
+            
+          
+          <li id="bg-next">
+            <img src="https://cdn.jsdelivr.net/gh/honjun/cdn@1.6/img/other/next-b.svg">
+          </li>
+        </div>
+      </div>
+    </div>
+  </figure>
+  
+  <div id="video-container" style="display:none">
+    <video style="object-fit: fill" id="bgvideo" class="video" video-name="" src="" width="auto" preload="none">
+    </video>
+  </div>
+  <div class="headertop-down faa-float animated" onclick="headertop_down()">
+    <span>
+      <i class="fa fa-chevron-down" aria-hidden="true">
+      </i>
+    </span>
+  </div>
+</div>
+    <div id="page" class="site wrapper">
+      <header class="site-header no-select gizle sabit" role="banner">
+  <div class="site-top">
+    <div class="site-branding">
+      <span class="site-title">
+        <span class="logolink moe-mashiro">
+          <a href="/skyblog/" style="display:inline-flex;align-items:center;gap:8px;float:left">
+            
+            
+            <img class="site-logo-avatar" src="/skyblog/img/favicon.png" alt="Sky" style="width:30px;height:30px;border-radius:50%;object-fit:cover;margin:0;flex:0 0 auto;opacity:1;box-shadow:0 0 4px rgba(0,0,0,.15)">
+            <span class="sakurasono"></span>
+            <span class="shironeko">Sky</span>
+          </a>
+        </span>
+      </span>
+    </div>
+    <div class="searchbox search-form-submit">
+      <i class="iconfont js-toggle-search iconsearch icon-search">
+      </i>
+    </div>
+    <div id="show-nav" class="showNav mobile-fit">
+      <div class="line line1">
+      </div>
+      <div class="line line2">
+      </div>
+      <div class="line line3">
+      </div>
+    </div>
+    <div class="lower-cantiner">
+      <div class="lower">
+        <nav class="mobile-fit-control hide">
+          <ul id="menu-new" class="menu">
+            
+              <li>
+                <a href="/skyblog/">
+                  <span class="faa-parent animated-hover">
+                    <i class="fa  fa-home" aria-hidden="true"></i>
+                    首页
+                  </span>
+                </a>
+                
+              </li>
+            
+              <li>
+                <a href="/skyblog/archives/">
+                  <span class="faa-parent animated-hover">
+                    <i class="fa  fa-archive" aria-hidden="true"></i>
+                    归档
+                  </span>
+                </a>
+                
+                  <ul class="sub-menu">
+                    
+                      <li>
+                        <a href="/skyblog/categories/%E6%8A%80%E6%9C%AF/">
+                          <i class="fa fa-code" aria-hidden="true"></i>
+                          技术
+                        </a>
+                      </li>
+                    
+                      <li>
+                        <a href="/skyblog/categories/%E7%94%9F%E6%B4%BB/">
+                          <i class="fa fa-file-text-o" aria-hidden="true"></i>
+                          生活
+                        </a>
+                      </li>
+                    
+                      <li>
+                        <a href="/skyblog/categories/%E8%B5%84%E6%BA%90/">
+                          <i class="fa fa-cloud-download" aria-hidden="true"></i>
+                          资源
+                        </a>
+                      </li>
+                    
+                      <li>
+                        <a href="/skyblog/categories/%E9%9A%8F%E6%83%B3/">
+                          <i class="fa fa-commenting-o" aria-hidden="true"></i>
+                          随想
+                        </a>
+                      </li>
+                    
+                      <li>
+                        <a href="/skyblog/categories/%E8%BD%AC%E8%BD%BD/">
+                          <i class="fa fa-book" aria-hidden="true"></i>
+                          转载
+                        </a>
+                      </li>
+                    
+                  </ul>
+                
+              </li>
+            
+              <li>
+                <a href="/skyblog/tags/">
+                  <span class="faa-parent animated-hover">
+                    <i class="fa  fa-tags" aria-hidden="true"></i>
+                    标签
+                  </span>
+                </a>
+                
+              </li>
+            
+              <li>
+                <a href="/skyblog/categories/">
+                  <span class="faa-parent animated-hover">
+                    <i class="fa  fa-folder-open" aria-hidden="true"></i>
+                    分类
+                  </span>
+                </a>
+                
+              </li>
+            
+              <li>
+                <a href="/skyblog/list/">
+                  <span class="faa-parent animated-hover">
+                    <i class="fa  fa-list-ul" aria-hidden="true"></i>
+                    清单
+                  </span>
+                </a>
+                
+                  <ul class="sub-menu">
+                    
+                      <li>
+                        <a href="/skyblog/tags/%E6%82%A6%E8%AF%BB/">
+                          <i class="fa fa-th-list faa-bounce" aria-hidden="true"></i>
+                          书单
+                        </a>
+                      </li>
+                    
+                      <li>
+                        <a href="/skyblog/bangumi/">
+                          <i class="fa fa-film faa-vertical" aria-hidden="true"></i>
+                          番组
+                        </a>
+                      </li>
+                    
+                      <li>
+                        <a href="/skyblog/music/">
+                          <i class="fa fa-headphones" aria-hidden="true"></i>
+                          歌单
+                        </a>
+                      </li>
+                    
+                      <li>
+                        <a href="/skyblog/tags/%E5%9B%BE%E9%9B%86/">
+                          <i class="fa fa-photo" aria-hidden="true"></i>
+                          图集
+                        </a>
+                      </li>
+                    
+                  </ul>
+                
+              </li>
+            
+              <li>
+                <a href="/skyblog/comment/">
+                  <span class="faa-parent animated-hover">
+                    <i class="fa  fa-pencil-square-o" aria-hidden="true"></i>
+                    留言板
+                  </span>
+                </a>
+                
+              </li>
+            
+              <li>
+                <a href="/skyblog/links/">
+                  <span class="faa-parent animated-hover">
+                    <i class="fa  fa-link" aria-hidden="true"></i>
+                    友人帐
+                  </span>
+                </a>
+                
+              </li>
+            
+              <li>
+                <a href="/skyblog/about/">
+                  <span class="faa-parent animated-hover">
+                    <i class="fa  fa-heart" aria-hidden="true"></i>
+                    关于
+                  </span>
+                </a>
+                
+                  <ul class="sub-menu">
+                    
+                      <li>
+                        <a href="/skyblog/about/">
+                          <i class="fa fa-meetup" aria-hidden="true"></i>
+                          我？
+                        </a>
+                      </li>
+                    
+                      <li>
+                        <a href="/skyblog/theme-sakura/">
+                          <i class="fa iconfont icon-sakura" aria-hidden="true"></i>
+                          主题
+                        </a>
+                      </li>
+                    
+                      <li>
+                        <a href="/skyblog/lab/">
+                          <i class="fa fa-cogs" aria-hidden="true"></i>
+                          Lab
+                        </a>
+                      </li>
+                    
+                  </ul>
+                
+              </li>
+            
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </div>
+</header>
+
+      <link rel="stylesheet" type="text/css" href="/skyblog/css/sharejs.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tocbot/4.4.2/tocbot.css">
+
+<div class="pattern-center-blank"></div>
+
+  <div class="pattern-center single-center">
+    <!-- 有配图默认渲染第一张 -->
+    <div class="pattern-attachment-img lazyload" style="background-image: url(/skyblog/img/aixmb/1351/cover.webp);" src="https://cdn.jsdelivr.net/gh/honjun/cdn@1.6/img/loader/orange.progress-bar-stripe-loader.svg" data-src="/skyblog/img/aixmb/1351/cover.webp">
+    </div>
+    <header class="pattern-header single-header">
+      <h1 class="entry-title">
+      不想聊天记录被保存？这个开源加密聊天系统太有意思了！Cloudflare 免费部署，自己搭建私密聊天室</h1>
+      <p class="entry-census">
+        <span>
+          <a href="/skyblog/about/">
+            <img src="/skyblog/img/favicon.png" alt="Sky">
+          </a>
+        </span>
+        <span>
+          <a href="/skyblog/about/">Sky</a>
+        </span>
+        <span class="bull">
+        ·</span>
+        2026-11-29<span class="bull">
+        ·</span>
+      <span id="busuanzi_value_page_pv"></span>次阅读</p>
+    </header>
+  </div>
+
+<div id="content" class="site-content">
+  <div id="primary" class="content-area">
+    <main id="main" class="site-main" role="main">
+      <article id="post-1" class="post-1 post type-post status-publish format-standard has-post-thumbnail hentry category-uncategorized">
+        <div class="toc"></div>
+        <!--<div class="toc-entry-content"><!-- 套嵌目录使用（主要为了支援评论）-->
+        
+        <div class="entry-content">
+          <p>平时聊天的时候，你有没有想过一个问题：我们发送出去的消息，究竟会经过哪些地方？聊天内容会不会被服务器保存？如果只是临时交流一些事情，有没有一种更简单、更注重隐私的聊天方式？</p>
+<p>最近在 GitHub 上发现了一个挺有意思的开源项目：<strong>NodeCrypt</strong>。</p>
+<p>它不是普通的网页聊天工具，而是一个主打端到端加密的在线聊天系统。</p>
+<p>最吸引人的地方在于：消息加密和解密都在用户自己的浏览器中完成，服务器主要负责转发加密数据；项目还采用不使用持久化数据库保存聊天消息的设计。</p>
+<p>更重要的是，它支持部署到 Cloudflare Workers，不需要自己购买传统 VPS 服务器，就能搭建一个独立的网页聊天系统。</p>
+<p>如果你平时喜欢研究开源项目，或者一直想拥有一个属于自己的聊天网页，这个项目可以收藏一下！🔐</p>
+<h2 id="🔐-一、NodeCrypt-到底是什么？"><a href="#🔐-一、NodeCrypt-到底是什么？" class="headerlink" title="🔐 一、NodeCrypt 到底是什么？"></a>🔐 一、NodeCrypt 到底是什么？</h2><p>简单来说，NodeCrypt 就是一个可以自己部署的网页端到端加密聊天系统。</p>
+<p>它采用零知识架构设计，聊天内容在发送之前会先在客户端进行加密，接收方再在自己的浏览器中完成解密。</p>
+<p>服务器负责通信中转，但按照项目的设计，无法直接读取聊天消息的明文内容。</p>
+<p>和普通聊天网页相比，它更关注的是通信隐私，而不是复杂的社交功能。</p>
+<p>项目主要使用：</p>
+<ul>
+<li>前端：原生 JavaScript</li>
+<li>后端：Cloudflare Workers</li>
+<li>实时通信：WebSocket</li>
+<li>房间管理：Durable Objects</li>
+<li>构建工具：Vite</li>
+</ul>
+<p>整个项目采用模块化结构，代码开源，感兴趣的朋友还可以直接研究它的实现方式。</p>
+<h2 id="🛡️-二、它有哪些实用功能？"><a href="#🛡️-二、它有哪些实用功能？" class="headerlink" title="🛡️ 二、它有哪些实用功能？"></a>🛡️ 二、它有哪些实用功能？</h2><h3 id="1-端到端加密，聊天内容不以明文传输"><a href="#1-端到端加密，聊天内容不以明文传输" class="headerlink" title="1. 端到端加密，聊天内容不以明文传输"></a>1. 端到端加密，聊天内容不以明文传输</h3><p>这是整个项目最核心的功能。</p>
+<p>消息不是普通文本直接发送，而是先在客户端完成加密，再通过服务器进行中转。</p>
+<p>项目使用了 RSA-2048、ECDH-P384、Curve25519、AES-256、ChaCha20、SHA-256 等密码学技术。</p>
+<p>简单理解，就是聊天双方建立加密通信关系，消息在传输过程中保持加密状态。</p>
+<p>服务器承担的是中转角色，而不是直接读取聊天内容。</p>
+<p>对于关注个人隐私、喜欢研究加密通信的朋友来说，这个设计很值得了解。</p>
+<h3 id="2-无需注册账号，支持临时匿名聊天-👤"><a href="#2-无需注册账号，支持临时匿名聊天-👤" class="headerlink" title="2. 无需注册账号，支持临时匿名聊天 👤"></a>2. 无需注册账号，支持临时匿名聊天 👤</h3><p>有时候只是想和朋友临时交流几句话，没必要专门注册一个账号，更不想填写一堆个人资料。</p>
+<p>NodeCrypt 支持匿名交流，不需要按照传统社交软件的方式建立完整账号体系，就可以进入聊天室。</p>
+<p>对于临时讨论、技术交流、朋友之间分享信息等场景，会方便不少。</p>
+<h3 id="3-房间密码保护-🔑"><a href="#3-房间密码保护-🔑" class="headerlink" title="3. 房间密码保护 🔑"></a>3. 房间密码保护 🔑</h3><p>项目支持聊天室密码机制。</p>
+<p>加入聊天室时，需要使用对应的房间密码参与密钥派生。</p>
+<p>不同密码对应不同的加密环境，密码不一致的用户无法正常解密彼此的消息。</p>
+<p>所以，创建聊天室后，可以将房间信息和密码分享给需要参与交流的人。</p>
+<p>建议使用足够复杂的密码，并且不要随意泄露。</p>
+<h3 id="4-支持私密对话-💬"><a href="#4-支持私密对话-💬" class="headerlink" title="4. 支持私密对话 💬"></a>4. 支持私密对话 💬</h3><p>除了多人聊天室，NodeCrypt 还支持用户之间发起私聊。</p>
+<p>点击用户头像即可发起私密对话。</p>
+<p>私聊采用客户端之间的加密机制，房间内其他成员无法直接查看私聊内容。</p>
+<p>如果多人在一个聊天室里讨论，又有一些内容只想单独和某个人交流，这个功能就很实用。</p>
+<h3 id="5-不使用持久化数据库保存聊天记录"><a href="#5-不使用持久化数据库保存聊天记录" class="headerlink" title="5. 不使用持久化数据库保存聊天记录"></a>5. 不使用持久化数据库保存聊天记录</h3><p>这个设计比较有意思。</p>
+<p>根据项目介绍，NodeCrypt 不使用持久化存储保存聊天消息，相关数据只在内存中临时存在。</p>
+<p>也就是说，它不是那种可以随时登录后台，翻阅几个月前聊天记录的系统。</p>
+<p>新加入聊天室的人，也无法查看加入之前的历史消息。</p>
+<p>需要注意的是，这也意味着重要信息不能依赖它长期保存，想留存的内容需要自己备份。</p>
+<h3 id="6-实时成员状态提醒"><a href="#6-实时成员状态提醒" class="headerlink" title="6. 实时成员状态提醒"></a>6. 实时成员状态提醒</h3><p>有人进入聊天室、有人离开聊天室，成员状态都会实时更新。</p>
+<p>不需要反复刷新页面，就能了解当前聊天室有哪些人在线。</p>
+<p>对于多人临时讨论、团队交流来说，这个功能比较方便。</p>
+<h3 id="7-支持图片和文件交流-📎"><a href="#7-支持图片和文件交流-📎" class="headerlink" title="7. 支持图片和文件交流 📎"></a>7. 支持图片和文件交流 📎</h3><p>聊天不只有文字。</p>
+<p>NodeCrypt 还支持图片和文件相关的交流功能，可以在讨论问题时分享资料，不必一直通过文字描述。</p>
+<p>具体支持的文件类型和大小限制，以实际部署版本为准。</p>
+<h3 id="8-主题和多语言支持"><a href="#8-主题和多语言支持" class="headerlink" title="8. 主题和多语言支持"></a>8. 主题和多语言支持</h3><p>项目还提供主题和语言方面的选择。</p>
+<p>对于准备自己部署并分享给朋友使用的人来说，这些功能可以让聊天页面更符合自己的使用习惯。</p>
+<h2 id="☁️-三、最值得关注的地方：可以部署到-Cloudflare！"><a href="#☁️-三、最值得关注的地方：可以部署到-Cloudflare！" class="headerlink" title="☁️ 三、最值得关注的地方：可以部署到 Cloudflare！"></a>☁️ 三、最值得关注的地方：可以部署到 Cloudflare！</h2><p>很多人想搭建自己的聊天系统，第一反应就是买 VPS、安装环境、配置数据库、申请域名，再处理 HTTPS 和后续维护。</p>
+<p>整个过程对于新手来说并不轻松。</p>
+<p>而 NodeCrypt 提供了 Cloudflare Workers 部署方案。</p>
+<p>它使用 Workers 运行后端逻辑，通过 Durable Objects 管理聊天室状态，再使用 WebSocket 实现实时通信。</p>
+<p>这样就不需要按照传统方式单独购买和维护一台 VPS 服务器。</p>
+<p>几个比较明显的特点：</p>
+<p>✅ 不需要自己维护传统 VPS 服务器</p>
+<p>✅ 可以利用 Cloudflare Workers 部署</p>
+<p>✅ 支持 WebSocket 实时通信</p>
+<p>✅ 使用 Durable Objects 管理聊天室</p>
+<p>✅ 可以绑定自己的域名</p>
+<p>✅ 项目开源，支持自行研究和修改</p>
+<p>对于个人体验、学习研究和小规模使用来说，这种部署方式很值得尝试。</p>
+<p>说明一下：这里说的免费部署，是指在 Cloudflare 免费计划额度和适用条件内使用，并不是无限量免费。实际使用需要留意 Workers、Durable Objects 等服务的配额，超出免费额度可能产生费用。</p>
+<h2 id="🛠️-四、部署难不难？小白也可以跟着教程操作"><a href="#🛠️-四、部署难不难？小白也可以跟着教程操作" class="headerlink" title="🛠️ 四、部署难不难？小白也可以跟着教程操作"></a>🛠️ 四、部署难不难？小白也可以跟着教程操作</h2><p>项目已经提供了 Cloudflare Workers 部署说明。</p>
+<p>README 中提供的主要命令：</p>
+<p>构建项目：</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">npm run build</span><br></pre></td></tr></table></figure>
+
+<p>部署项目：</p>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">npm run deploy</span><br></pre></td></tr></table></figure>
+
+<p>如果你平时不熟悉代码，也不用太担心。</p>
+<p>我已经专门录制了 NodeCrypt 完整部署搭建视频，从项目准备、Cloudflare 配置，到最后成功打开聊天页面，都会进行实际演示。</p>
+<p>跟着视频一步步操作，就可以了解整个部署过程。</p>
+<h2 id="🎯-五、哪些人值得尝试？"><a href="#🎯-五、哪些人值得尝试？" class="headerlink" title="🎯 五、哪些人值得尝试？"></a>🎯 五、哪些人值得尝试？</h2><p>我觉得下面几类朋友可以关注这个项目：</p>
+<ul>
+<li>喜欢折腾 GitHub 开源项目的人</li>
+<li>想学习端到端加密技术的人</li>
+<li>想搭建独立网页聊天室的人</li>
+<li>对个人隐私和通信安全感兴趣的人</li>
+<li>正在研究 Cloudflare Workers 的开发者</li>
+<li>想学习 WebSocket 和 Durable Objects 的朋友</li>
+</ul>
+<p>它不一定能替代大家日常使用的主流聊天软件，但作为一个可以自己部署、研究和体验的开源项目，确实有不少值得学习的地方。</p>
+<h2 id="❤️-写在最后"><a href="#❤️-写在最后" class="headerlink" title="❤️ 写在最后"></a>❤️ 写在最后</h2><p>现在各种聊天工具越来越多，但有时候我们真正需要的，可能只是一个简单、轻量、自己能够掌控的聊天空间。</p>
+<p>NodeCrypt 的思路就挺有意思：不追求复杂的社交功能，而是把重点放在端到端加密、匿名交流、私密对话和减少聊天记录留存上。</p>
+<p>而且还可以利用 Cloudflare Workers 部署，不需要一开始就购买传统服务器。</p>
+<p>当然，端到端加密并不等于绝对安全。浏览器环境、设备安全、房间密码以及代码实现都会影响实际安全性。对于高度敏感的通信，建议先进行独立安全评估，不要仅凭项目介绍就完全依赖它。</p>
+<p>如果你也喜欢研究开源项目，可以去 GitHub 看看，或者跟着我的视频亲自部署体验一下！🚀</p>
+<p>一个属于自己的网页加密聊天室，也许真的没有想象中那么难搭建。</p>
+<h2 id="相关截图："><a href="#相关截图：" class="headerlink" title="相关截图："></a><strong>相关截图：</strong></h2><p><img src="/skyblog/img/aixmb/1351/01.webp" alt="Ai星码博客"></p>
+<p><img src="/skyblog/img/aixmb/1351/02.webp" alt="Ai星码博客"></p>
+<h2 id="项目地址：点击进入"><a href="#项目地址：点击进入" class="headerlink" title="项目地址：点击进入"></a><strong>项目地址：<a target="_blank" rel="noopener" href="https://github.com/shuaiplus/nodecrypt?utm_source=chatgpt.com">点击进入</a></strong></h2>
+        </div>
+        <!-- .entry-content -->
+        <div class="single-reward">
+          <div class="reward-open">赏
+            <div class="reward-main">
+              <ul class="reward-row">
+                <li class="alipay-code"><img src="/skyblog/img/custom/donate/AliPayQR.webp"></li>
+                <li class="wechat-code"><img src="/skyblog/img/custom/donate/WeChanQR.webp"></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div style="text-align:center; width: 100%" class="social-share share-mobile" data-disabled="diandian, tencent"></div>
+        <footer class="post-footer">
+          <div class="post-tags">
+          </div>
+          <div class="post-share">
+            <div class="social-share sharehidden share-component"></div>
+            <i class="iconfont show-share icon-forward"></i>
+          </div>
+        </footer><!-- .entry-footer -->
+      </article>
+      <!-- #post-## -->
+      <div class="toc" style="background: none;"></div>
+      <section class="post-squares nextprev">
+        
+          
+            <div class="post-nepre half previous">
+          
+            <a href="/skyblog/2026/12/01/1358-%F0%9F%94%A5%20%E4%B8%8D%E7%94%A8%E4%B9%B0%E6%9C%8D%E5%8A%A1%E5%99%A8%EF%BC%81Cloudflare%20%E5%85%8D%E8%B4%B9%E6%90%AD%E5%BB%BA%20USDT%20%E6%94%B6%E6%AC%BE%E7%B3%BB%E7%BB%9F%EF%BC%8C%E8%BF%98%E8%83%BD%E5%AF%B9%E6%8E%A5%E8%87%AA%E5%B7%B1%E7%9A%84%E5%8F%91%E5%8D%A1%E5%95%86%E5%9F%8E%EF%BC%81/" rel="prev">
+              <div class="background">
+                <img class="lazyload" src="https://cdn.jsdelivr.net/gh/honjun/cdn@1.6/img/loader/orange.progress-bar-stripe-loader.svg" data-src="/skyblog/img/aixmb/1358/cover.webp" style="width: 100%; height: 100%; object-fit: cover; pointer-events: none;" onerror="imgError(this,3)">
+              </div>
+              <span class="label">
+              Previous Post</span>
+              <div class="info">
+                <h3>
+                🔥 不用买服务器！Cloudflare 免费搭建 USDT 收款系统，还能对接自己的发卡商城！</h3>
+                <hr>
+              </div>
+            </a>
+          </div>
+        
+        
+          
+            <div class="post-nepre half next">
+          
+            <a href="/skyblog/2026/11/25/1340-%E4%B8%8D%E7%94%A8%E4%B9%B0%E6%9C%8D%E5%8A%A1%E5%99%A8%EF%BC%81Cloudflare%20%E5%85%8D%E8%B4%B9%E9%83%A8%E7%BD%B2%E5%BC%80%E6%BA%90%E5%8F%91%E5%8D%A1%E7%B3%BB%E7%BB%9F%EF%BC%8C%E6%94%AF%E6%8C%81%E6%94%AF%E4%BB%98%E5%AE%9D%E3%80%81Stripe%E3%80%81%E5%A4%9A%E7%A7%8D%E6%94%AF%E4%BB%98%E5%92%8C%E8%87%AA%E5%8A%A8%E5%8F%91%E8%B4%A7%EF%BC%81/" rel="next">
+              <div class="background">
+                <img class="lazyload" src="https://cdn.jsdelivr.net/gh/honjun/cdn@1.6/img/loader/orange.progress-bar-stripe-loader.svg" data-src="/skyblog/img/aixmb/1340/cover.png" style="width: 100%; height: 100%; object-fit: cover; pointer-events: none;" onerror="imgError(this,3)">
+              </div>
+              <span class="label">
+              Next Post</span>
+              <div class="info">
+                <h3>
+                不用买服务器！Cloudflare 免费部署开源发卡系统，支持支付宝、Stripe、多种支付和自动发货！</h3>
+                <hr>
+              </div>
+            </a>
+          </div>
+        
+      </section>
+      
+
+
+
+      <section class="author-profile">
+        <div class="info" itemprop="author" itemscope="" itemtype="https://schema.org/Person">
+          <a href="/skyblog/about/" class="profile gravatar"><img src="/skyblog/img/favicon.png" itemprop="image" alt="Sky" height="70" width="70"></a>
+          <div class="meta">
+            <span class="title">Author</span>
+            <h3 itemprop="name">
+            <a href="/skyblog/about/" itemprop="url" rel="author">Sky</a>
+            </h3>
+          </div>
+        </div>
+        <hr>
+        <p><i class="iconfont icon-write"></i>用文字记录技术与生活，欢迎交流。</p>
+      </section>
+    </main><!-- #main -->
+  </div><!-- #primary -->
+</div>
+
+
+
+    </div>    
+    <div class="ins-search">
+    <div class="ins-search-mask"></div>
+    <div class="ins-search-container">
+        <div class="ins-input-wrapper">
+            <input type="text" class="ins-search-input" placeholder="Type something..."/>
+            <span class="ins-close ins-selectable"><i class="fa fa-times-circle"></i></span>
+        </div>
+        <div class="ins-section-wrapper">
+            <div class="ins-section-container"></div>
+        </div>
+    </div>
+</div>
+<script>
+(function (window) {
+    var INSIGHT_CONFIG = {
+        TRANSLATION: {
+            POSTS: 'Posts',
+            // PAGES: 'Pages',
+            CATEGORIES: 'Categories',
+            TAGS: 'Tags',
+        },
+        ROOT_URL: '/skyblog/',
+        CONTENT_URL: '/skyblog/content.json',
+    };
+    window.INSIGHT_CONFIG = INSIGHT_CONFIG;
+})(window);
+</script>
+    <!-- <footer id="footer">
+  
+  <div class="outer">
+    <div id="footer-info" class="inner">
+      &copy; 2026 Sky<br>
+      powered_by <a href="http://hexo.io/" target="_blank">Hexo</a>
+    </div>
+  </div>
+</footer> -->
+<footer id="colophon" class="site-footer" role="contentinfo">
+  <div class="site-info">
+    <div class="footertext">
+      <div class="img-preload">
+        <img src="https://cdn.jsdelivr.net/gh/honjun/cdn@1.6/img/other/wordpress-rotating-ball-o.svg">
+        <img src="https://cdn.jsdelivr.net/gh/honjun/cdn@1.6/img/other/disqus-preloader.svg">
+      </div>
+      <p style="color: #666666;"></p>
+    </div>
+    <div class="footer-device">
+    <p style="font-family: 'Ubuntu', sans-serif;">
+        <span style="color: #b9b9b9;">© 2026 <a href="/skyblog/" style="color: #b9b9b9;;text-decoration: underline dotted rgba(0, 0, 0, .1);">Sky</a> · 基于 <a href="https://hexo.io/" target="_blank" style="color: #b9b9b9;;text-decoration: underline dotted rgba(0, 0, 0, .1);">Hexo</a> + <a href="https://github.com/honjun/hexo-theme-sakura" target="_blank" style="color: #b9b9b9;;text-decoration: underline dotted rgba(0, 0, 0, .1);">Sakura</a> <i class="iconfont icon-sakura rotating" style="color: #ffc0cb;display:inline-block"></i> 搭建 · 托管于 <a href="https://pages.github.com/" target="_blank" style="color: #b9b9b9;;text-decoration: underline dotted rgba(0, 0, 0, .1);">GitHub Pages</a>
+        </span>
+      </p>
+    </div>
+  </div><!-- .site-info -->
+</footer>
+
+
+
+<!-- <script src="/skyblog/js/tocbot.js"></script> -->
+<script type="text/javascript" src="/skyblog/js/lib.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/clipboard@2/dist/clipboard.min.js"></script>
+<script type="text/javascript" src="/skyblog/js/InsightSearch.js"></script>
+<script type="text/javascript" src="/skyblog/js/jquery.fancybox.min.js"></script>
+<script type="text/javascript" src="/skyblog/js/zoom.min.js"></script>
+<script type="text/javascript" src="/skyblog/js/sakura-app.js"></script>
+<script src="//cdn1.lncld.net/static/js/3.0.4/av-min.js"></script>
+<script src='//unpkg.com/valine@1.3.4/dist/Valine.min.js'></script>
+<script src="/skyblog/js/botui.js"></script>
+<!-- 不蒜子 网页计数器 -->
+<script src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+<!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/tocbot/4.4.2/tocbot.min.js"></script> -->
+<!-- 看板娘（Live2D 猫咪 tororo，脚本与模型均为本地资源，不依赖第三方 CDN） -->
+<script type="text/javascript" src="/skyblog/live2d/lib/L2Dwidget.min.js"></script>
+<script type="text/javascript">
+/* <![CDATA[ */
+if (window.L2Dwidget) {
+  L2Dwidget.init({
+    model: {
+      jsonPath: '/skyblog/live2d/models/tororo/tororo.model.json',
+      scale: 1
+    },
+    display: { superSample: 2, width: 150, height: 300, position: 'left', hOffset: 0, vOffset: 240 },
+    mobile: { show: false, scale: 0.5 },
+    react: { enable: true, opacityDefault: 0.7, opacityOnHover: 0.2 },
+    dialog: { enable: false }
+  });
+}
+/* ]]> */
+</script>
+<script type="text/javascript">
+/* <![CDATA[ */
+if (/Android|webOS|iPhone|iPod|BlackBerry/i.test(navigator.userAgent)) {
+  var Poi = {"pjax":"0","movies":{"url": "","name":"","live":"close"},"windowheight":"fixed","codelamp":"close","ajaxurl":"","order":"asc","formpostion":"bottom"};
+} else {
+  var Poi = {"pjax":"0","movies":{"url": "","name":"","live":"open"},"windowheight":"auto","codelamp":"close","ajaxurl":"","order":"asc","formpostion":"bottom"};
+}
+/* ]]> */
+
+</script>
+<script>
+$(document).ready(function() {
+  if ($(".toc").length > 0 && document.body.clientWidth > 1200) {
+    if ($(".pattern-center").length > 0) { //有图的情况
+      tocbot.init({
+          // Where to render the table of contents.
+          tocSelector: '.toc', // 放置目录的容器
+          // Where to grab the headings to build the table of contents.
+          contentSelector: '.entry-content', // 正文内容所在
+          // Which headings to grab inside of the contentSelector element.
+          scrollSmooth: true,
+          headingSelector: 'h1, h2, h3, h4, h5', // 需要索引的标题级别
+          headingsOffset: -400,
+          scrollSmoothOffset: -85
+      });
+    } else {
+      tocbot.init({
+          // Where to render the table of contents.
+          tocSelector: '.toc', // 放置目录的容器
+          // Where to grab the headings to build the table of contents.
+          contentSelector: '.entry-content', // 正文内容所在
+          // Which headings to grab inside of the contentSelector element.
+          scrollSmooth: true,
+          headingSelector: 'h1, h2, h3, h4, h5', // 需要索引的标题级别
+          headingsOffset: -85,
+          scrollSmoothOffset: -85
+      });
+    }
+    var offsetTop = $('.toc').offset().top - 95;
+    window.onscroll = function() {
+      var scrollTop = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop;
+      if (scrollTop >= offsetTop) {
+        $('.toc').addClass('toc-fixed');
+      } else {
+        $('.toc').removeClass('toc-fixed');
+      }
+    }
+  }
+});
+</script>
+
+    <div class="openNav no-select" style="height: 50px;">
+      <div class="iconflat no-select" style="width: 50px; height: 50px;">
+        <div class="icon"></div>
+      </div>
+      <div class="site-branding search-form-submit">
+        <i class="iconfont js-toggle-search iconsearch icon-search"></i>
+      </div>
+    </div>
+  </section>
+  <div id="mo-nav" class="">
+  <div class="m-avatar">
+    
+    <img src="/skyblog/img/favicon.png">
+  </div>
+  <p style="text-align: center; color: #333; font-weight: 900; font-family: 'Ubuntu', sans-serif; letter-spacing: 1.5px">Sky</p>
+  <p style="text-align: center; word-spacing: 20px;">
+    
+      
+        <a href="https://github.com/zhixiaotx" class="fa fa-github" target="_blank" style="color: #333; margin-left:20px"></a>
+      
+        <a href="https://weibo.com/" class="fa fa-weibo" target="_blank" style="color: #dd4b39; margin-left:20px"></a>
+      
+        <a href="https://im.qq.com/" class="fa fa-qq" target="_blank" style="color: #25c6fe; margin-left:20px"></a>
+      
+        <a href="mailto:liuliu19901110@gmail.com" class="fa fa-envelope" target="_blank" style="color: #dd4b39; margin-left:20px"></a>
+      
+    
+  </p>
+  <ul id="menu-new-1" class="menu">
+    
+      <li>
+        <a href="/skyblog/">
+          <span class="faa-parent animated-hover">
+            <i class="fa  fa-home" aria-hidden="true"></i>
+            首页
+          </span>
+        </a>
+        
+      </li>
+    
+      <li>
+        <a href="/skyblog/archives/">
+          <span class="faa-parent animated-hover">
+            <i class="fa  fa-archive" aria-hidden="true"></i>
+            归档
+          </span>
+        </a>
+        
+          <ul class="sub-menu">
+            
+              <li>
+                <a href="/skyblog/categories/%E6%8A%80%E6%9C%AF/">
+                  <i class="fa fa-code" aria-hidden="true"></i>
+                  技术
+                </a>
+              </li>
+            
+              <li>
+                <a href="/skyblog/categories/%E7%94%9F%E6%B4%BB/">
+                  <i class="fa fa-file-text-o" aria-hidden="true"></i>
+                  生活
+                </a>
+              </li>
+            
+              <li>
+                <a href="/skyblog/categories/%E8%B5%84%E6%BA%90/">
+                  <i class="fa fa-cloud-download" aria-hidden="true"></i>
+                  资源
+                </a>
+              </li>
+            
+              <li>
+                <a href="/skyblog/categories/%E9%9A%8F%E6%83%B3/">
+                  <i class="fa fa-commenting-o" aria-hidden="true"></i>
+                  随想
+                </a>
+              </li>
+            
+              <li>
+                <a href="/skyblog/categories/%E8%BD%AC%E8%BD%BD/">
+                  <i class="fa fa-book" aria-hidden="true"></i>
+                  转载
+                </a>
+              </li>
+            
+          </ul>
+        
+      </li>
+    
+      <li>
+        <a href="/skyblog/tags/">
+          <span class="faa-parent animated-hover">
+            <i class="fa  fa-tags" aria-hidden="true"></i>
+            标签
+          </span>
+        </a>
+        
+      </li>
+    
+      <li>
+        <a href="/skyblog/categories/">
+          <span class="faa-parent animated-hover">
+            <i class="fa  fa-folder-open" aria-hidden="true"></i>
+            分类
+          </span>
+        </a>
+        
+      </li>
+    
+      <li>
+        <a href="/skyblog/list/">
+          <span class="faa-parent animated-hover">
+            <i class="fa  fa-list-ul" aria-hidden="true"></i>
+            清单
+          </span>
+        </a>
+        
+          <ul class="sub-menu">
+            
+              <li>
+                <a href="/skyblog/tags/%E6%82%A6%E8%AF%BB/">
+                  <i class="fa fa-th-list faa-bounce" aria-hidden="true"></i>
+                  书单
+                </a>
+              </li>
+            
+              <li>
+                <a href="/skyblog/bangumi/">
+                  <i class="fa fa-film faa-vertical" aria-hidden="true"></i>
+                  番组
+                </a>
+              </li>
+            
+              <li>
+                <a href="/skyblog/music/">
+                  <i class="fa fa-headphones" aria-hidden="true"></i>
+                  歌单
+                </a>
+              </li>
+            
+              <li>
+                <a href="/skyblog/tags/%E5%9B%BE%E9%9B%86/">
+                  <i class="fa fa-photo" aria-hidden="true"></i>
+                  图集
+                </a>
+              </li>
+            
+          </ul>
+        
+      </li>
+    
+      <li>
+        <a href="/skyblog/comment/">
+          <span class="faa-parent animated-hover">
+            <i class="fa  fa-pencil-square-o" aria-hidden="true"></i>
+            留言板
+          </span>
+        </a>
+        
+      </li>
+    
+      <li>
+        <a href="/skyblog/links/">
+          <span class="faa-parent animated-hover">
+            <i class="fa  fa-link" aria-hidden="true"></i>
+            友人帐
+          </span>
+        </a>
+        
+      </li>
+    
+      <li>
+        <a href="/skyblog/about/">
+          <span class="faa-parent animated-hover">
+            <i class="fa  fa-heart" aria-hidden="true"></i>
+            关于
+          </span>
+        </a>
+        
+          <ul class="sub-menu">
+            
+              <li>
+                <a href="/skyblog/about/">
+                  <i class="fa fa-meetup" aria-hidden="true"></i>
+                  我？
+                </a>
+              </li>
+            
+              <li>
+                <a href="/skyblog/theme-sakura/">
+                  <i class="fa iconfont icon-sakura" aria-hidden="true"></i>
+                  主题
+                </a>
+              </li>
+            
+              <li>
+                <a href="/skyblog/lab/">
+                  <i class="fa fa-cogs" aria-hidden="true"></i>
+                  Lab
+                </a>
+              </li>
+            
+          </ul>
+        
+      </li>
+    
+  </ul>
+  <p style="text-align: center; font-size: 13px; color: #b9b9b9; padding: 0 12px 10px; line-height: 1.8;">
+    <span style="color: #b9b9b9;">© 2026 <a href="/skyblog/" style="color: #b9b9b9; text-decoration: underline dotted rgba(0, 0, 0, .1);">Sky</a> · 基于 <a href="https://hexo.io/" target="_blank" style="color: #b9b9b9; text-decoration: underline dotted rgba(0, 0, 0, .1);">Hexo</a> + <a href="https://github.com/honjun/hexo-theme-sakura" target="_blank" style="color: #b9b9b9; text-decoration: underline dotted rgba(0, 0, 0, .1);">Sakura</a> <i class="iconfont icon-sakura rotating" style="color: #ffc0cb; display: inline-block;"></i> 搭建 · 托管于 <a href="https://pages.github.com/" target="_blank" style="color: #b9b9b9; text-decoration: underline dotted rgba(0, 0, 0, .1);">GitHub Pages</a></span>
+  </p>
+</div>
+<button onclick="topFunction()" class="mobile-cd-top" id="moblieGoTop" title="Go to top" style="display: none;"><i class="fa fa-chevron-up" aria-hidden="true"></i></button>
+  
+<!-- 音乐播放器：myhkw.cn 免插件版（换歌单后同步改 _config.sakura.yml 里的 music.id / music.key） -->
+<script type="text/javascript" id="myhk"
+  src="https://myhkw.cn/api/player/178355703190"
+  key="178355703190"
+  m="1"></script>
+
+
+</body>
+</html>
