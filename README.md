@@ -2930,6 +2930,10 @@ grep -n 'lower-cantiner' public/css/style.css
 }
 ```
 
+> 🚨 **别动容器的定位方式**。曾试过把 `.lower-cantiner` 改成 `left:0; right:0; display:flex; justify-content:center` 再让 `.lower` 变 `position:static`，
+> 结果菜单脱离头部中点、向左跑到「Sky」logo 上重叠了。Sakura 的 `left:50%` + `left:-50%` 组合才是可靠的居中手法 ——
+> **只去掉 `min-width` 和 `margin-left` 就够，定位相关的四个属性一个都别碰**。
+
 ### 41.2 调间距只改这一处
 
 菜单的横向间距**只由 `li` 的 `margin` 决定**，不需要动 `padding`、`gap`：
