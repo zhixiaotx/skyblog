@@ -489,6 +489,7 @@
 <li><a href="#%E7%AC%AC-31-%E6%AD%A5%E5%A4%B4%E9%83%A8%E8%8F%9C%E5%8D%95%E5%8E%BB%E6%8E%89%E5%86%99%E6%AD%BB%E7%9A%84%E6%B0%B4%E5%B9%B3%E5%AE%BD%E5%BA%A6">第 31 步：头部菜单去掉写死的水平宽度</a></li>
 <li><a href="#%E7%AC%AC-32-%E6%AD%A5%E5%A4%B4%E9%83%A8%E8%8F%9C%E5%8D%95%E9%97%B4%E8%B7%9D%E5%BE%AE%E8%B0%83">第 32 步：头部菜单间距微调</a></li>
 <li><a href="#%E7%AC%AC-33-%E6%AD%A5nav-%E4%B8%A4%E4%B8%AA%E9%9D%A2%E6%9D%BF%E4%B9%8B%E9%97%B4%E5%8A%A0%E4%BA%92%E8%B7%B3%E5%85%A5%E5%8F%A3">第 33 步：&#x2F;nav&#x2F; 两个面板之间加互跳入口</a></li>
+<li><a href="#%E7%AC%AC-34-%E6%AD%A5%E6%8D%A2%E6%8E%89-nav-%E7%9A%84%E9%BB%98%E8%AE%A4%E9%A1%B5%E9%9D%A2">第 34 步：换掉 &#x2F;nav&#x2F; 的默认页面</a></li>
 <li><a href="#%E9%99%84%E5%BD%95-a%E5%91%BD%E4%BB%A4%E9%80%9F%E6%9F%A5">附录 A：命令速查</a></li>
 <li><a href="#%E9%99%84%E5%BD%95-b%E8%A1%80%E6%B3%AA%E9%81%BF%E5%9D%91%E6%B8%85%E5%8D%95">附录 B：血泪避坑清单</a></li>
 </ul>
@@ -2208,6 +2209,63 @@
 <li>一个目录多页面时，记得给彼此留个入口，否则用户永远只能看到默认那个</li>
 </ul>
 <hr>
+<h2 id="第-34-步：换掉-nav-的默认页面"><a href="#第-34-步：换掉-nav-的默认页面" class="headerlink" title="第 34 步：换掉 &#x2F;nav&#x2F; 的默认页面"></a>第 34 步：换掉 &#x2F;nav&#x2F; 的默认页面</h2><h3 id="34-1-两种思路，选改动小的"><a href="#34-1-两种思路，选改动小的" class="headerlink" title="34.1 两种思路，选改动小的"></a>34.1 两种思路，选改动小的</h3><p>需求：让 <code>/nav/</code> 直接打开「自动 Logo」版。</p>
+<table>
+<thead>
+<tr>
+<th>思路</th>
+<th>代价</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>把两段 HTML 内容互相覆盖</td>
+<td>30KB 级 diff，历史糊成一团，回滚困难</td>
+</tr>
+<tr>
+<td><strong>交换文件名（采用）</strong></td>
+<td>只有 2 个路径 + 2 行链接变化，diff 干净</td>
+</tr>
+</tbody></table>
+<h3 id="34-2-用-git-mv-交换"><a href="#34-2-用-git-mv-交换" class="headerlink" title="34.2 用 git mv 交换"></a>34.2 用 git mv 交换</h3><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">git <span class="built_in">mv</span> <span class="built_in">source</span>/nav/index.html <span class="built_in">source</span>/nav/cover.html      <span class="comment"># 原封面图版挪走</span></span><br><span class="line">git <span class="built_in">mv</span> <span class="built_in">source</span>/nav/auto-logo.html <span class="built_in">source</span>/nav/index.html  <span class="comment"># 自动 Logo 版变默认</span></span><br></pre></td></tr></table></figure>
+
+<p>为什么用 <code>git mv</code> 而不是 <code>mv</code>：git 会把它识别成 <strong>rename</strong>；<br>直接 <code>mv</code> 在 git 眼里就是「删了一个文件 + 新增一个文件」，<code>git log --follow</code> 就断了。</p>
+<p>交换后：</p>
+<table>
+<thead>
+<tr>
+<th>文件</th>
+<th>角色</th>
+<th>大小</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>source/nav/index.html</code></td>
+<td>默认页（自动 Logo 版）</td>
+<td>35.9 KB</td>
+</tr>
+<tr>
+<td><code>source/nav/cover.html</code></td>
+<td>备用页（封面图版）</td>
+<td>38.5 KB</td>
+</tr>
+</tbody></table>
+<h3 id="34-3-一定要同步改互跳链接"><a href="#34-3-一定要同步改互跳链接" class="headerlink" title="34.3 一定要同步改互跳链接"></a>34.3 一定要同步改互跳链接</h3><p>上一步加的两个按钮，文件名一变就全成死链了：</p>
+<figure class="highlight html"><table><tr><td class="code"><pre><span class="line"><span class="comment">&lt;!-- index.html（默认，自动 Logo 版） --&gt;</span></span><br><span class="line"><span class="tag">&lt;<span class="name">a</span> <span class="attr">class</span>=<span class="string">&quot;nav-switch&quot;</span> <span class="attr">href</span>=<span class="string">&quot;cover.html&quot;</span>&gt;</span>切换到「封面图」版 →<span class="tag">&lt;/<span class="name">a</span>&gt;</span></span><br><span class="line"></span><br><span class="line"><span class="comment">&lt;!-- cover.html（备用，封面图版） --&gt;</span></span><br><span class="line"><span class="tag">&lt;<span class="name">a</span> <span class="attr">class</span>=<span class="string">&quot;nav-switch&quot;</span> <span class="attr">href</span>=<span class="string">&quot;./&quot;</span>&gt;</span>← 返回「自动 Logo」版<span class="tag">&lt;/<span class="name">a</span>&gt;</span></span><br></pre></td></tr></table></figure>
+
+<p>记住这条规则：<strong>指向默认页一律用 <code>./</code>，指向备用页才写具体文件名</strong>。<br>这样以后再换默认页，只需要动文件、不用再改链接。</p>
+<h3 id="34-4-两个页面怎么区分"><a href="#34-4-两个页面怎么区分" class="headerlink" title="34.4 两个页面怎么区分"></a>34.4 两个页面怎么区分</h3><p>两个文件长得几乎一样，验证时看这两个特征：</p>
+<ul>
+<li>封面图版：数据里每条都有 <code>cover</code> 字段，文件约 38.5 KB</li>
+<li>自动 Logo 版：没有 <code>cover</code> 字段，靠脚本抓 favicon，约 35.9 KB</li>
+</ul>
+<h3 id="34-5-自检"><a href="#34-5-自检" class="headerlink" title="34.5 自检"></a>34.5 自检</h3><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">npx hexo clean &amp;&amp; npx hexo generate</span><br><span class="line"><span class="built_in">ls</span> -l public/nav/                                   <span class="comment"># index.html 应约 35.9KB</span></span><br><span class="line">grep -o <span class="string">&#x27;&lt;a class=&quot;nav-switch&quot;[^&gt;]*&gt;[^&lt;]*&lt;/a&gt;&#x27;</span> public/nav/*.html</span><br></pre></td></tr></table></figure>
+
+<h3 id="34-6-小结"><a href="#34-6-小结" class="headerlink" title="34.6 小结"></a>34.6 小结</h3><ul>
+<li>换默认页 &#x3D; 改文件名，不要覆盖内容，diff 小、<code>git log --follow</code> 还连得上</li>
+<li>文件一改名，所有指向它的链接都要跟着改，否则就是「昨天还好好的，今天全 404」</li>
+<li>命名上让默认页永远是 <code>index.html</code>，备用页给具体名字</li>
+</ul>
+<hr>
 <p><strong>恭喜读到这里！</strong> 现在你已经能从零搭起并上线一个 Hexo + Sakura 博客了。<br>剩下就是多写、多改、多看 <code>npx hexo server</code> 的实时预览。<br>有问题就回看本教程的排错表，或者到 <a target="_blank" rel="noopener" href="https://hexo.io/zh-cn/docs/">Hexo 文档</a> 查。</p>
 
         </div>
@@ -2257,15 +2315,15 @@
           
             <div class="post-nepre half next">
           
-            <a href="/skyblog/2026/08/27/%E5%85%B3%E4%BA%8E-GitHub-%E7%9A%84%E4%B8%80%E4%BA%9B%E4%BA%8B%E6%83%85/" rel="next">
+            <a href="/skyblog/2026/08/27/GitHub%E4%BB%8E%E5%85%A5%E9%97%A8%E5%88%B0%E7%B2%BE%E9%80%9A/" rel="next">
               <div class="background">
-                <img class="lazyload" src="https://cdn.jsdelivr.net/gh/honjun/cdn@1.6/img/loader/orange.progress-bar-stripe-loader.svg" data-src="/skyblog/img/wallpaper/bookshelf.webp" style="width: 100%; height: 100%; object-fit: cover; pointer-events: none;" onerror="imgError(this,3)">
+                <img class="lazyload" src="https://cdn.jsdelivr.net/gh/honjun/cdn@1.6/img/loader/orange.progress-bar-stripe-loader.svg" data-src="/skyblog/img/wallpaper/city-night.webp" style="width: 100%; height: 100%; object-fit: cover; pointer-events: none;" onerror="imgError(this,3)">
               </div>
               <span class="label">
               Next Post</span>
               <div class="info">
                 <h3>
-                关于-GitHub-的一些事情</h3>
+                GitHub从入门到精通</h3>
                 <hr>
               </div>
             </a>
@@ -2300,7 +2358,7 @@
     <div class="ins-search-mask"></div>
     <div class="ins-search-container">
         <div class="ins-input-wrapper">
-            <input type="text" class="ins-search-input" placeholder="Type something..."/>
+            <input type="text" class="ins-search-input" placeholder="请输入关键词..."/>
             <span class="ins-close ins-selectable"><i class="fa fa-times-circle"></i></span>
         </div>
         <div class="ins-section-wrapper">
@@ -2312,10 +2370,10 @@
 (function (window) {
     var INSIGHT_CONFIG = {
         TRANSLATION: {
-            POSTS: 'Posts',
-            // PAGES: 'Pages',
-            CATEGORIES: 'Categories',
-            TAGS: 'Tags',
+            POSTS: '文章',
+            // PAGES: '页面',
+            CATEGORIES: '分类',
+            TAGS: '标签',
         },
         ROOT_URL: '/skyblog/',
         CONTENT_URL: '/skyblog/content.json',
