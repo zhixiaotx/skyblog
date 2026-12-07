@@ -487,6 +487,7 @@
 <li><a href="#%E7%AC%AC-29-%E6%AD%A5%E6%8A%8A%E7%8B%AC%E7%AB%8B-html-%E5%8D%95%E9%A1%B5%E6%8C%82%E5%88%B0-nav">第 29 步：把独立 HTML 单页挂到 &#x2F;nav&#x2F;</a></li>
 <li><a href="#%E7%AC%AC-30-%E6%AD%A5%E9%A1%B6%E9%83%A8%E8%8F%9C%E5%8D%95%E5%8A%A0%E5%88%B0-9-%E9%A1%B9%E5%90%8E%E4%B8%8D%E6%8E%89%E8%A1%8C">第 30 步：顶部菜单加到 9 项后不掉行</a></li>
 <li><a href="#%E7%AC%AC-31-%E6%AD%A5%E5%A4%B4%E9%83%A8%E8%8F%9C%E5%8D%95%E5%8E%BB%E6%8E%89%E5%86%99%E6%AD%BB%E7%9A%84%E6%B0%B4%E5%B9%B3%E5%AE%BD%E5%BA%A6">第 31 步：头部菜单去掉写死的水平宽度</a></li>
+<li><a href="#%E7%AC%AC-32-%E6%AD%A5%E5%A4%B4%E9%83%A8%E8%8F%9C%E5%8D%95%E9%97%B4%E8%B7%9D%E5%BE%AE%E8%B0%83">第 32 步：头部菜单间距微调</a></li>
 <li><a href="#%E9%99%84%E5%BD%95-a%E5%91%BD%E4%BB%A4%E9%80%9F%E6%9F%A5">附录 A：命令速查</a></li>
 <li><a href="#%E9%99%84%E5%BD%95-b%E8%A1%80%E6%B3%AA%E9%81%BF%E5%9D%91%E6%B8%85%E5%8D%95">附录 B：血泪避坑清单</a></li>
 </ul>
@@ -2097,6 +2098,68 @@
 <li>看到「宽度被固定」先找 <code>min-width</code> &#x2F; <code>width</code> 这类硬编码值，而不是加媒体查询硬怼</li>
 <li>理解原有的居中手法再改，否则容易把 <code>left:50%</code> &#x2F; <code>left:-50%</code> 一起改坏</li>
 <li>老主题里的魔法数字（758.4px 这种）通常是给旧菜单项数量兜底的，内容变了就该让它退休</li>
+</ul>
+<hr>
+<h2 id="第-32-步：头部菜单间距微调"><a href="#第-32-步：头部菜单间距微调" class="headerlink" title="第 32 步：头部菜单间距微调"></a>第 32 步：头部菜单间距微调</h2><h3 id="32-1-为什么现在敢调大"><a href="#32-1-为什么现在敢调大" class="headerlink" title="32.1 为什么现在敢调大"></a>32.1 为什么现在敢调大</h3><p>上一步把容器改成「铺满头部 + flex 居中」之后，菜单两侧有了充足余量，<br>所以项间距可以从 10px 放宽回接近原设计的 16px，而不用怕把「资源」挤到第二行。</p>
+<figure class="highlight css"><table><tr><td class="code"><pre><span class="line"><span class="selector-class">.site-top</span> <span class="selector-class">.lower</span> <span class="selector-tag">nav</span> <span class="selector-tag">ul</span><span class="selector-id">#menu-new</span> &gt; <span class="selector-tag">li</span> &#123;</span><br><span class="line">    <span class="attribute">float</span>: none;</span><br><span class="line">    <span class="attribute">flex</span>: <span class="number">0</span> <span class="number">0</span> auto;</span><br><span class="line">    <span class="attribute">margin</span>: <span class="number">0</span> <span class="number">16px</span>;   <span class="comment">/* 原 10px，放宽后更舒展 */</span></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<h3 id="32-2-调间距只改一处"><a href="#32-2-调间距只改一处" class="headerlink" title="32.2 调间距只改一处"></a>32.2 调间距只改一处</h3><p>菜单的横向间距<strong>只由 <code>li</code> 的 <code>margin</code> 决定</strong>，不用动 <code>padding</code>，也不用 <code>gap</code>：</p>
+<table>
+<thead>
+<tr>
+<th>想调什么</th>
+<th>改哪里</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>项与项之间</td>
+<td><code>#menu-new &gt; li</code> 的 <code>margin: 0 Npx</code></td>
+</tr>
+<tr>
+<td>单项内部（图标和文字之间）</td>
+<td><code>#menu-new &gt; li &gt; a</code> 的 <code>padding</code></td>
+</tr>
+<tr>
+<td>整块菜单离左右边缘</td>
+<td>不用改，flex 居中会自动均分</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>⚠️ 别给 <code>#menu-new</code> 加 <code>gap</code>。<code>li</code> 上已经有 <code>margin</code>，两者会叠加，<br>实际间距变成 <code>margin×2 + gap</code>，非常难算。</p>
+</blockquote>
+<h3 id="32-3-间距上限怎么估"><a href="#32-3-间距上限怎么估" class="headerlink" title="32.3 间距上限怎么估"></a>32.3 间距上限怎么估</h3><p>粗算：<code>9 项 × (图标 14px + 文字约 40px + margin×2)</code></p>
+<table>
+<thead>
+<tr>
+<th>margin</th>
+<th>菜单总宽（约）</th>
+<th>适合</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0 10px</td>
+<td>630px</td>
+<td>偏紧凑</td>
+</tr>
+<tr>
+<td>0 16px</td>
+<td>740px</td>
+<td>舒适（当前）</td>
+</tr>
+<tr>
+<td>0 24px</td>
+<td>880px</td>
+<td>很宽松，但 1280px 屏会贴到搜索图标</td>
+</tr>
+</tbody></table>
+<p>桌面端断点是 1200px，容器铺满整条头部，所以 16px 余量充足；<br>想再宽可以试 20px，超过 24px 就要留意右侧搜索图标了。</p>
+<h3 id="32-4-自检"><a href="#32-4-自检" class="headerlink" title="32.4 自检"></a>32.4 自检</h3><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">npx hexo clean &amp;&amp; npx hexo generate</span><br><span class="line">grep -n <span class="string">&#x27;margin: 0 16px&#x27;</span> public/css/style.css    <span class="comment"># 期望 1 条</span></span><br></pre></td></tr></table></figure>
+
+<p>浏览器里 9 项应仍是单行、居中，项间距比之前明显舒展。</p>
+<h3 id="32-5-小结"><a href="#32-5-小结" class="headerlink" title="32.5 小结"></a>32.5 小结</h3><ul>
+<li>间距优先改 <code>li</code> 的 <code>margin</code>，别在父级加 <code>gap</code>（会叠加）</li>
+<li>间距能调多大取决于容器余量，容器先改成满宽居中，间距才有空间</li>
+<li>估算上限用「项数 × 单项宽度」手算一遍，比反复试错快</li>
 </ul>
 <hr>
 <p><strong>恭喜读到这里！</strong> 现在你已经能从零搭起并上线一个 Hexo + Sakura 博客了。<br>剩下就是多写、多改、多看 <code>npx hexo server</code> 的实时预览。<br>有问题就回看本教程的排错表，或者到 <a target="_blank" rel="noopener" href="https://hexo.io/zh-cn/docs/">Hexo 文档</a> 查。</p>

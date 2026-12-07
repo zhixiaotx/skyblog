@@ -7874,7 +7874,7 @@ td.hljs-ln-numbers {
 .site-top .lower nav ul#menu-new > li {
     float: none;
     flex: 0 0 auto;
-    margin: 0 10px;
+    margin: 0 16px;   /* 9 项在满宽容器里居中，间距放宽到 16px 更舒展 */
 }
 
 .site-top .lower nav ul#menu-new > li > a {
