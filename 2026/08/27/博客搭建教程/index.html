@@ -490,6 +490,7 @@
 <li><a href="#%E7%AC%AC-32-%E6%AD%A5%E5%A4%B4%E9%83%A8%E8%8F%9C%E5%8D%95%E9%97%B4%E8%B7%9D%E5%BE%AE%E8%B0%83">第 32 步：头部菜单间距微调</a></li>
 <li><a href="#%E7%AC%AC-33-%E6%AD%A5nav-%E4%B8%A4%E4%B8%AA%E9%9D%A2%E6%9D%BF%E4%B9%8B%E9%97%B4%E5%8A%A0%E4%BA%92%E8%B7%B3%E5%85%A5%E5%8F%A3">第 33 步：&#x2F;nav&#x2F; 两个面板之间加互跳入口</a></li>
 <li><a href="#%E7%AC%AC-34-%E6%AD%A5%E6%8D%A2%E6%8E%89-nav-%E7%9A%84%E9%BB%98%E8%AE%A4%E9%A1%B5%E9%9D%A2">第 34 步：换掉 &#x2F;nav&#x2F; 的默认页面</a></li>
+<li><a href="#%E7%AC%AC-35-%E6%AD%A5%E5%A4%B4%E9%83%A8%E5%AF%BC%E8%88%AA%E6%9D%A1%E6%94%B9%E6%88%90%E4%B8%8D%E9%80%8F%E6%98%8E%E7%BA%AF%E8%89%B2">第 35 步：头部导航条改成不透明纯色</a></li>
 <li><a href="#%E9%99%84%E5%BD%95-a%E5%91%BD%E4%BB%A4%E9%80%9F%E6%9F%A5">附录 A：命令速查</a></li>
 <li><a href="#%E9%99%84%E5%BD%95-b%E8%A1%80%E6%B3%AA%E9%81%BF%E5%9D%91%E6%B8%85%E5%8D%95">附录 B：血泪避坑清单</a></li>
 </ul>
@@ -2266,6 +2267,54 @@
 <li>命名上让默认页永远是 <code>index.html</code>，备用页给具体名字</li>
 </ul>
 <hr>
+<h2 id="第-35-步：头部导航条改成不透明纯色"><a href="#第-35-步：头部导航条改成不透明纯色" class="headerlink" title="第 35 步：头部导航条改成不透明纯色"></a>第 35 步：头部导航条改成不透明纯色</h2><h3 id="35-1-症状"><a href="#35-1-症状" class="headerlink" title="35.1 症状"></a>35.1 症状</h3><p>页面往下滚、头部变成固定条之后，菜单栏不是纯白 —— 下面的卡片、封面图、文字会隐约透上来，菜单文字看着发花。</p>
+<h3 id="35-2-根因就一个数字"><a href="#35-2-根因就一个数字" class="headerlink" title="35.2 根因就一个数字"></a>35.2 根因就一个数字</h3><figure class="highlight css"><table><tr><td class="code"><pre><span class="line"><span class="selector-class">.yya</span> &#123;</span><br><span class="line">    <span class="attribute">position</span>: fixed;</span><br><span class="line">    <span class="attribute">left</span>: <span class="number">0</span>;</span><br><span class="line">    <span class="attribute">background</span>: <span class="built_in">rgba</span>(<span class="number">255</span>, <span class="number">255</span>, <span class="number">255</span>, .<span class="number">95</span>);   <span class="comment">/* ← 剩下 5% 透明度 */</span></span><br><span class="line">    <span class="attribute">box-shadow</span>: <span class="number">0</span> <span class="number">1px</span> <span class="number">40px</span> -<span class="number">8px</span> <span class="built_in">rgba</span>(<span class="number">0</span>,<span class="number">0</span>,<span class="number">0</span>,.<span class="number">5</span>)</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p><code>.95</code> 在白底页面上完全看不出来，但首页有封面图、彩色卡片时，那 5% 就足够把底下内容透上来。</p>
+<p>这类问题有个通用判断法：<strong>如果只在滚动、且页面上有深色&#x2F;彩色内容时才看得出来，十有八九是祖辈元素的半透明背景</strong>（<code>rgba(x,x,x,.9x)</code> 或 <code>opacity</code>），而不是文字颜色的问题。</p>
+<h3 id="35-3-修法"><a href="#35-3-修法" class="headerlink" title="35.3 修法"></a>35.3 修法</h3><figure class="highlight css"><table><tr><td class="code"><pre><span class="line"><span class="comment">/* 头部固定导航条改为不透明纯色 */</span></span><br><span class="line"><span class="selector-class">.site-header</span><span class="selector-class">.yya</span> &#123;</span><br><span class="line">    <span class="attribute">background</span>: <span class="number">#ffffff</span> <span class="meta">!important</span>;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="selector-class">.site-top</span> <span class="selector-class">.lower-cantiner</span>,</span><br><span class="line"><span class="selector-class">.site-top</span> <span class="selector-class">.lower</span>,</span><br><span class="line"><span class="selector-class">.site-top</span> <span class="selector-class">.lower</span> <span class="selector-tag">nav</span> &#123;</span><br><span class="line">    <span class="attribute">background</span>: <span class="number">#ffffff</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>为什么要改两层：</p>
+<ul>
+<li><code>.site-header.yya</code> 是整条头部的底色</li>
+<li><code>.lower-cantiner / .lower / nav</code> 是菜单条本体，主题里这几层默认透明</li>
+<li>只改最外层，在某些浏览器组合下仍可能从层级缝隙里露出一点</li>
+</ul>
+<h3 id="35-4-别一把梭：先分清哪些半透明是该留的"><a href="#35-4-别一把梭：先分清哪些半透明是该留的" class="headerlink" title="35.4 别一把梭：先分清哪些半透明是该留的"></a>35.4 别一把梭：先分清哪些半透明是该留的</h3><p><code>grep &#39;rgba(255,255,255,&#39;</code> 能搜出好几处，逐个确认选择器再动手：</p>
+<table>
+<thead>
+<tr>
+<th>元素</th>
+<th>期望</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>.headertop</code>（首页大图区）</td>
+<td><strong>保持透明</strong>，图片要满铺</td>
+</tr>
+<tr>
+<td><code>.site-header.yya</code>（滚动后的固定条）</td>
+<td>纯白不透明 ← 本次只改这个</td>
+</tr>
+<tr>
+<td><code>.site-footer</code></td>
+<td><code>rgba(255,255,255,.8)</code>，本次不动</td>
+</tr>
+<tr>
+<td><code>.post-squares hr</code></td>
+<td>装饰线，不动</td>
+</tr>
+</tbody></table>
+<p>一把全改成纯白的话，首页 banner 那种「图片透出菜单」的效果会被一起干掉。</p>
+<h3 id="35-5-自检"><a href="#35-5-自检" class="headerlink" title="35.5 自检"></a>35.5 自检</h3><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">npx hexo clean &amp;&amp; npx hexo generate</span><br><span class="line">grep -n <span class="string">&#x27;site-header.yya&#x27;</span> public/css/style.css | <span class="built_in">tail</span> -1</span><br><span class="line"><span class="comment"># 末尾应看到新加的 background: #ffffff !important</span></span><br></pre></td></tr></table></figure>
+
+<p>浏览器里滚动页面，菜单条应完全不透底；首页顶部大图区域仍保持原来的透明观感。</p>
+<h3 id="35-6-小结"><a href="#35-6-小结" class="headerlink" title="35.6 小结"></a>35.6 小结</h3><ul>
+<li>只在滚动时出现的「透底」，优先怀疑祖辈的 <code>rgba(...,.9x)</code> 背景</li>
+<li>改之前先把所有半透明背景列出来，标清哪些是设计意图</li>
+<li>头部这种多层嵌套的结构，外层和本体都补上背景最稳</li>
+</ul>
+<hr>
 <p><strong>恭喜读到这里！</strong> 现在你已经能从零搭起并上线一个 Hexo + Sakura 博客了。<br>剩下就是多写、多改、多看 <code>npx hexo server</code> 的实时预览。<br>有问题就回看本教程的排错表，或者到 <a target="_blank" rel="noopener" href="https://hexo.io/zh-cn/docs/">Hexo 文档</a> 查。</p>
 
         </div>
@@ -2358,7 +2407,7 @@
     <div class="ins-search-mask"></div>
     <div class="ins-search-container">
         <div class="ins-input-wrapper">
-            <input type="text" class="ins-search-input" placeholder="请输入关键词..."/>
+            <input type="text" class="ins-search-input" placeholder="Type something..."/>
             <span class="ins-close ins-selectable"><i class="fa fa-times-circle"></i></span>
         </div>
         <div class="ins-section-wrapper">
@@ -2370,10 +2419,10 @@
 (function (window) {
     var INSIGHT_CONFIG = {
         TRANSLATION: {
-            POSTS: '文章',
-            // PAGES: '页面',
-            CATEGORIES: '分类',
-            TAGS: '标签',
+            POSTS: 'Posts',
+            // PAGES: 'Pages',
+            CATEGORIES: 'Categories',
+            TAGS: 'Tags',
         },
         ROOT_URL: '/skyblog/',
         CONTENT_URL: '/skyblog/content.json',
