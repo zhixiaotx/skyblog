@@ -3,7 +3,7 @@ title: "零成本！用Cloudflare搭建地址生成器，接入广告躺赚被�
 date: 2026-08-31 17:14:24
 updated: 2026-09-01 10:24:09
 photos:
-  - /img/aixmb/901/cover.webp
+  - /img/pic/901/cover.webp
 categories:
   - "网站搭建"
 ---
@@ -204,11 +204,11 @@ categories:
 
 ## 相关截图：
 
-![Ai星码博客](/img/aixmb/901/01.webp)
+![Ai星码博客](/img/pic/901/01.webp)
 
-![Ai星码博客](/img/aixmb/901/02.webp)
+![Ai星码博客](/img/pic/901/02.webp)
 
-![Ai星码博客](/img/aixmb/901/03.webp)
+![Ai星码博客](/img/pic/901/03.webp)
 
 **博主演示站：[https://address.aixmb.cn](https://address.aixmb.cn)**
 

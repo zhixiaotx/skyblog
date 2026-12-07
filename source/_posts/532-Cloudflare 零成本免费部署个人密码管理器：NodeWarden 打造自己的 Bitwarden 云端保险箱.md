@@ -3,7 +3,7 @@ title: "Cloudflare 零成本免费部署个人密码管理器：NodeWarden 打�
 date: 2026-07-16 13:16:55
 updated: 2026-07-17 19:12:53
 photos:
-  - /img/aixmb/532/cover.webp
+  - /img/pic/532/cover.webp
 categories:
   - "网站搭建"
 ---
@@ -110,48 +110,48 @@ NodeWarden 让自建密码管理器变得更加简单。
 
 1.**fork**项目创库
 
-![Ai星码博客](/img/aixmb/532/01.webp)
+![Ai星码博客](/img/pic/532/01.webp)
 
 2.先进入你复刻后的仓库页面，找到「**Actions**」选项，点开后选择「**Sync upstream**」工作流，点击启用即可。开启后系统会在每日凌晨三点，自动拉取原版项目的最新内容，完成版本同步更新
 
-![Ai星码博客](/img/aixmb/532/02.webp)
+![Ai星码博客](/img/pic/532/02.webp)
 
 3.创建**workers**，选择**Continue with GitHub**，选择刚刚**fork的项目**
 
-![Ai星码博客](/img/aixmb/532/03.webp)
+![Ai星码博客](/img/pic/532/03.webp)
 
-![Ai星码博客](/img/aixmb/532/04.webp)
+![Ai星码博客](/img/pic/532/04.webp)
 
 4.默认使用 **R2 存储**；若未开通，可用 **KV 来代替**，将部署命令改为 **npm run deploy:kv** 然后点击部署
 
-![Ai星码博客](/img/aixmb/532/05.webp)
+![Ai星码博客](/img/pic/532/05.webp)
 
-![Ai星码博客](/img/aixmb/532/06.webp)
+![Ai星码博客](/img/pic/532/06.webp)
 
 5.等待部署成功返回**Workers 和 Pages**，找到刚部署项目点击进入。**绑定自己域名即可**。
 
-![Ai星码博客](/img/aixmb/532/07.webp)
+![Ai星码博客](/img/pic/532/07.webp)
 
-![Ai星码博客](/img/aixmb/532/08.webp)
+![Ai星码博客](/img/pic/532/08.webp)
 
 6.第一次进入域名访问会提示 未检测到 **JWT_SECRET**
 
-![Ai星码博客](/img/aixmb/532/09.webp)
+![Ai星码博客](/img/pic/532/09.webp)
 
 7.复制随机密钥生成器添加变量即可，选文本 密钥 都没问题，文本方便查看而已 变量名称填 **JWT_SECRET** 值填**第六步随机随机密钥生成器**
 
-![Ai星码博客](/img/aixmb/532/10.webp)
+![Ai星码博客](/img/pic/532/10.webp)
 
-![Ai星码博客](/img/aixmb/532/11.webp)
+![Ai星码博客](/img/pic/532/11.webp)
 
 8.重新刷新页面，创建管理员账号即可。
 
-![Ai星码博客](/img/aixmb/532/12.webp)
+![Ai星码博客](/img/pic/532/12.webp)
 
 9.比原版Bitwarden多了DAV云端备份，这点还是非常实用的
 
-![Ai星码博客](/img/aixmb/532/13.webp)
+![Ai星码博客](/img/pic/532/13.webp)
 
 10.登陆选择自托管，填写域名即可。使用方法和客户端均与Bitwarden相同
 
-![Ai星码博客](/img/aixmb/532/14.webp)
+![Ai星码博客](/img/pic/532/14.webp)

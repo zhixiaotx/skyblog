@@ -3,7 +3,7 @@ title: "Cloudflare 免费 CDN 不香了？腾讯 EdgeOne 免费 4 个域名永�
 date: 2026-07-10 16:18:14
 updated: 2026-07-16 18:00:09
 photos:
-  - /img/aixmb/408/cover.webp
+  - /img/pic/408/cover.webp
 categories:
   - "免费资源"
 ---
@@ -105,11 +105,11 @@ Cloudflare 在海外访问优势明显。
 
 **腾讯EdgeOne：**
 
-![Ai星码博客](/img/aixmb/408/01.webp)
+![Ai星码博客](/img/pic/408/01.webp)
 
 **cloudflare：**
 
-![Ai星码博客](/img/aixmb/408/02.webp)
+![Ai星码博客](/img/pic/408/02.webp)
 
 # **没备案域名可以使用吗？**
 
@@ -193,7 +193,7 @@ Cloudflare
 
 **注册地址：[https://edgeone.ai/get-free-plan](https://edgeone.ai/get-free-plan)**
 
-![Ai星码博客](/img/aixmb/408/03.webp)
+![Ai星码博客](/img/pic/408/03.webp)
 
 # **总结**
 

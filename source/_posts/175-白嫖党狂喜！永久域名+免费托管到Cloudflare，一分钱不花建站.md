@@ -3,7 +3,7 @@ title: "白嫖党狂喜！永久域名+免费托管到Cloudflare，一分钱不�
 date: 2026-07-05 14:08:29
 updated: 2026-07-16 23:28:02
 photos:
-  - /img/aixmb/175/cover.webp
+  - /img/pic/175/cover.webp
 categories:
   - "网站搭建"
 ---
@@ -93,15 +93,15 @@ https://my.dnshe.com
 
 第一步,进入网站，可以多种注册方法，选择符合你的
 
-![Ai星码博客](/img/aixmb/175/01.webp)
+![Ai星码博客](/img/pic/175/01.webp)
 
 第二步，注册成功后点击免费域名
 
-![Ai星码博客](/img/aixmb/175/02.webp)
+![Ai星码博客](/img/pic/175/02.webp)
 
 第三步，注册域名
 
-![Ai星码博客](/img/aixmb/175/03.webp)
+![Ai星码博客](/img/pic/175/03.webp)
 
 第四步，有四种域名后缀可以选，.bbroot.com暂时不支持托管到cloudflare，
 
@@ -109,44 +109,44 @@ https://my.dnshe.com
 
 其他三个随便注册，输入前缀后点击注册即可。
 
-![Ai星码博客](/img/aixmb/175/04.webp)
+![Ai星码博客](/img/pic/175/04.webp)
 
 10年到期后可以提前180天再免费续10年
 
-![Ai星码博客](/img/aixmb/175/05.webp)
+![Ai星码博客](/img/pic/175/05.webp)
 
 第五步，免费托管到cloudflare，点击域名下面的概览，再点击添加域名
 
-![Ai星码博客](/img/aixmb/175/06.webp)
+![Ai星码博客](/img/pic/175/06.webp)
 
 第六步，连接域名
 
-![Ai星码博客](/img/aixmb/175/07.webp)
+![Ai星码博客](/img/pic/175/07.webp)
 
 第七步，添加你的域名，点击继续
 
-![Ai星码博客](/img/aixmb/175/08.webp)
+![Ai星码博客](/img/pic/175/08.webp)
 
 第八步，选择免费计划
 
-![Ai星码博客](/img/aixmb/175/09.webp)
+![Ai星码博客](/img/pic/175/09.webp)
 
 第九步，下拉继续前往激活
 
-![Ai星码博客](/img/aixmb/175/10.webp)
+![Ai星码博客](/img/pic/175/10.webp)
 
 第十步，拿到两个DNS值复制
 
-![Ai星码博客](/img/aixmb/175/11.webp)
+![Ai星码博客](/img/pic/175/11.webp)
 
 十二步，返回域名平台点击DNS服务，粘贴cloudflare两填值进入点击保存
 
-![Ai星码博客](/img/aixmb/175/12.webp)
+![Ai星码博客](/img/pic/175/12.webp)
 
 十三步，cloudflare下拉点击我已更新名称服务器
 
-![Ai星码博客](/img/aixmb/175/13.webp)
+![Ai星码博客](/img/pic/175/13.webp)
 
 等待1-30分钟左右，已经生效。以后域名解析就在你的cloudflare上解析即可，不再需要打开域名平台。cloudflare还有免费的十年SSL证书➕全球CDN加速服务。
 
-![Ai星码博客](/img/aixmb/175/14.webp)
+![Ai星码博客](/img/pic/175/14.webp)

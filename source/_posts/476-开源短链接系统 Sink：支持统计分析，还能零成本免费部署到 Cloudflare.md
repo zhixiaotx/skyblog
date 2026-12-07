@@ -3,7 +3,7 @@ title: "开源短链接系统 Sink：支持统计分析，还能零成本免费�
 date: 2026-07-13 14:24:27
 updated: 2026-07-16 23:26:35
 photos:
-  - /img/aixmb/476/cover.webp
+  - /img/pic/476/cover.webp
 categories:
   - "网站搭建"
 ---
@@ -164,15 +164,15 @@ Sink 最大的价值，不只是“短链接”。
 
 **后台仪表盘：**
 
-![Ai星码博客](/img/aixmb/476/01.webp)
+![Ai星码博客](/img/pic/476/01.webp)
 
-![Ai星码博客](/img/aixmb/476/02.webp)
+![Ai星码博客](/img/pic/476/02.webp)
 
 **后台用户数据分析：**
 
-![Ai星码博客](/img/aixmb/476/03.webp)
+![Ai星码博客](/img/pic/476/03.webp)
 
-![Ai星码博客](/img/aixmb/476/04.webp)
+![Ai星码博客](/img/pic/476/04.webp)
 
 ## **搭建教程：**
 
@@ -182,31 +182,31 @@ Sink 最大的价值，不只是“短链接”。
 https://github.com/miantiao-me/Sink
 ```
 
-![Ai星码博客](/img/aixmb/476/05.webp)
+![Ai星码博客](/img/pic/476/05.webp)
 
 **登陆cloudflare，选择任意域名页面，右下角复制Cloudflare的账号ID，然后点击获取API令牌**
 
-![Ai星码博客](/img/aixmb/476/06.webp)
+![Ai星码博客](/img/pic/476/06.webp)
 
 **创建令牌，选择使用阅读分析数据和日志模板。**
 
-![Ai星码博客](/img/aixmb/476/07.webp)
+![Ai星码博客](/img/pic/476/07.webp)
 
 **创建成功后，即可得到API令牌，注意这里只显示一次，务必复制保存**
 
-![Ai星码博客](/img/aixmb/476/08.webp)
+![Ai星码博客](/img/pic/476/08.webp)
 
 **进入“Workers和Pages”，再点击”创建应用程序“**
 
-![Ai星码博客](/img/aixmb/476/09.webp)
+![Ai星码博客](/img/pic/476/09.webp)
 
 **点击最下方的”开始使用“，创建pages**
 
-![Ai星码博客](/img/aixmb/476/10.webp)
+![Ai星码博客](/img/pic/476/10.webp)
 
 **导入自己GitHub的Git存储，选择刚刚fork的项目**
 
-![Ai星码博客](/img/aixmb/476/11.webp)
+![Ai星码博客](/img/pic/476/11.webp)
 
 **框架预设选择 Nuxt.js 再添加三环境变量(视频的演示是直接部署再配置三个变量，一样的)**
 
@@ -216,42 +216,42 @@ https://github.com/miantiao-me/Sink
 
 **NUXT_CF_API_TOKEN = 刚才创建API令牌**
 
-![Ai星码博客](/img/aixmb/476/12.webp)
+![Ai星码博客](/img/pic/476/12.webp)
 
 **保存并部署，第一次部署时会失败**
 
-![Ai星码博客](/img/aixmb/476/13.webp)
+![Ai星码博客](/img/pic/476/13.webp)
 
 **返回sink项目，点击设置，兼容性标志填写 nodejs_compat**
 
-![Ai星码博客](/img/aixmb/476/14.webp)
+![Ai星码博客](/img/pic/476/14.webp)
 
 **再重新部署就成功了**
 
-![Ai星码博客](/img/aixmb/476/15.webp)
+![Ai星码博客](/img/pic/476/15.webp)
 
 **创建KV空间，选择Workers KV，创建 KV 命名空间，名称sink**
 
-![Ai星码博客](/img/aixmb/476/16.webp)
+![Ai星码博客](/img/pic/476/16.webp)
 
-![Ai星码博客](/img/aixmb/476/17.webp)
+![Ai星码博客](/img/pic/476/17.webp)
 
 **创建 Analytics Engine，点击 Enable 启用**
 
-![Ai星码博客](/img/aixmb/476/18.webp)
+![Ai星码博客](/img/pic/476/18.webp)
 
 **数据库名填写 ANALYTICS，数据库绑定 填写 sink 注意：创建成功没有绑定会不显示**
 
-![Ai星码博客](/img/aixmb/476/19.webp)
+![Ai星码博客](/img/pic/476/19.webp)
 
 **返回项目设置，分别绑定 KV 命名空间 sink、Analytics Engine sink 以及 Workers AI 目录即可完成**
 
-![Ai星码博客](/img/aixmb/476/20.webp)
+![Ai星码博客](/img/pic/476/20.webp)
 
 **添加自定义域名**
 
-![Ai星码博客](/img/aixmb/476/21.webp)
+![Ai星码博客](/img/pic/476/21.webp)
 
 **通过访问自定义域名打开网页，进入仪表盘进行输入密码后台设置**
 
-![Ai星码博客](/img/aixmb/476/01.webp)
+![Ai星码博客](/img/pic/476/01.webp)

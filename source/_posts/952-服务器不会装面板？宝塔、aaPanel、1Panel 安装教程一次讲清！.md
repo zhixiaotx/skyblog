@@ -3,7 +3,7 @@ title: "服务器不会装面板？宝塔、aaPanel、1Panel 安装教程一次�
 date: 2026-09-09 18:33:18
 updated: 2026-09-09 20:47:21
 photos:
-  - /img/aixmb/952/cover.webp
+  - /img/pic/952/cover.webp
 categories:
   - "免费资源"
 ---
@@ -50,7 +50,7 @@ Linux 命令不会用，文件不知道放哪里，网站环境不会配置，PH
 
 # 🖼️相关截图
 
-![Ai星码博客](/img/aixmb/952/01.webp)
+![Ai星码博客](/img/pic/952/01.webp)
 
 ---
 
@@ -75,7 +75,7 @@ Linux 命令不会用，文件不知道放哪里，网站环境不会配置，PH
 
 # 🖼️相关截图
 
-![Ai星码博客](/img/aixmb/952/02.webp)
+![Ai星码博客](/img/pic/952/02.webp)
 
 ---
 
@@ -100,7 +100,7 @@ Linux 命令不会用，文件不知道放哪里，网站环境不会配置，PH
 
 # 🖼️相关截图
 
-![Ai星码博客](/img/aixmb/952/03.webp)
+![Ai星码博客](/img/pic/952/03.webp)
 
 ---
 

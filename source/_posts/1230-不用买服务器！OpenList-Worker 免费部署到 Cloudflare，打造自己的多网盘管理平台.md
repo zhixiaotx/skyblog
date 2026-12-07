@@ -3,7 +3,7 @@ title: "不用买服务器！OpenList-Worker 免费部署到 Cloudflare，打造
 date: 2026-10-29 12:44:27
 updated: 2026-10-30 18:43:11
 photos:
-  - /img/aixmb/1230/cover.webp
+  - /img/pic/1230/cover.webp
 categories:
   - "网站搭建"
 ---
@@ -167,8 +167,8 @@ OpenList-Worker 的核心价值，就是将多种网盘和存储服务整合到�
 
 # 🖼️相关截图
 
-![Ai星码博客](/img/aixmb/1230/01.webp)
+![Ai星码博客](/img/pic/1230/01.webp)
 
-![Ai星码博客](/img/aixmb/1230/02.webp)
+![Ai星码博客](/img/pic/1230/02.webp)
 
 ## 🔗 GitHub 地址：[点击进入](https://github.com/OpenListTeam/OpenList-Worker)

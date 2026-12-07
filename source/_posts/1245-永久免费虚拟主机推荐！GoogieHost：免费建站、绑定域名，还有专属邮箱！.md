@@ -3,7 +3,7 @@ title: "永久免费虚拟主机推荐！GoogieHost：免费建站、绑定域�
 date: 2026-10-31 12:38:08
 updated: 2026-10-31 18:51:43
 photos:
-  - /img/aixmb/1245/cover.webp
+  - /img/pic/1245/cover.webp
 categories:
   - "免费资源"
 ---
@@ -388,11 +388,11 @@ GoogieHost 免费套餐提供的存储空间、月流量、邮箱数量、数据
 
 ## 相关截图：
 
-![Ai星码博客](/img/aixmb/1245/01.webp)
+![Ai星码博客](/img/pic/1245/01.webp)
 
 ## 域名可以绑定IP，后台面板也非常清爽！
 
-![Ai星码博客](/img/aixmb/1245/02.webp)
+![Ai星码博客](/img/pic/1245/02.webp)
 
 ### **虚拟机申请地址：[https://googiehost.com](https://client.googiehost.com/aff.php?aff=19953)**
 

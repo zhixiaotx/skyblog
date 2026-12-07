@@ -3,7 +3,7 @@ title: "Memos：开源自托管笔记工具，宝塔+Docker搭建自己的私人
 date: 2026-10-07 21:13:38
 updated: 2026-10-08 19:53:17
 photos:
-  - /img/aixmb/1108/cover.webp
+  - /img/pic/1108/cover.webp
 categories:
   - "网站搭建"
 ---
@@ -374,10 +374,10 @@ Memos 给我的感觉就是：
 
 # 🖼️相关截图
 
-![Ai星码博客](/img/aixmb/1108/01.webp)
+![Ai星码博客](/img/pic/1108/01.webp)
 
-![Ai星码博客](/img/aixmb/1108/02.webp)
+![Ai星码博客](/img/pic/1108/02.webp)
 
-![Ai星码博客](/img/aixmb/1108/03.webp)
+![Ai星码博客](/img/pic/1108/03.webp)
 
 ### **🔗项目地址:[https://github.com/usememos/memos](https://github.com/usememos/memos)**

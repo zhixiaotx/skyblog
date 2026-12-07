@@ -3,7 +3,7 @@ title: "又挖到一个宝藏！永久免费虚拟主机，支持 IP 绑定自�
 date: 2026-11-06 14:35:10
 updated: 2026-11-06 18:34:21
 photos:
-  - /img/aixmb/1263/cover.webp
+  - /img/pic/1263/cover.webp
 categories:
   - "免费资源"
 ---
@@ -189,8 +189,8 @@ x10Hosting 免费版提供 DirectAdmin 控制面板，可以通过网页管理�
 
 ## 相关截图：
 
-![Ai星码博客](/img/aixmb/1263/01.webp)
+![Ai星码博客](/img/pic/1263/01.webp)
 
-![Ai星码博客](/img/aixmb/1263/02.webp)
+![Ai星码博客](/img/pic/1263/02.webp)
 
 ### **🔗官方网站：[https://x10hosting.com](https://x10hosting.com)**

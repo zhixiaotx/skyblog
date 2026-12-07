@@ -3,7 +3,7 @@ title: "免费域名+Cloudflare后缀.eu.cc免费注册教程，0元注册直接
 date: 2026-08-24 16:57:06
 updated: 2026-08-26 16:20:24
 photos:
-  - /img/aixmb/871/cover.webp
+  - /img/pic/871/cover.webp
 categories:
   - "免费资源"
 ---
@@ -36,7 +36,7 @@ ai.eu.cc
 
 所以如果你只是想体验一下免费域名，还是挺方便的。
 
-![Ai星码博客](/img/aixmb/871/01.webp)
+![Ai星码博客](/img/pic/871/01.webp)
 
 ### 🎁 免费注册是怎么实现的？
 
@@ -90,7 +90,7 @@ ai.eu.cc
 
 到了续费周期，再去活动页面操作。
 
-![Ai星码博客](/img/aixmb/871/02.webp)
+![Ai星码博客](/img/pic/871/02.webp)
 
 ### ☁️ 能不能搭配 Cloudflare？
 

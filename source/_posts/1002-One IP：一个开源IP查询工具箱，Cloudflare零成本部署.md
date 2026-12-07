@@ -3,7 +3,7 @@ title: "One IP：一个开源IP查询工具箱，Cloudflare零成本部署"
 date: 2026-09-15 16:15:23
 updated: 2026-09-16 19:22:26
 photos:
-  - /img/aixmb/1002/cover.webp
+  - /img/pic/1002/cover.webp
 categories:
   - "网站搭建"
 ---
@@ -146,12 +146,12 @@ IP查询 + 全球Ping + DNS/CDN检测 + 浏览器指纹 + AI网站连通性检�
 **4.构建命令填 pnpm build，根目录保持默认。**  
 **5.点击部署，完成后打开 workers.dev 地址。自定义域名在 Worker 设置中绑定。**
 
-![Ai星码博客](/img/aixmb/1002/01.webp)
+![Ai星码博客](/img/pic/1002/01.webp)
 
 # 🖼️相关截图
 
-![Ai星码博客](/img/aixmb/1002/02.webp)
+![Ai星码博客](/img/pic/1002/02.webp)
 
-![Ai星码博客](/img/aixmb/1002/03.webp)
+![Ai星码博客](/img/pic/1002/03.webp)
 
 ### **🔗项目地址:**[https://github.com/zhihui-hu/one-ip](https://github.com/zhihui-hu/one-ip)

@@ -3,7 +3,7 @@ title: "HyperPHP 免费虚拟主机测评｜5GB NVMe 空间、无限流量永久
 date: 2026-07-24 16:26:35
 updated: 2026-07-25 18:57:45
 photos:
-  - /img/aixmb/661/cover.webp
+  - /img/pic/661/cover.webp
 categories:
   - "免费资源"
 ---
@@ -70,9 +70,9 @@ categories:
 
 ## 相关截图：
 
-![Ai星码博客](/img/aixmb/661/01.webp)
+![Ai星码博客](/img/pic/661/01.webp)
 
-![Ai星码博客](/img/aixmb/661/02.webp)
+![Ai星码博客](/img/pic/661/02.webp)
 
 ## ✍️ 总结
 

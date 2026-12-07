@@ -3,7 +3,7 @@ title: "零成本建站！TinkerHost永久免费虚拟主机，搭建WordPress�
 date: 2026-09-07 14:47:10
 updated: 2026-09-07 19:13:17
 photos:
-  - /img/aixmb/933/cover.webp
+  - /img/pic/933/cover.webp
 categories:
   - "免费资源"
 ---
@@ -250,13 +250,13 @@ Puock 开源主题 GitHub
 
 Puock 是一款专门为 WordPress 打造的高颜值自适应主题，支持**明暗模式、博客/CMS/企业布局、无刷新加载、SEO 优化、文章目录、评论、点赞、分享、广告位、懒加载**等一系列功能。
 
-![Ai星码博客](/img/aixmb/933/01.webp)
+![Ai星码博客](/img/pic/933/01.webp)
 
 # 🖼️相关截图
 
-![Ai星码博客](/img/aixmb/933/02.webp)
+![Ai星码博客](/img/pic/933/02.webp)
 
-![Ai星码博客](/img/aixmb/933/03.webp)
+![Ai星码博客](/img/pic/933/03.webp)
 
 **TinkerHost：[https://tinkerhost.net](https://tinkerhost.net)**
 

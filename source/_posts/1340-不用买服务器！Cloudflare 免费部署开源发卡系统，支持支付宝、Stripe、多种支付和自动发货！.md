@@ -3,7 +3,7 @@ title: "不用买服务器！Cloudflare 免费部署开源发卡系统，支持�
 date: 2026-11-25 16:53:27
 updated: 2026-11-25 18:32:17
 photos:
-  - /img/aixmb/1340/cover.png
+  - /img/pic/1340/cover.png
 categories:
   - "未分类"
 ---
@@ -327,8 +327,8 @@ https://github.com/34892002/cffk
 
 ## **相关截图：**
 
-![Ai星码博客](/img/aixmb/1340/01.png)
+![Ai星码博客](/img/pic/1340/01.png)
 
-![Ai星码博客](/img/aixmb/1340/02.png)
+![Ai星码博客](/img/pic/1340/02.png)
 
 ## **项目地址：[https://github.com/34892002/cffk](https://github.com/34892002/cffk)**

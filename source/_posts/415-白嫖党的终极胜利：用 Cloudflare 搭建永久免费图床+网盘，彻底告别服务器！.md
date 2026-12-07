@@ -3,7 +3,7 @@ title: "白嫖党的终极胜利：用 Cloudflare 搭建永久免费图床+网�
 date: 2026-07-12 12:53:24
 updated: 2026-07-16 17:59:37
 photos:
-  - /img/aixmb/415/cover.webp
+  - /img/pic/415/cover.webp
 categories:
   - "网站搭建"
 ---
@@ -241,7 +241,7 @@ Cloudflare 自带：
 
 👉 **帮你用“0成本”搞定一个长期稳定的图床+网盘系统**
 
-![Ai星码博客](/img/aixmb/415/01.webp)
+![Ai星码博客](/img/pic/415/01.webp)
 
 **搭建教程：**
 
@@ -249,16 +249,16 @@ Cloudflare 自带：
 
 首先，访问 GitHub 搜索 CloudFlare-ImgBed 项目。点击 **Fork**，把它克隆到你自己的仓库里。这就是我们图床的心脏。
 
-![Ai星码博客](/img/aixmb/415/02.webp)
+![Ai星码博客](/img/pic/415/02.webp)
 
 回到 Cloudflare 后台，点击 **Workers 和 Pages**，选择“创建项目”里的“**Pages**”。  
 **关联你的 GitHub** 帐号，选中刚才 **Fork** 的项目，点击“**开始部署**”。
 
-![Ai星码博客](/img/aixmb/415/03.webp)
+![Ai星码博客](/img/pic/415/03.webp)
 
-![Ai星码博客](/img/aixmb/415/04.webp)
+![Ai星码博客](/img/pic/415/04.webp)
 
-![Ai星码博客](/img/aixmb/415/05.webp)
+![Ai星码博客](/img/pic/415/05.webp)
 
 | **配置项** | **值** | **说明** |
 | --- | --- | --- |
@@ -267,27 +267,27 @@ Cloudflare 自带：
 | 构建命令 | **npm install** | 重要：v2.0 新构建命令 |
 | 构建输出目录 | /**frontend-dist** | 前端构建产物目录 |
 
-![Ai星码博客](/img/aixmb/415/06.webp)
+![Ai星码博客](/img/pic/415/06.webp)
 
 创建 **R2 存储桶**： 进入 **R2** 页面，**新建**一个存储桶，名字起叫 **my-img-bed**。
 
-![Ai星码博客](/img/aixmb/415/07.webp)
+![Ai星码博客](/img/pic/415/07.webp)
 
 创建 KV 数据库： 进入 **Workers KV**，创建一个命名空间，名字填 **img_url**。这能保证你的图片链接永久有效。
 
-![Ai星码博客](/img/aixmb/415/08.webp)
+![Ai星码博客](/img/pic/415/08.webp)
 
 回到 **Cloudflare Pages** 的项目设置，在配置里找到「绑定（Bindings）」这一项。接着新增一个 KV 绑定：
 
 变量名填写：**img_url绑定目标选择你刚刚创建的同名 KV 命名空间**
 
-![Ai星码博客](/img/aixmb/415/09.webp)
+![Ai星码博客](/img/pic/415/09.webp)
 
-![Ai星码博客](/img/aixmb/415/10.webp)
+![Ai星码博客](/img/pic/415/10.webp)
 
 添加 R2 绑定：变量名设为 **img_r2**，指向你的存储桶 **my-img-bed**。
 
-![Ai星码博客](/img/aixmb/415/11.webp)
+![Ai星码博客](/img/pic/415/11.webp)
 
 👉 为了避免你的图床被别人随意使用，可以在环境变量里加一层“安全校验”：
 
@@ -295,18 +295,18 @@ Cloudflare 自带：
 **BASIC_USER** 和 **BASIC_PASS**：用来给后台管理页面加一层登录认证（账号 + 密码）  
 简单来说，就是添加**三个变量** 给上传入口和管理后台各上一把锁，防止被滥用。
 
-![Ai星码博客](/img/aixmb/415/12.webp)
+![Ai星码博客](/img/pic/415/12.webp)
 
 配置完成后，点击**重新部署**。
 
-![Ai星码博客](/img/aixmb/415/13.webp)
+![Ai星码博客](/img/pic/415/13.webp)
 
-![Ai星码博客](/img/aixmb/415/14.webp)
+![Ai星码博客](/img/pic/415/14.webp)
 
 最后一步：点击**自定义域**，绑定你自己的域名。
 
-![Ai星码博客](/img/aixmb/415/15.webp)
+![Ai星码博客](/img/pic/415/15.webp)
 
 搭建完成！现在你已经拥有一套支持拖拽上传、运行稳定、权限可控的专属图床系统，一切数据都掌握在自己手里。访问域名，输入自定义的**密码**进入即可。
 
-![Ai星码博客](/img/aixmb/415/01.webp)
+![Ai星码博客](/img/pic/415/01.webp)

@@ -3,7 +3,7 @@ title: "🆓 又发现一个长期免费的域名！支持 IPv4、IPv6，NAS 和
 date: 2026-12-05 13:48:16
 updated: 2026-12-05 19:46:55
 photos:
-  - "/img/aixmb/1408/cover.webp"
+  - "/img/pic/1408/cover.webp"
 categories:
   - "免费资源"
 ---
@@ -74,6 +74,6 @@ dynv6 是一个提供免费动态 DNS 服务的平台，可以申请自己的免
 
 ## **相关截图：**
 
-![Ai星码博客](/img/aixmb/1408/01.png)
+![Ai星码博客](/img/pic/1408/01.png)
 
 ## **项目地址：<https://dynv6.com>**

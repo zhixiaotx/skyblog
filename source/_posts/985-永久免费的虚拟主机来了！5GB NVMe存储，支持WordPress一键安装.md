@@ -3,7 +3,7 @@ title: "永久免费的虚拟主机来了！5GB NVMe存储，支持WordPress一�
 date: 2026-09-12 12:46:21
 updated: 2026-09-13 18:01:18
 photos:
-  - /img/aixmb/985/cover.webp
+  - /img/pic/985/cover.webp
 categories:
   - "免费资源"
 ---
@@ -18,7 +18,7 @@ categories:
 
 它提供永久免费虚拟主机，免费套餐没有试用倒计时，也不会强制到期，适合个人建站和学习使用。官方页面显示，免费套餐包含 5GB NVMe存储、无限带宽、PHP 8.3、MySQL 8、免费SSL以及400多个一键安装应用。
 
-![Ai星码博客](/img/aixmb/985/01.png)
+![Ai星码博客](/img/pic/985/01.png)
 
 Byet Host
 
@@ -73,7 +73,7 @@ Byet Host支持免费SSL证书。
 
 不需要手动上传大量程序文件，也不用自己配置复杂的运行环境，选择程序后按照提示操作即可。
 
-![Ai星码博客](/img/aixmb/985/01.png)
+![Ai星码博客](/img/pic/985/01.png)
 
 Byet Host
 
@@ -149,8 +149,8 @@ Byet Host免费虚拟主机的主要特点可以概括为：
 
 # 🖼️相关截图
 
-![Ai星码博客](/img/aixmb/985/02.webp)
+![Ai星码博客](/img/pic/985/02.webp)
 
-![Ai星码博客](/img/aixmb/985/03.webp)
+![Ai星码博客](/img/pic/985/03.webp)
 
 ### **🔗项目地址:[https://byet.host](https://byet.host)**

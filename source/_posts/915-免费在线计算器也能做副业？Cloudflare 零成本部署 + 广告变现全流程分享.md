@@ -3,7 +3,7 @@ title: "免费在线计算器也能做副业？Cloudflare 零成本部署 + 广�
 date: 2026-09-03 20:54:27
 updated: 2026-09-04 20:00:49
 photos:
-  - /img/aixmb/915/cover.webp
+  - /img/pic/915/cover.webp
 categories:
   - "网站搭建"
 ---
@@ -48,17 +48,17 @@ CalcSmart 是一个免费的**在线计算器工具集合网站**。
 
 # 🖼️相关截图
 
-![Ai星码博客](/img/aixmb/915/01.webp)
+![Ai星码博客](/img/pic/915/01.webp)
 
-![Ai星码博客](/img/aixmb/915/02.webp)
+![Ai星码博客](/img/pic/915/02.webp)
 
-![Ai星码博客](/img/aixmb/915/03.webp)
+![Ai星码博客](/img/pic/915/03.webp)
 
-![Ai星码博客](/img/aixmb/915/04.webp)
+![Ai星码博客](/img/pic/915/04.webp)
 
-![Ai星码博客](/img/aixmb/915/05.webp)
+![Ai星码博客](/img/pic/915/05.webp)
 
-![Ai星码博客](/img/aixmb/915/06.webp)
+![Ai星码博客](/img/pic/915/06.webp)
 
 ---
 

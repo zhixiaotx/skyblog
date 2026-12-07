@@ -3,7 +3,7 @@ title: "微信群二维码7天失效？我用Cloudflare免费搭建了自己的�
 date: 2026-07-15 17:06:18
 updated: 2026-07-16 20:46:53
 photos:
-  - /img/aixmb/524/cover.webp
+  - /img/pic/524/cover.webp
 categories:
   - "网站搭建"
 ---
@@ -124,6 +124,6 @@ serverless-qrcode-hub 虽然是一个小项目，但解决的是很多人都会�
 
 📌 **项目➕文字教程地址：**[https://github.com/xxnuo/serverless-qrcode-hub](https://github.com/xxnuo/serverless-qrcode-hub)
 
-![Ai星码博客](/img/aixmb/524/01.webp)
+![Ai星码博客](/img/pic/524/01.webp)
 
-![Ai星码博客](/img/aixmb/524/02.webp)
+![Ai星码博客](/img/pic/524/02.webp)

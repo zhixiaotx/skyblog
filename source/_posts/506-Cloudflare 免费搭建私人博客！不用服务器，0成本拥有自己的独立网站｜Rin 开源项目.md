@@ -3,7 +3,7 @@ title: "Cloudflare 免费搭建私人博客！不用服务器，0成本拥有自
 date: 2026-07-14 18:36:57
 updated: 2026-07-16 17:56:15
 photos:
-  - /img/aixmb/506/cover.webp
+  - /img/pic/506/cover.webp
 categories:
   - "网站搭建"
 ---
@@ -140,7 +140,7 @@ Rin 不只是一个博客程序，更是一种新的建站方式：
 
 如果你一直想做一个个人博客，不妨试试这个开源项目
 
-![Ai星码博客](/img/aixmb/506/01.webp)
+![Ai星码博客](/img/pic/506/01.webp)
 
 ## 搭建教程：
 
@@ -154,7 +154,7 @@ ID 随意点击一个自己绑定的域名，进入后在右侧（需要向下�
 
 创建 API 令牌：点击右上角头像 > 我的个人资料 > API 令牌 > 创建令牌，模板选择编辑 Cloudflare Workers：
 
-![Ai星码博客](/img/aixmb/506/02.webp)
+![Ai星码博客](/img/pic/506/02.webp)
 
 ### 2.配置 GitHub Secrets
 
@@ -179,7 +179,7 @@ Rin 目前支持账号密码登录与 Github OAuth 登录，可二选一或同�
 | ADMIN_USERNAME | 您想设置的用户名 | 登录用户名 |
 | ADMIN_PASSWORD | 您想设置的密码 | 登录密码 |
 
-### ![Ai星码博客](/img/aixmb/506/03.webp) ![Ai星码博客](/img/aixmb/506/04.webp)
+### ![Ai星码博客](/img/pic/506/03.webp) ![Ai星码博客](/img/pic/506/04.webp)
 
 **4.Variables（明文变量）**  
 **这些变量在 wrangler.toml 中明文存储，用于配置功能开关和基本参数。**
@@ -192,7 +192,7 @@ Rin 目前支持账号密码登录与 Github OAuth 登录，可二选一或同�
 | PAGE_SIZE | 否 | 默认分页大小 | 5 | site.page_size |
 | RSS_ENABLE | 否 | 启用 RSS 链接 | false | rss |
 
-![Ai星码博客](/img/aixmb/506/05.webp)
+![Ai星码博客](/img/pic/506/05.webp)
 
 ### 5.触发部署
 
@@ -205,7 +205,7 @@ Rin 目前支持账号密码登录与 Github OAuth 登录，可二选一或同�
 
 > **提示**: 部署脚本会自动配置前端环境变量，无需手动配置。您可以在 GitHub Variables 中自定义网站名称、描述等（可选）。
 
-![Ai星码博客](/img/aixmb/506/06.webp)
+![Ai星码博客](/img/pic/506/06.webp)
 
 **6.GitHub OAuth 登录（可选）**
 

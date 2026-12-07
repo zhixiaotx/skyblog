@@ -3,7 +3,7 @@ title: "🔥 不用买服务器！Cloudflare 免费搭建 USDT 收款系统，�
 date: 2026-12-01 14:00:30
 updated: 2026-12-02 11:29:20
 photos:
-  - "/img/aixmb/1358/cover.webp"
+  - "/img/pic/1358/cover.webp"
 categories:
   - "网站搭建"
 ---
@@ -333,8 +333,8 @@ HashPay 的架构不太一样。
 
 ## **相关截图：**
 
-![Ai星码博客](/img/aixmb/1358/01.webp) ![Ai星码博客](/img/aixmb/1358/02.webp) ![Ai星码博客](/img/aixmb/1358/03.webp)
+![Ai星码博客](/img/pic/1358/01.webp) ![Ai星码博客](/img/pic/1358/02.webp) ![Ai星码博客](/img/pic/1358/03.webp)
 
-![Ai星码博客](/img/aixmb/1358/04.webp)
+![Ai星码博客](/img/pic/1358/04.webp)
 
 ## **项目地址：[点击进入](https://github.com/TGDash/HashPay?utm_source=chatgpt.com)**

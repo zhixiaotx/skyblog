@@ -3,7 +3,7 @@ title: "不想邮件被广告追踪？认识一下 Proton Mail 这款瑞士加�
 date: 2026-10-23 17:59:24
 updated: 2026-10-24 01:43:16
 photos:
-  - /img/aixmb/1197/cover.webp
+  - /img/pic/1197/cover.webp
 categories:
   - "AI工具"
 ---
@@ -111,6 +111,6 @@ Proton Mail 支持通过网页和移动应用使用，也提供桌面应用。
 
 # 🖼️相关截图
 
-![Ai星码博客](/img/aixmb/1197/01.webp)
+![Ai星码博客](/img/pic/1197/01.webp)
 
 ### **🔗项目地址:****[点击进入](https://mail.proton.me/)**

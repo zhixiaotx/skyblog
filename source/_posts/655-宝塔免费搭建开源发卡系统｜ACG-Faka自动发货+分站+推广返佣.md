@@ -3,7 +3,7 @@ title: "宝塔免费搭建开源发卡系统｜ACG-Faka自动发货+分站+推�
 date: 2026-07-23 18:17:33
 updated: 2026-07-24 20:46:45
 photos:
-  - /img/aixmb/655/cover.webp
+  - /img/pic/655/cover.webp
 categories:
   - "网站搭建"
 ---
@@ -102,11 +102,11 @@ categories:
 
 ### 前台截图：
 
-![Ai星码博客](/img/aixmb/655/01.webp)
+![Ai星码博客](/img/pic/655/01.webp)
 
 ### 后台截图：
 
-![Ai星码博客](/img/aixmb/655/02.webp)
+![Ai星码博客](/img/pic/655/02.webp)
 
 ## **安装教程**
 

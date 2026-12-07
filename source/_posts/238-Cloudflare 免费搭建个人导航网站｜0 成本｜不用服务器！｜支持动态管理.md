@@ -3,7 +3,7 @@ title: "Cloudflare 免费搭建个人导航网站｜0 成本｜不用服务器�
 date: 2026-07-07 11:05:58
 updated: 2026-07-16 18:02:52
 photos:
-  - /img/aixmb/238/cover.webp
+  - /img/pic/238/cover.webp
 categories:
   - "网站搭建"
 ---
@@ -39,7 +39,7 @@ D1 数据库：点击”创建新数据库”，命名为navigation-db
 在**左侧菜单**中点击”设置” > “**数据库**“，您将看到已绑定的数据库（名为”**navigation-db**“）  
 点击数据库名称以进入数据库管理界面：
 
-![Ai星码博客](/img/aixmb/238/01.webp)
+![Ai星码博客](/img/pic/238/01.webp)
 
 在数据库管理界面，点击”控制台”选项卡进入SQL编辑器  
 在SQL编辑器中，逐个复制并粘贴以下**SQL命令**：
@@ -93,7 +93,7 @@ INSERT INTO configs (key, value) VALUES ('DB_INITIALIZED', 'true');
 
 点击”运行”按钮执行SQL命令：
 
-![Ai星码博客](/img/aixmb/238/02.webp)
+![Ai星码博客](/img/pic/238/02.webp)
 
 如果SQL命令执行成功，您将看到”**查询成功**“的提示**信息**
 

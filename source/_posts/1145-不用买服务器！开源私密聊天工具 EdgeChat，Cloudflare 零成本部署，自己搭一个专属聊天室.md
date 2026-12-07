@@ -3,7 +3,7 @@ title: "不用买服务器！开源私密聊天工具 EdgeChat，Cloudflare 零�
 date: 2026-10-14 14:14:00
 updated: 2026-10-16 18:32:48
 photos:
-  - /img/aixmb/1145/cover.webp
+  - /img/pic/1145/cover.webp
 categories:
   - "网站搭建"
 ---
@@ -275,17 +275,17 @@ EdgeChat 并不是一个简单的网页聊天室。
 
 # 🖼️相关截图
 
-![Ai星码博客](/img/aixmb/1145/01.webp)
+![Ai星码博客](/img/pic/1145/01.webp)
 
-![Ai星码博客](/img/aixmb/1145/02.webp)
+![Ai星码博客](/img/pic/1145/02.webp)
 
-![Ai星码博客](/img/aixmb/1145/03.webp)
+![Ai星码博客](/img/pic/1145/03.webp)
 
 ### **关键文字部署教程：**
 
 cloudflare api权限设置：
 
-![Ai星码博客](/img/aixmb/1145/04.png)
+![Ai星码博客](/img/pic/1145/04.png)
 
 github工作流配置：
 
@@ -298,6 +298,6 @@ github工作流配置：
 5.**EDGECHAT_ADMIN_DISPLAY_NAME**：**显示名，比如 ai星码**  
 注意：工作流只在首次部署时创建管理员，后面再部署不会覆盖密码。改密码去网页里改。
 
-![Ai星码博客](/img/aixmb/1145/05.png)
+![Ai星码博客](/img/pic/1145/05.png)
 
 ### **🔗项目地址:[点击进入](https://github.com/aozorae/Edgechat)**

@@ -3,7 +3,7 @@ title: "免费搭建自己的热点新闻网站！NewsNow开源项目，Cloudfla
 date: 2026-10-19 15:31:16
 updated: 2026-10-21 19:00:50
 photos:
-  - /img/aixmb/1171/cover.webp
+  - /img/pic/1171/cover.webp
 categories:
   - "开源项目"
 ---
@@ -206,6 +206,6 @@ Cloudflare Pages 配置
 
 # 🖼️相关截图
 
-![Ai星码博客](/img/aixmb/1171/01.png)
+![Ai星码博客](/img/pic/1171/01.png)
 
 ### **🔗项目地址:[点击进入](https://github.com/newsnext/newsnow)**

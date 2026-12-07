@@ -3,7 +3,7 @@ title: "RustDesk远程控制搭建教程：宝塔Docker部署自建服务器，�
 date: 2026-09-14 17:11:19
 updated: 2026-09-14 19:08:37
 photos:
-  - /img/aixmb/994/cover.webp
+  - /img/pic/994/cover.webp
 categories:
   - "网站搭建"
 ---
@@ -133,8 +133,8 @@ RustDesk是一款功能完整的开源远程桌面工具，支持跨平台远程
 
 # 🖼️相关截图
 
-![Ai星码博客](/img/aixmb/994/01.webp)
+![Ai星码博客](/img/pic/994/01.webp)
 
-![Ai星码博客](/img/aixmb/994/02.webp)
+![Ai星码博客](/img/pic/994/02.webp)
 
 ### **🔗项目地址:[https://github.com/rustdesk/rustdesk](https://github.com/rustdesk/rustdesk)**

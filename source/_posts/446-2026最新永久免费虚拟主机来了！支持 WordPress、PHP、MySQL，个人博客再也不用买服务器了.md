@@ -3,7 +3,7 @@ title: "2026最新永久免费虚拟主机来了！支持 WordPress、PHP、MySQ
 date: 2026-07-13 11:38:24
 updated: 2026-07-16 23:27:04
 photos:
-  - /img/aixmb/446/cover.webp
+  - /img/pic/446/cover.webp
 categories:
   - "网站搭建"
 ---
@@ -79,15 +79,15 @@ Wasmer 是拿到 Y‑Combinator 投资、深耕 WebAssembly 边缘计算的平�
 
 目前 Wasmer 的 Hobby 永久免费套餐政策稳定，还没有收紧限制，想要搭建博客的朋友趁早体验，白嫖高性能建站环境。
 
-![Ai星码博客](/img/aixmb/446/01.jpeg)
+![Ai星码博客](/img/pic/446/01.jpeg)
 
-![Ai星码博客](/img/aixmb/446/02.jpeg)
+![Ai星码博客](/img/pic/446/02.jpeg)
 
-![Ai星码博客](/img/aixmb/446/03.jpeg)
+![Ai星码博客](/img/pic/446/03.jpeg)
 
-![Ai星码博客](/img/aixmb/446/04.jpeg)
+![Ai星码博客](/img/pic/446/04.jpeg)
 
-![Ai星码博客](/img/aixmb/446/05.jpeg)
+![Ai星码博客](/img/pic/446/05.jpeg)
 
 **argon主题项目地址：https://github.com/solstice23/argon-theme**
 
@@ -99,46 +99,46 @@ Wasmer 是拿到 Y‑Combinator 投资、深耕 WebAssembly 边缘计算的平�
 https://wasmer.io
 ```
 
-![Ai星码博客](/img/aixmb/446/06.webp)
+![Ai星码博客](/img/pic/446/06.webp)
 
 **2.这里我们选择第一个。**
 
-![Ai星码博客](/img/aixmb/446/07.webp)
+![Ai星码博客](/img/pic/446/07.webp)
 
 **3.输入用户名密码邮箱点击注册，点击注册后邮箱会收到确认信息，进入邮箱找到该确认信息确认。**
 
-![Ai星码博客](/img/aixmb/446/08.webp)
+![Ai星码博客](/img/pic/446/08.webp)
 
 **4.注册成功后把网站翻译成中文，方便查看。**
 
-![Ai星码博客](/img/aixmb/446/09.webp)
+![Ai星码博客](/img/pic/446/09.webp)
 
 **5.选择应用模版wordpress。**
 
-![Ai星码博客](/img/aixmb/446/10.webp)
+![Ai星码博客](/img/pic/446/10.webp)
 
 **6.点击部署按钮。**
 
-![Ai星码博客](/img/aixmb/446/11.webp)
+![Ai星码博客](/img/pic/446/11.webp)
 
 **7.服务器位置有法国和美国选择。保持默认点击立即部署即可。**
 
-![Ai星码博客](/img/aixmb/446/12.webp)
+![Ai星码博客](/img/pic/446/12.webp)
 
 **8.等待几分钟即可完成。**
 
-![Ai星码博客](/img/aixmb/446/13.webp)
+![Ai星码博客](/img/pic/446/13.webp)
 
 **9.可自由选择是否安装监控插件，建议安装，方便后台管理，博客登陆账号密码/配置自定义域名/等后台查看自己配置。**
 
-![Ai星码博客](/img/aixmb/446/14.webp)
+![Ai星码博客](/img/pic/446/14.webp)
 
 **10.第一次进博客后台把语言改简体中文。点击外观—主题—安装主题—上传argon主题。**
 
-![Ai星码博客](/img/aixmb/446/15.webp)
+![Ai星码博客](/img/pic/446/15.webp)
 
-![Ai星码博客](/img/aixmb/446/16.webp)
+![Ai星码博客](/img/pic/446/16.webp)
 
 **11.等待上传完启用即可完全，尽情写你的博客吧。**
 
-![Ai星码博客](/img/aixmb/446/17.webp)
+![Ai星码博客](/img/pic/446/17.webp)

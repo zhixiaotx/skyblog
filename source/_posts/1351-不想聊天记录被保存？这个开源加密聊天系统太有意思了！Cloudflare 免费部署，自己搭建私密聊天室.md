@@ -3,7 +3,7 @@ title: "不想聊天记录被保存？这个开源加密聊天系统太有意思
 date: 2026-11-29 15:43:05
 updated: 2026-11-29 18:53:15
 photos:
-  - "/img/aixmb/1351/cover.webp"
+  - "/img/pic/1351/cover.webp"
 categories:
   - "网站搭建"
 ---
@@ -203,8 +203,8 @@ NodeCrypt 的思路就挺有意思：不追求复杂的社交功能，而是把�
 
 ## **相关截图：**
 
-![Ai星码博客](/img/aixmb/1351/01.webp)
+![Ai星码博客](/img/pic/1351/01.webp)
 
-![Ai星码博客](/img/aixmb/1351/02.webp)
+![Ai星码博客](/img/pic/1351/02.webp)
 
 ## **项目地址：[点击进入](https://github.com/shuaiplus/nodecrypt?utm_source=chatgpt.com)**

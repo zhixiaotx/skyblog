@@ -3,7 +3,7 @@ title: "别存第三方笔记！零成本用Cloudflare搭建Memos-Worker私人�
 date: 2026-08-06 16:10:27
 updated: 2026-08-07 19:38:48
 photos:
-  - /img/aixmb/762/cover.webp
+  - /img/pic/762/cover.webp
 categories:
   - "网站搭建"
 ---
@@ -242,10 +242,10 @@ END;
 
 ### 相关截图：
 
-![Ai星码博客](/img/aixmb/762/01.webp)
+![Ai星码博客](/img/pic/762/01.webp)
 
-![Ai星码博客](/img/aixmb/762/02.webp)
+![Ai星码博客](/img/pic/762/02.webp)
 
-![Ai星码博客](/img/aixmb/762/03.webp)
+![Ai星码博客](/img/pic/762/03.webp)
 
 ### **🔗项目地址：[https://github.com/souvenp/memos-worker](https://github.com/souvenp/memos-worker)**

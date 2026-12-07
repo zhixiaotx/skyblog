@@ -3,7 +3,7 @@ title: "Umami：开源网站统计分析工具，宝塔搭建自己的数据分�
 date: 2026-10-08 14:21:36
 updated: 2026-10-10 18:26:26
 photos:
-  - /img/aixmb/1117/cover.webp
+  - /img/pic/1117/cover.webp
 categories:
   - "网站搭建"
 ---
@@ -433,8 +433,8 @@ openssl rand -hex 32
 
 # 🖼️相关截图
 
-![Ai星码博客](/img/aixmb/1117/01.webp)
+![Ai星码博客](/img/pic/1117/01.webp)
 
-![Ai星码博客](/img/aixmb/1117/02.webp)
+![Ai星码博客](/img/pic/1117/02.webp)
 
 ### **🔗项目地址:[https://github.com/umami-software/umami](https://github.com/umami-software/umami)**

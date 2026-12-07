@@ -3,7 +3,7 @@ title: "零成本搭建导航网站！不用服务器，Cloudflare部署WebStack
 date: 2026-08-22 18:13:59
 updated: 2026-08-22 19:07:11
 photos:
-  - /img/aixmb/860/cover.webp
+  - /img/pic/860/cover.webp
 categories:
   - "网站搭建"
 ---
@@ -265,6 +265,6 @@ Cloudflare 自动更新网站
 
 ### 相关截图：
 
-![Ai星码博客](/img/aixmb/860/01.gif)
+![Ai星码博客](/img/pic/860/01.gif)
 
 ### **🔗项目地址:[https://github.com/WebStackPage/WebStackPage.github.io](https://github.com/WebStackPage/WebStackPage.github.io)**

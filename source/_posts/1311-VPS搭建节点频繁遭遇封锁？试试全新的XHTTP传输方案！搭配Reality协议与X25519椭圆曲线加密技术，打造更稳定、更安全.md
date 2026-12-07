@@ -3,7 +3,7 @@ title: "VPS搭建节点频繁遭遇封锁？试试全新的XHTTP传输方案！�
 date: 2026-11-19 14:18:55
 updated: 2026-11-25 19:30:14
 photos:
-  - /img/aixmb/1311/cover.webp
+  - /img/pic/1311/cover.webp
 categories:
   - "VPS推荐"
 ---
@@ -69,13 +69,13 @@ www.apple.com
 
 ## **cloudcone服务器年费价格（年费14.24刀）**
 
-![Ai星码博客](/img/aixmb/1311/01.webp)
+![Ai星码博客](/img/pic/1311/01.webp)
 
 ## Racknerd黑色星期五活动**（年费15.98刀）**
 
 **注意：如果选择Racknerd，可以选择加利福尼亚州圣何塞或落山机机房，距离国内较近，网络好些！官网也有对应地区IP可以测试！**
 
-![Ai星码博客](/img/aixmb/1311/02.webp)
+![Ai星码博客](/img/pic/1311/02.webp)
 
 ## **cloudcone****服务器活动****地址****：[cloudcone](https://app.cloudcone.com.cn/vps/528/create?token=ccturns9-stor-vps-1&amp;ref=10425)**
 

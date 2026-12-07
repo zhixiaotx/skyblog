@@ -3,7 +3,7 @@ title: "照片太大上传不了？Cloudflare 零成本部署 Google 开源图�
 date: 2026-08-05 16:14:23
 updated: 2026-08-05 20:54:30
 photos:
-  - /img/aixmb/754/cover.webp
+  - /img/pic/754/cover.webp
 categories:
   - "网站搭建"
 ---
@@ -340,8 +340,8 @@ Squoosh 就是这样一个工具：
 
 **其他保存默认**
 
-![Ai星码博客](/img/aixmb/754/01.webp)
+![Ai星码博客](/img/pic/754/01.webp)
 
-![Ai星码博客](/img/aixmb/754/02.webp)
+![Ai星码博客](/img/pic/754/02.webp)
 
 **项目地址：[https://github.com/GoogleChromeLabs/squoosh](https://github.com/GoogleChromeLabs/squoosh)**

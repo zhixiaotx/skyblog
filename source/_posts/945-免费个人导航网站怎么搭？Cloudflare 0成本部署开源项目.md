@@ -3,7 +3,7 @@ title: "免费个人导航网站怎么搭？Cloudflare 0成本部署开源项目
 date: 2026-09-08 17:49:14
 updated: 2026-09-08 19:24:13
 photos:
-  - /img/aixmb/945/cover.webp
+  - /img/pic/945/cover.webp
 categories:
   - "网站搭建"
 ---
@@ -146,8 +146,8 @@ AI 工具、在线工具、开发工具混在一起……
 
 ## **相关截图：**
 
-![Ai星码博客](/img/aixmb/945/01.webp)
+![Ai星码博客](/img/pic/945/01.webp)
 
-![Ai星码博客](/img/aixmb/945/02.webp)
+![Ai星码博客](/img/pic/945/02.webp)
 
 ### **🔗项目地址:[https://github.com/lineagett/cf-workers-nav](https://github.com/lineagett/cf-workers-nav)**

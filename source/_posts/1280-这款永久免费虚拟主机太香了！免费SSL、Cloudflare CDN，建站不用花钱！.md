@@ -3,7 +3,7 @@ title: "这款永久免费虚拟主机太香了！免费SSL、Cloudflare CDN，�
 date: 2026-11-07 18:03:20
 updated: 2026-11-07 18:48:34
 photos:
-  - /img/aixmb/1280/cover.webp
+  - /img/pic/1280/cover.webp
 categories:
   - "免费资源"
 ---
@@ -143,8 +143,8 @@ Free-Hosting.org 提供免费的子域名，例如：yourname.yzz.me
 
 ## 相关截图：
 
-![Ai星码博客](/img/aixmb/1280/01.webp)
+![Ai星码博客](/img/pic/1280/01.webp)
 
-![Ai星码博客](/img/aixmb/1280/02.webp)
+![Ai星码博客](/img/pic/1280/02.webp)
 
 ## 👉 官方地址：[https://free-hosting.org](https://free-hosting.org/)

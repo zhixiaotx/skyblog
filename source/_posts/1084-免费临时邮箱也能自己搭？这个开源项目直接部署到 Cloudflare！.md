@@ -3,7 +3,7 @@ title: "免费临时邮箱也能自己搭？这个开源项目直接部署到 Cl
 date: 2026-09-29 13:42:44
 updated: 2026-10-09 11:55:13
 photos:
-  - /img/aixmb/1084/cover.webp
+  - /img/pic/1084/cover.webp
 categories:
   - "网站搭建"
 ---
@@ -277,9 +277,9 @@ categories:
 
 # 🖼️相关截图
 
-![Ai星码博客](/img/aixmb/1084/01.webp)
+![Ai星码博客](/img/pic/1084/01.webp)
 
-![Ai星码博客](/img/aixmb/1084/02.webp)
+![Ai星码博客](/img/pic/1084/02.webp)
 
 ### **博主临时邮箱：[https://email.aixmb.cn](https://email.aixmb.cn)**
 

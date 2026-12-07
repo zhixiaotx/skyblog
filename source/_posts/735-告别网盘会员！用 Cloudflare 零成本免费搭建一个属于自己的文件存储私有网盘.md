@@ -3,7 +3,7 @@ title: "告别网盘会员！用 Cloudflare 零成本免费搭建一个属于自
 date: 2026-08-01 19:21:25
 updated: 2026-08-01 20:05:28
 photos:
-  - /img/aixmb/735/cover.webp
+  - /img/pic/735/cover.webp
 categories:
   - "网站搭建"
 ---
@@ -211,6 +211,6 @@ Cloudflare R2 本身很强大，
 
 8.在配置页面重新配置即可
 
-![Ai星码博客](/img/aixmb/735/01.webp)
+![Ai星码博客](/img/pic/735/01.webp)
 
 ### **🔗****项目地址：**[https://github.com/ljxi/Cloudflare-R2-oss](https://github.com/ljxi/Cloudflare-R2-oss)

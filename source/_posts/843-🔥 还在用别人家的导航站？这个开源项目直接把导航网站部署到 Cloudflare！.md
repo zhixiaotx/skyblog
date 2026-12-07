@@ -3,7 +3,7 @@ title: "🔥 还在用别人家的导航站？这个开源项目直接把导航�
 date: 2026-08-20 15:26:16
 updated: 2026-08-20 21:02:49
 photos:
-  - /img/aixmb/843/cover.webp
+  - /img/pic/843/cover.webp
 categories:
   - "网站搭建"
 ---
@@ -119,15 +119,15 @@ CF-Navs 值得收藏。
 
 ### **电脑端**
 
-![Ai星码博客](/img/aixmb/843/01.webp)
+![Ai星码博客](/img/pic/843/01.webp)
 
-![Ai星码博客](/img/aixmb/843/02.webp)
+![Ai星码博客](/img/pic/843/02.webp)
 
-![Ai星码博客](/img/aixmb/843/03.webp)
+![Ai星码博客](/img/pic/843/03.webp)
 
 ### **手机端：**
 
-![Ai星码博客](/img/aixmb/843/04.webp)
+![Ai星码博客](/img/pic/843/04.webp)
 
 ## **部署文字教程：**
 

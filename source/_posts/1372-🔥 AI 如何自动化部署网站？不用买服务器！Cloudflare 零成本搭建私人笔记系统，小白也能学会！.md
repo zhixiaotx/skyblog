@@ -3,7 +3,7 @@ title: "🔥 AI 如何自动化部署网站？不用买服务器！Cloudflare �
 date: 2026-12-02 14:56:11
 updated: 2026-12-04 19:01:56
 photos:
-  - "/img/aixmb/1372/cover.webp"
+  - "/img/pic/1372/cover.webp"
 categories:
   - "网站搭建"
 ---
@@ -423,6 +423,6 @@ EdgeEver 本身是一款功能丰富的开源笔记和知识库工具，可以�
 
 ## **相关截图：**
 
-![Ai星码博客](/img/aixmb/1372/01.webp)
+![Ai星码博客](/img/pic/1372/01.webp)
 
 ## **项目地址：[点击进入](https://github.com/tianma-if/edgeever)**

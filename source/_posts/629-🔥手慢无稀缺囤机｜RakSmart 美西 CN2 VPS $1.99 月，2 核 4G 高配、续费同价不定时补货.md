@@ -3,7 +3,7 @@ title: "🔥手慢无稀缺囤机｜RakSmart 美西 CN2 VPS $1.99 / 月，2 核 
 date: 2026-07-21 11:56:20
 updated: 2026-07-23 12:25:27
 photos:
-  - /img/aixmb/629/cover.webp
+  - /img/pic/629/cover.webp
 categories:
   - "VPS推荐"
 ---
@@ -16,9 +16,9 @@ RakSmart 美西大陆优化 VIP 特惠机上新，**2 核 4G 大内存高配仅 
 
 ## 🌐全网实测｜三网低延迟，国内访问不卡顿
 
-![Ai星码博客](/img/aixmb/629/01.webp)
+![Ai星码博客](/img/pic/629/01.webp)
 
-![Ai星码博客](/img/aixmb/629/02.webp)
+![Ai星码博客](/img/pic/629/02.webp)
 
 美西加州圣何塞 CN2 直连回国专线，174 个全国节点实测表现稳定：
 
@@ -34,9 +34,9 @@ RakSmart 美西大陆优化 VIP 特惠机上新，**2 核 4G 大内存高配仅 
 
 ## 📦整机完整配置
 
-![Ai星码博客](/img/aixmb/629/03.webp)
+![Ai星码博客](/img/pic/629/03.webp)
 
-![Ai星码博客](/img/aixmb/629/04.webp)
+![Ai星码博客](/img/pic/629/04.webp)
 
 - ⚙️硬件：2 核 CPU + 4G 大内存，多站点、缓存程序无压力
 - 💾硬盘：50G HDD 云盘，5000IOPS 稳定读写

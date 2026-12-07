@@ -3,7 +3,7 @@ title: "免费领取4个永久域名？Stackryze Domains 开发者福利来了�
 date: 2026-07-20 15:03:56
 updated: 2026-08-26 16:21:59
 photos:
-  - /img/aixmb/616/cover.webp
+  - /img/pic/616/cover.webp
 categories:
   - "免费资源"
 ---
@@ -80,7 +80,7 @@ Stackryze Domains 是一个面向开发者的免费域名服务项目。
 
 ## **📸 我的域名领取展示**
 
-![Ai星码博客](/img/aixmb/616/01.webp)
+![Ai星码博客](/img/pic/616/01.webp)
 
 可以看到领取后的域名状态、Nameservers 和到期时间。
 

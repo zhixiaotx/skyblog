@@ -3,7 +3,7 @@ title: "免费图片压缩工具也能做副业？从 Cloudflare 部署到第三
 date: 2026-08-28 18:12:36
 updated: 2026-08-28 20:03:45
 photos:
-  - /img/aixmb/889/cover.webp
+  - /img/pic/889/cover.webp
 categories:
   - "免费资源"
 ---
@@ -100,11 +100,11 @@ categories:
 
 ## 相关截图：（博主优化加入中英语言，加入10篇seo文章）
 
-![Ai星码博客](/img/aixmb/889/01.webp)
+![Ai星码博客](/img/pic/889/01.webp)
 
 **10篇seo文章**
 
-![Ai星码博客](/img/aixmb/889/02.webp)
+![Ai星码博客](/img/pic/889/02.webp)
 
 **部署指令：**
 
@@ -112,7 +112,7 @@ categories:
 
 **构建输出目录：dist**
 
-![Ai星码博客](/img/aixmb/889/03.webp)
+![Ai星码博客](/img/pic/889/03.webp)
 
 **博主演示站：[https://image.kixtools.com](https://image.kixtools.com)**
 

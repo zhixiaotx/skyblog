@@ -3,7 +3,7 @@ title: "服务器和网站挂了你都不知道？我用 Cloudflare 做了一个
 date: 2026-06-03 11:40:54
 updated: 2026-07-16 19:51:33
 photos:
-  - /img/aixmb/147/cover.webp
+  - /img/pic/147/cover.webp
 categories:
   - "网站搭建"
 ---
@@ -120,11 +120,11 @@ Docker 用户
 
 **管理员后台面板：**
 
-![Ai星码博客](/img/aixmb/147/01.webp)
+![Ai星码博客](/img/pic/147/01.webp)
 
-![Ai星码博客](/img/aixmb/147/02.webp)
+![Ai星码博客](/img/pic/147/02.webp)
 
-![Ai星码博客](/img/aixmb/147/03.webp)
+![Ai星码博客](/img/pic/147/03.webp)
 
 搭建教程：
 
@@ -132,15 +132,15 @@ Docker 用户
 
 点击 创建应用程序
 
-![Ai星码博客](/img/aixmb/147/04.webp)
+![Ai星码博客](/img/pic/147/04.webp)
 
 选择 从 **Hello World! 开始
 
-![Ai星码博客](/img/aixmb/147/05.webp)**
+![Ai星码博客](/img/pic/147/05.webp)**
 
 在Worker name，自定义输入项目**名称**。点击**部署
 
-![Ai星码博客](/img/aixmb/147/06.webp)**
+![Ai星码博客](/img/pic/147/06.webp)**
 
 成功部署后返回 github仓库 复制代码，双击 **worker.js** 进入复制代码
 
@@ -10118,11 +10118,11 @@ document.addEventListener('DOMContentLoaded', function() {
 
 返回Cloudflare的**Workers & Pages**找到该项目进行**编辑代码
 
-![Ai星码博客](/img/aixmb/147/07.webp)**
+![Ai星码博客](/img/pic/147/07.webp)**
 
 全选删除清空原代码，再粘贴github仓库**worker.js代码**，点击**部署**。
 
-![Ai星码博客](/img/aixmb/147/08.webp)
+![Ai星码博客](/img/pic/147/08.webp)
 
 **添加环境变量**
 
@@ -10138,44 +10138,44 @@ document.addEventListener('DOMContentLoaded', function() {
 https://jwtsecrets.com/#generator
 ```
 
-![Ai星码博客](/img/aixmb/147/09.webp)
+![Ai星码博客](/img/pic/147/09.webp)
 
 点击**生成**，再点复制按钮粘贴到 **值** 点击**保存部署
 
-![Ai星码博客](/img/aixmb/147/10.webp)**
+![Ai星码博客](/img/pic/147/10.webp)**
 
 **设置触发频率**，设置触发频率主要检测网站用
 
 在部署的**workers项目**的 **设置** → **触发事件**，选择**Cron触发器**，设置每**1小时检查一次**。
 
-![Ai星码博客](/img/aixmb/147/11.webp)
+![Ai星码博客](/img/pic/147/11.webp)
 
-![Ai星码博客](/img/aixmb/147/12.webp)
+![Ai星码博客](/img/pic/147/12.webp)
 
 创建**D1数据库** 自定义数据库**名称**，位置我们选择距离较近**亚太地区**（访问速度快），点击创建**按钮**
 
-![Ai星码博客](/img/aixmb/147/13.webp)
+![Ai星码博客](/img/pic/147/13.webp)
 
-![Ai星码博客](/img/aixmb/147/14.webp)
+![Ai星码博客](/img/pic/147/14.webp)
 
 返回 **Workers & Pages** 找到刚创建的**项目绑定D1数据库**，变量名称填**DB** 并选择我们刚创建好的 **vps 数据库**，点击添加**绑定
 
-![Ai星码博客](/img/aixmb/147/15.webp)**
+![Ai星码博客](/img/pic/147/15.webp)**
 
-![Ai星码博客](/img/aixmb/147/16.webp)
+![Ai星码博客](/img/pic/147/16.webp)
 
-![Ai星码博客](/img/aixmb/147/17.webp)
+![Ai星码博客](/img/pic/147/17.webp)
 
 绑定自己域名
 
-![Ai星码博客](/img/aixmb/147/18.webp)
+![Ai星码博客](/img/pic/147/18.webp)
 
 **初始化数据库**，**域名/api/init-db** 进行访问
 
-![Ai星码博客](/img/aixmb/147/19.webp)
+![Ai星码博客](/img/pic/147/19.webp)
 
 最后**访问域名**进入后台
 
-![Ai星码博客](/img/aixmb/147/20.webp)
+![Ai星码博客](/img/pic/147/20.webp)
 
 默认账号密码: **admin** / **monitor2025!**,登陆请**修改**默认密码。

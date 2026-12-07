@@ -10,8 +10,8 @@
 
 产物格式（与仓库现有 84 篇保持一致）：
 - 文件：source/_posts/{id}-{标题}.md
-- 封面：source/img/aixmb/{id}/cover.{ext}  ->  front-matter photos
-- 正文图：source/img/aixmb/{id}/01.{ext}, 02.{ext} ...
+- 封面：source/img/pic/{id}/cover.{ext}  ->  front-matter photos
+- 正文图：source/img/pic/{id}/01.{ext}, 02.{ext} ...
 - front-matter 只保留 title / date / updated / photos / categories
 
 清洗规则：

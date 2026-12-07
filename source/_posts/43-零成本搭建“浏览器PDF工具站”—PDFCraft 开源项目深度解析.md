@@ -3,7 +3,7 @@ title: "零成本搭建“浏览器PDF工具站”—PDFCraft 开源项目深度
 date: 2026-06-30 19:34:35
 updated: 2026-07-16 19:53:51
 photos:
-  - /img/aixmb/43/cover.webp
+  - /img/pic/43/cover.webp
 categories:
   - "网站搭建"
 ---
@@ -21,7 +21,7 @@ categories:
 今天介绍一个非常适合“轻量化工具站搭建”的开源项目：  
 **pdfcraft**
 
-![Ai星码博客](/img/aixmb/43/01.webp)
+![Ai星码博客](/img/pic/43/01.webp)
 
 **演示站：[https://pdf.kixtools.com](https://pdf.kixtools.com)**
 
@@ -246,7 +246,7 @@ pdfcraft 的价值不只是“做PDF工具”，而是：
 https://github.com/PDFCraftTool/pdfcraft
 ```
 
-![Ai星码博客](/img/aixmb/43/02.webp)
+![Ai星码博客](/img/pic/43/02.webp)
 
 2.进入netlify网站注册登陆账号。
 
@@ -254,32 +254,32 @@ https://github.com/PDFCraftTool/pdfcraft
 https://netlify.com/
 ```
 
-![Ai星码博客](/img/aixmb/43/03.webp)
+![Ai星码博客](/img/pic/43/03.webp)
 
 3.登陆账户后回到首页。
 
-![Ai星码博客](/img/aixmb/43/04.webp)
+![Ai星码博客](/img/pic/43/04.webp)
 
 4.授权自己的github账号。
 
-![Ai星码博客](/img/aixmb/43/05.webp)
+![Ai星码博客](/img/pic/43/05.webp)
 
 5.找到刚刚fork的项目点击public下一步
 
-![Ai星码博客](/img/aixmb/43/06.webp)
+![Ai星码博客](/img/pic/43/06.webp)
 
 6.给该项目 project name 名称，不**重复名称**即可。
 
-![Ai星码博客](/img/aixmb/43/07.webp)
+![Ai星码博客](/img/pic/43/07.webp)
 
 7.其他配置全部保持默认，会自动识别需要的构建环境。  
 
-![Ai星码博客](/img/aixmb/43/08.webp)
+![Ai星码博客](/img/pic/43/08.webp)
 
 8.静静等待3-5分钟，系统会自动构建完成。然后可以看到系统给我们分配的域名。进入访问
 
-![Ai星码博客](/img/aixmb/43/09.webp)
+![Ai星码博客](/img/pic/43/09.webp)
 
 9.如后要自定义域名点击域名管理，绑定解析自定义域名即可。
 
-![Ai星码博客](/img/aixmb/43/10.webp)
+![Ai星码博客](/img/pic/43/10.webp)

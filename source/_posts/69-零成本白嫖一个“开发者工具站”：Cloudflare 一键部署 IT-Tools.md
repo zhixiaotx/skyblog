@@ -3,7 +3,7 @@ title: "零成本白嫖一个“开发者工具站”：Cloudflare 一键部署 
 date: 2026-07-01 14:04:43
 updated: 2026-07-16 19:53:11
 photos:
-  - /img/aixmb/69/cover.webp
+  - /img/pic/69/cover.webp
 categories:
   - "网站搭建"
 ---
@@ -25,11 +25,11 @@ categories:
 
 ❗完全免费 + 无广告 + 打开就能用 + 还支持自部署
 
-![Ai星码博客](/img/aixmb/69/01.webp)
+![Ai星码博客](/img/pic/69/01.webp)
 
-![Ai星码博客](/img/aixmb/69/02.webp)
+![Ai星码博客](/img/pic/69/02.webp)
 
-![Ai星码博客](/img/aixmb/69/03.webp)
+![Ai星码博客](/img/pic/69/03.webp)
 
 **演示站：[https://tools.kixtools.com](https://tools.kixtools.com)**
 
@@ -275,42 +275,42 @@ IT-Tools 做的事情很简单：
 https://github.com/CorentinTh/it-tools
 ```
 
-![Ai星码博客](/img/aixmb/69/04.webp)
+![Ai星码博客](/img/pic/69/04.webp)
 
 2.自定义项目名称或保持默认，点击create fork
 
-![Ai星码博客](/img/aixmb/69/05.webp)
+![Ai星码博客](/img/pic/69/05.webp)
 
 3.登录 Cloudflare 后台 → 左侧菜单 **Workers & Pages**点击→**创建应用程序
 
-![Ai星码博客](/img/aixmb/69/06.webp)**
+![Ai星码博客](/img/pic/69/06.webp)**
 
 4.选择 **Pages** → **连接到 Git**
 
-![Ai星码博客](/img/aixmb/69/07.webp)
+![Ai星码博客](/img/pic/69/07.webp)
 
 5.授权自己的**Git账号**
 
-![Ai星码博客](/img/aixmb/69/08.webp)
+![Ai星码博客](/img/pic/69/08.webp)
 
 6.授权 Cloudflare 访问你的 GitHub，找到你 fork 后的 it-tools 仓库，点开始设置
 
-![Ai星码博客](/img/aixmb/69/09.webp)
+![Ai星码博客](/img/pic/69/09.webp)
 
 7.项目名称自定义，生产分支mian，框架预设vue，构建命令 npm run build，构建输出目录 dist，点击保存并部署
 
-![Ai星码博客](/img/aixmb/69/10.webp)
+![Ai星码博客](/img/pic/69/10.webp)
 
-![Ai星码博客](/img/aixmb/69/11.webp)
+![Ai星码博客](/img/pic/69/11.webp)
 
 8.部署完成后cloudflare进入默认域名即可访问。国内访问需要自定义域名。
 
-![Ai星码博客](/img/aixmb/69/12.webp)
+![Ai星码博客](/img/pic/69/12.webp)
 
 9.左侧菜单**Workers & Pages，点击刚刚部署完成的项目。**
 
-![Ai星码博客](/img/aixmb/69/13.webp)
+![Ai星码博客](/img/pic/69/13.webp)
 
 10.自定义已经托管在Cloudflare的域名即可。
 
-![Ai星码博客](/img/aixmb/69/14.webp)
+![Ai星码博客](/img/pic/69/14.webp)

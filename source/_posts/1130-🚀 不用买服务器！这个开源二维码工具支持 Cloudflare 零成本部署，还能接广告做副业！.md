@@ -3,7 +3,7 @@ title: "🚀 不用买服务器！这个开源二维码工具支持 Cloudflare �
 date: 2026-10-12 11:20:21
 updated: 2026-10-12 18:32:54
 photos:
-  - /img/aixmb/1130/cover.webp
+  - /img/pic/1130/cover.webp
 categories:
   - "网站搭建"
 ---
@@ -221,10 +221,10 @@ QR Studio 是一个非常轻量级的开源二维码工具。
 
 # 🖼️相关截图
 
-![Ai星码博客](/img/aixmb/1130/01.webp)
+![Ai星码博客](/img/pic/1130/01.webp)
 
-![Ai星码博客](/img/aixmb/1130/02.webp)
+![Ai星码博客](/img/pic/1130/02.webp)
 
-![Ai星码博客](/img/aixmb/1130/03.webp)
+![Ai星码博客](/img/pic/1130/03.webp)
 
 ### **🔗项目地址:[点击进入](https://github.com/aixmbcom/qr-studio)**

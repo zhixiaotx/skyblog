@@ -3,7 +3,7 @@ title: "0成本上线一个“在线图片工具站”？我用 Vercel 真的做
 date: 2026-07-06 13:48:39
 updated: 2026-07-16 18:01:55
 photos:
-  - /img/aixmb/197/cover.webp
+  - /img/pic/197/cover.webp
 categories:
   - "网站搭建"
 ---
@@ -95,21 +95,21 @@ categories:
 
 **相关功能部分截图：**
 
-![Ai星码博客](/img/aixmb/197/01.webp)
+![Ai星码博客](/img/pic/197/01.webp)
 
-![Ai星码博客](/img/aixmb/197/02.webp)
+![Ai星码博客](/img/pic/197/02.webp)
 
-![Ai星码博客](/img/aixmb/197/03.webp)
+![Ai星码博客](/img/pic/197/03.webp)
 
-![Ai星码博客](/img/aixmb/197/04.webp)
+![Ai星码博客](/img/pic/197/04.webp)
 
-![Ai星码博客](/img/aixmb/197/05.webp)
+![Ai星码博客](/img/pic/197/05.webp)
 
-![Ai星码博客](/img/aixmb/197/06.webp)
+![Ai星码博客](/img/pic/197/06.webp)
 
-![Ai星码博客](/img/aixmb/197/07.webp)
+![Ai星码博客](/img/pic/197/07.webp)
 
-![Ai星码博客](/img/aixmb/197/08.webp)
+![Ai星码博客](/img/pic/197/08.webp)
 
 **（也可以用我现成的）在线演示站：[https://photo.kixtools.com](https://photo.kixtools.com)**
 
@@ -135,46 +135,46 @@ categories:
 https://github.com/CH563/shot-easy-website
 ```
 
-![Ai星码博客](/img/aixmb/197/09.webp)
+![Ai星码博客](/img/pic/197/09.webp)
 
 2.来到Vercel免费托管服务平台，如果有账号直接授权登录，如果没有账号点击**注册或者github注册**都可以，简单填写写内容即可注册完成
 
-![Ai星码博客](/img/aixmb/197/10.webp)
+![Ai星码博客](/img/pic/197/10.webp)
 
 3.我直接用github注册过的账号授权，然后点击**Continue**，**注意：**如果你们没有**vercel**账号，等注册完成，返回该项目重新点击**Deploy（第一步重新走一篇）**
 
-![Ai星码博客](/img/aixmb/197/11.webp)
+![Ai星码博客](/img/pic/197/11.webp)
 
 4.第一次授权后会进入**vercel平台
 
-![Ai星码博客](/img/aixmb/197/12.webp)**
+![Ai星码博客](/img/pic/197/12.webp)**
 
 5.再重新打开该项目，重新点击 **Deploy**
 
-![Ai星码博客](/img/aixmb/197/13.webp)
+![Ai星码博客](/img/pic/197/13.webp)
 
 6.此时来到构建页面**Public Repository Name名称**自定义，再点击**Create部署**
 
-![Ai星码博客](/img/aixmb/197/14.webp)
+![Ai星码博客](/img/pic/197/14.webp)
 
 7.项目在部署中，正在构建所需要的环境，等待3-5分钟即可部署完成
 
-![Ai星码博客](/img/aixmb/197/15.webp)
+![Ai星码博客](/img/pic/197/15.webp)
 
 8.已经部署成功，再点击 **Continue to Dashboard**去处理项目
 
-![Ai星码博客](/img/aixmb/197/16.webp)
+![Ai星码博客](/img/pic/197/16.webp)
 
-![Ai星码博客](/img/aixmb/197/17.webp)
+![Ai星码博客](/img/pic/197/17.webp)
 
 9.可以看到平台免费分配我们的域名（**点击可以看到搭建成功的项目**），如果自定义域名点击**添加按钮**
 
-![Ai星码博客](/img/aixmb/197/18.webp)
+![Ai星码博客](/img/pic/197/18.webp)
 
 10.**自定义域名**，**添加现有**→输入你的**域名**→点击**添加域
 
-![Ai星码博客](/img/aixmb/197/19.webp)**
+![Ai星码博客](/img/pic/197/19.webp)**
 
 11.点击**了解更多**，就可以拿到**记录值**了。最后到你**域名平台添加解析**即可
 
-![Ai星码博客](/img/aixmb/197/20.webp)
+![Ai星码博客](/img/pic/197/20.webp)

@@ -3,7 +3,7 @@ title: "一个开源IP归属地查询工具，Cloudflare零成本部署，还能
 date: 2026-09-28 18:53:47
 updated: 2026-09-28 20:30:25
 photos:
-  - /img/aixmb/1074/cover.webp
+  - /img/pic/1074/cover.webp
 categories:
   - "网站搭建"
 ---
@@ -141,9 +141,9 @@ Cloudflare Pages 支持直接连接 Git 仓库或者上传已经构建好的静�
 
 # 🖼️相关截图
 
-![Ai星码博客](/img/aixmb/1074/01.webp)
+![Ai星码博客](/img/pic/1074/01.webp)
 
-![Ai星码博客](/img/aixmb/1074/02.webp)
+![Ai星码博客](/img/pic/1074/02.webp)
 
 ### **博主演示站：[https://ip.kixtools.com](https://ip.kixtools.com)**
 

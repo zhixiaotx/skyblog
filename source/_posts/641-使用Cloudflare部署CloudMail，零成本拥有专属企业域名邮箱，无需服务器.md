@@ -3,7 +3,7 @@ title: "使用Cloudflare部署CloudMail，零成本拥有专属企业域名邮�
 date: 2026-07-22 18:50:50
 updated: 2026-07-23 12:25:43
 photos:
-  - /img/aixmb/641/cover.webp
+  - /img/pic/641/cover.webp
 categories:
   - "网站搭建"
 ---
@@ -51,13 +51,13 @@ categories:
 
 ### 相关截图
 
-![Ai星码博客](/img/aixmb/641/01.webp)
+![Ai星码博客](/img/pic/641/01.webp)
 
-![Ai星码博客](/img/aixmb/641/02.webp)
+![Ai星码博客](/img/pic/641/02.webp)
 
-![Ai星码博客](/img/aixmb/641/03.webp)
+![Ai星码博客](/img/pic/641/03.webp)
 
-![Ai星码博客](/img/aixmb/641/04.webp)
+![Ai星码博客](/img/pic/641/04.webp)
 
 **项目地址：**
 

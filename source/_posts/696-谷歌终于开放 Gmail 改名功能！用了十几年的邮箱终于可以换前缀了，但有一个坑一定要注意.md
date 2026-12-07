@@ -3,7 +3,7 @@ title: "谷歌终于开放 Gmail 改名功能！用了十几年的邮箱终于�
 date: 2026-07-28 17:50:28
 updated: 2026-07-28 19:00:13
 photos:
-  - /img/aixmb/696/cover.webp
+  - /img/pic/696/cover.webp
 categories:
   - "免费资源"
 ---
@@ -80,7 +80,7 @@ Google 账号设置里面出现了新的功能：
 
 📸 Google账号设置页面
 
-![Ai星码博客](/img/aixmb/696/01.webp)
+![Ai星码博客](/img/pic/696/01.webp)
 
 进入修改地址：[**http://myaccount.google.com/google-account-email**](http://myaccount.google.com/google-account-email)
 
@@ -92,7 +92,7 @@ Google 账号设置里面出现了新的功能：
 
 📸 修改邮箱页面
 
-![Ai星码博客](/img/aixmb/696/02.webp)
+![Ai星码博客](/img/pic/696/02.webp)
 
 输入新的用户名后：
 
@@ -126,7 +126,7 @@ Google 会检测是否可以使用。
 
 📸 Google官方提示
 
-![Ai星码博客](/img/aixmb/696/03.webp)
+![Ai星码博客](/img/pic/696/03.webp)
 
 页面显示：
 
@@ -250,9 +250,9 @@ xiaoming@gmail.com
 
 📸 修改成功后的效果
 
-![Ai星码博客](/img/aixmb/696/04.webp)
+![Ai星码博客](/img/pic/696/04.webp)
 
-![Ai星码博客](/img/aixmb/696/05.webp)
+![Ai星码博客](/img/pic/696/05.webp)
 
 修改完成后：**(经过博主测试刚修改完后新前缀和原前缀均能收到邮件，后期未知)**
 

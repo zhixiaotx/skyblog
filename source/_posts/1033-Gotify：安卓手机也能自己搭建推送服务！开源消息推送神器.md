@@ -3,7 +3,7 @@ title: "Gotify：安卓手机也能自己搭建推送服务！开源消息推送
 date: 2026-09-22 14:23:29
 updated: 2026-09-22 19:05:12
 photos:
-  - /img/aixmb/1033/cover.webp
+  - /img/pic/1033/cover.webp
 categories:
   - "网站搭建"
 ---
@@ -149,6 +149,6 @@ Gotify 不只是一个简单的推送工具，还提供：
 
 这次也录制了完整的**Gotify 安卓推送服务搭建保姆级教程**，从零开始部署，适合新手跟着视频一步一步操作。
 
-# 🖼️相关截图 ![Ai星码博客](/img/aixmb/1033/01.webp)
+# 🖼️相关截图 ![Ai星码博客](/img/pic/1033/01.webp)
 
 ### **🔗项目地址：[https://gotify.net](https://gotify.net)**

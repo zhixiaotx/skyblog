@@ -3,7 +3,7 @@ title: "免费域名又来了！DigitalPlat 一站式送你域名、短链接、
 date: 2026-07-27 16:23:14
 updated: 2026-08-26 16:21:33
 photos:
-  - /img/aixmb/680/cover.webp
+  - /img/pic/680/cover.webp
 categories:
   - "免费资源"
 ---
@@ -166,15 +166,15 @@ DigitalPlat FreeDomain 不仅仅是一个免费域名项目，还提供了短链
 
 ### 相关截图：
 
-![Ai星码博客](/img/aixmb/680/01.webp)
+![Ai星码博客](/img/pic/680/01.webp)
 
-![Ai星码博客](/img/aixmb/680/02.webp)
+![Ai星码博客](/img/pic/680/02.webp)
 
-![Ai星码博客](/img/aixmb/680/03.webp)
+![Ai星码博客](/img/pic/680/03.webp)
 
-![Ai星码博客](/img/aixmb/680/04.webp)
+![Ai星码博客](/img/pic/680/04.webp)
 
-![Ai星码博客](/img/aixmb/680/05.webp)
+![Ai星码博客](/img/pic/680/05.webp)
 
 👉 **项目开源地址： [https://github.com/DigitalPlatDev/FreeDomain](https://github.com/DigitalPlatDev/FreeDomain)**
 

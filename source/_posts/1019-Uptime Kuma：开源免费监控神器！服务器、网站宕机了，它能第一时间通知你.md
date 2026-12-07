@@ -3,7 +3,7 @@ title: "Uptime Kuma：开源免费监控神器！服务器、网站宕机了，�
 date: 2026-09-20 14:04:57
 updated: 2026-09-20 18:15:30
 photos:
-  - /img/aixmb/1019/cover.webp
+  - /img/pic/1019/cover.webp
 categories:
   - "网站搭建"
 ---
@@ -143,8 +143,8 @@ Uptime Kuma 最大的特点其实就一句话：
 
 # 🖼️相关截图
 
-![Ai星码博客](/img/aixmb/1019/01.jpg)
+![Ai星码博客](/img/pic/1019/01.jpg)
 
-![Ai星码博客](/img/aixmb/1019/02.webp)
+![Ai星码博客](/img/pic/1019/02.webp)
 
 ### **🔗项目地址:[https://github.com/louislam/uptime-kuma](https://github.com/louislam/uptime-kuma)**

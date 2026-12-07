@@ -57,6 +57,7 @@
 36. [/nav/ 两个面板之间加互跳入口](#42-nav-两个面板之间加互跳入口)（正文编号 §42）
 37. [把「自动 Logo」版设为 /nav/ 默认页](#43-把自动-logo版设为-nav-默认页)（正文编号 §43）
 38. [头部导航条改为不透明纯色](#44-头部导航条改为不透明纯色)（正文编号 §44）
+39. [图片目录 /img/aixmb/ 改名为 /img/pic/](#45-图片目录-imgaixmb-改名为-imgpic)（正文编号 §45）
 
 ---
 
@@ -3150,6 +3151,76 @@ grep -n 'site-header.yya' public/css/style.css | tail -1
 ```
 
 浏览器里滚动页面，菜单条应完全不透底。
+
+---
+
+## 45. 图片目录 /img/aixmb/ 改名为 /img/pic/
+
+### 45.1 两步走
+
+```bash
+# 1. 先挪目录（git mv 保留历史）
+git mv source/img/aixmb source/img/pic
+
+# 2. 再全量替换文本引用
+```
+
+替换范围：`source/**/*.md`、`source/nav/*.html`、`tools/*.py`。
+
+本次实际影响：**91 个文件、558 处引用**，涉及 88 个文章子目录、455 张图。
+
+### 45.2 关键坑：只替换 `img/aixmb`，不要替换 `aixmb`
+
+目录名里的 `aixmb` 同时也是**源站域名**（`https://aixmb.com/`）。如果直接全局替换 `aixmb`：
+
+| 原文 | 错误替换后 |
+| --- | --- |
+| `/img/aixmb/1408/cover.webp` | `/img/pic/1408/cover.webp` ✅ |
+| `https://aixmb.com/1340.html` | `https://pic.com/1340.html` ❌ 外链全废 |
+
+所以替换的**最小片段是 `img/aixmb`**，带上 `img/` 前缀就天然避开了域名。
+
+### 45.3 Windows 下的批量替换脚本（无 BOM）
+
+PowerShell 5 的 `Set-Content -Encoding UTF8` **会写入 BOM**，中文可能出问题。用 .NET 的写法：
+
+```powershell
+$utf8 = New-Object System.Text.UTF8Encoding($false)   # $false = 不加 BOM
+$files = @()
+$files += Get-ChildItem -Path "source" -Recurse -File -Include *.md, *.html
+$files += Get-ChildItem -Path "tools"  -Recurse -File -Include *.py, *.md
+
+foreach ($f in $files) {
+    $c = [System.IO.File]::ReadAllText($f.FullName, $utf8)
+    if ($c -like "*img/aixmb*") {
+        $n = $c.Replace("img/aixmb", "img/pic")   # 用 Replace 而非正则，避免转义
+        [System.IO.File]::WriteAllText($f.FullName, $n, $utf8)
+    }
+}
+```
+
+### 45.4 验证
+
+```bash
+npx hexo clean && npx hexo generate
+ls public/img/pic | wc -l      # 88 个子目录
+ls public/img/aixmb            # 应不存在
+grep -r "img/aixmb" public --include=*.html   # 应为 0
+```
+
+本次结果：`public/img/pic` 455 个文件、`public/img/aixmb` 不存在、页面残留 0。
+
+顺带确认外链没被误伤：
+
+```bash
+grep -c "aixmb\.com" tools/import_aixmb.py   # 仍应为 3
+```
+
+### 45.5 为什么用 git mv 而不是改名后重新 add
+
+`git mv` 让 git 识别成 rename，`git log --follow <file>` 能跨改名追到历史。
+直接 `mv` 再 `git add -A` 在 git 眼里是「删除 455 个文件 + 新增 455 个文件」，
+历史就断在这里了。
 
 ---
 

@@ -3,7 +3,7 @@ title: "别再花钱买监控服务！利用Cloudflare免费资源搭建专属Se
 date: 2026-08-10 08:48:55
 updated: 2026-08-10 19:19:04
 photos:
-  - /img/aixmb/788/cover.webp
+  - /img/pic/788/cover.webp
 categories:
   - "网站搭建"
 ---
@@ -386,13 +386,13 @@ UDP
 
 ## 相关截图：
 
-![Ai星码博客](/img/aixmb/788/01.webp)
+![Ai星码博客](/img/pic/788/01.webp)
 
-![Ai星码博客](/img/aixmb/788/02.webp)
+![Ai星码博客](/img/pic/788/02.webp)
 
-![Ai星码博客](/img/aixmb/788/03.webp)
+![Ai星码博客](/img/pic/788/03.webp)
 
-![Ai星码博客](/img/aixmb/788/04.webp)
+![Ai星码博客](/img/pic/788/04.webp)
 
 ## 搭建教程：
 

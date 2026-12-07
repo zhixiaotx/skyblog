@@ -3,7 +3,7 @@ title: "有域名一定要收藏！免费打造自己的专属邮箱系统，Oqu
 date: 2026-08-10 11:09:51
 updated: 2026-08-26 16:20:49
 photos:
-  - /img/aixmb/794/cover.webp
+  - /img/pic/794/cover.webp
 categories:
   - "免费资源"
 ---
@@ -24,7 +24,7 @@ categories:
 
 ## 📌 OquMail 首页展示
 
-![Ai星码博客](/img/aixmb/794/01.webp)
+![Ai星码博客](/img/pic/794/01.webp)
 
 ---
 
@@ -55,7 +55,7 @@ OquMail 提供了直观的网页邮箱界面。
 🔍 搜索邮件  
 📂 管理邮件内容
 
-![Ai星码博客](/img/aixmb/794/02.webp)
+![Ai星码博客](/img/pic/794/02.webp)
 
 ---
 
@@ -148,7 +148,7 @@ OquMail 还支持 **IMAP 协议**。
 
 方便了解邮件是否正常送达。
 
-![Ai星码博客](/img/aixmb/794/03.webp)
+![Ai星码博客](/img/pic/794/03.webp)
 
 ---
 
@@ -167,7 +167,7 @@ OquMail 支持：
 
 减少邮件进入垃圾箱的概率。
 
-![Ai星码博客](/img/aixmb/794/04.webp)
+![Ai星码博客](/img/pic/794/04.webp)
 
 ---
 
@@ -191,7 +191,7 @@ OquMail 提供免费计划：
 
 基本可以满足日常需求。
 
-![Ai星码博客](/img/aixmb/794/05.webp)
+![Ai星码博客](/img/pic/794/05.webp)
 
 ---
 

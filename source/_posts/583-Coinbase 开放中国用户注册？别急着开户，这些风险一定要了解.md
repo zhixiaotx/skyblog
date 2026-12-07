@@ -3,7 +3,7 @@ title: "Coinbase 开放中国用户注册？别急着开户，这些风险一定
 date: 2026-07-16 23:22:07
 updated: 2026-07-16 23:41:19
 photos:
-  - /img/aixmb/583/cover.webp
+  - /img/pic/583/cover.webp
 categories:
   - "web3资讯"
 ---
@@ -38,7 +38,7 @@ categories:
 
 从流程来看，与其他地区用户注册体验类似。
 
-![Ai星码博客](/img/aixmb/583/01.png)
+![Ai星码博客](/img/pic/583/01.png)
 
 图片说明建议：
 
@@ -86,7 +86,7 @@ Coinbase 作为全球大型加密交易平台，对用户身份验证要求比�
 - 个人信息填写
 - 地址验证（部分情况）
 
-![Ai星码博客](/img/aixmb/583/02.jpg)
+![Ai星码博客](/img/pic/583/02.jpg)
 
 图片说明建议：
 
@@ -143,7 +143,7 @@ Coinbase要求用户完成身份认证，以符合平台安全和合规要求。
 - 水电账单
 - 政府文件
 
-![Ai星码博客](/img/aixmb/583/03.jpg)
+![Ai星码博客](/img/pic/583/03.jpg)
 
 图片说明建议：
 

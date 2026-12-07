@@ -3,7 +3,7 @@ title: "Cloudflare 零成本部署订阅管理神器！再也不用担心会员�
 date: 2026-07-17 12:51:32
 updated: 2026-07-18 19:07:28
 photos:
-  - /img/aixmb/592/cover.webp
+  - /img/pic/592/cover.webp
 categories:
   - "网站搭建"
 ---
@@ -80,7 +80,7 @@ categories:
 
 **1.Fork 本仓库 。登陆cloudflare复制 ID 和 创建令牌**
 
-![Ai星码博客](/img/aixmb/592/01.webp)
+![Ai星码博客](/img/pic/592/01.webp)
 
 **2.仓库 Settings → Secrets and variables → Actions 增加：**
 
@@ -89,11 +89,11 @@ categories:
 | CLOUDFLARE_API_TOKEN | 需 Workers 编辑 + KV 编辑权限 |
 | CLOUDFLARE_ACCOUNT_ID | cloudflare ID可选 |
 
-![Ai星码博客](/img/aixmb/592/02.webp)
+![Ai星码博客](/img/pic/592/02.webp)
 
 **3.推送到 master / main 或手动运行 Deploy workflow**
 
-![Ai星码博客](/img/aixmb/592/03.webp)
+![Ai星码博客](/img/pic/592/03.webp)
 
 **4.默认登录：用户名 admin 密码：password**
 
@@ -104,4 +104,4 @@ categories:
 
 **通知推送效果图：**
 
-![Ai星码博客](/img/aixmb/592/04.webp)
+![Ai星码博客](/img/pic/592/04.webp)

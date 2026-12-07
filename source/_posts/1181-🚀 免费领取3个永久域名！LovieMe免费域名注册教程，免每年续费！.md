@@ -3,7 +3,7 @@ title: "🚀 免费领取3个永久域名！LovieMe免费域名注册教程，�
 date: 2026-10-20 15:26:54
 updated: 2026-10-20 18:47:27
 photos:
-  - /img/aixmb/1181/cover.webp
+  - /img/pic/1181/cover.webp
 categories:
   - "免费资源"
 ---
@@ -116,10 +116,10 @@ LovieMe主要负责子域名和DNS管理，网站本身仍然需要部署在相�
 
 # 🖼️相关截图
 
-![Ai星码博客](/img/aixmb/1181/01.webp)
+![Ai星码博客](/img/pic/1181/01.webp)
 
-![Ai星码博客](/img/aixmb/1181/02.webp)
+![Ai星码博客](/img/pic/1181/02.webp)
 
-![Ai星码博客](/img/aixmb/1181/03.webp)
+![Ai星码博客](/img/pic/1181/03.webp)
 
 ### **🔗 官方网站：**[点击进入](https://www.lovie.me)

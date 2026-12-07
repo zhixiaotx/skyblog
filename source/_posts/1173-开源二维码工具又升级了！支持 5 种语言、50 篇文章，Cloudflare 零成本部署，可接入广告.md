@@ -3,7 +3,7 @@ title: "开源二维码工具又升级了！支持 5 种语言、50 篇文章，
 date: 2026-10-19 18:25:19
 updated: 2026-10-19 18:58:25
 photos:
-  - /img/aixmb/1173/cover.webp
+  - /img/pic/1173/cover.webp
 categories:
   - "网站搭建"
 ---
@@ -136,11 +136,11 @@ QR Studio 的另一个优势是项目比较轻量。
 
 **旧版**
 
-![Ai星码博客](/img/aixmb/1173/01.webp)
+![Ai星码博客](/img/pic/1173/01.webp)
 
 **新版**
 
-![Ai星码博客](/img/aixmb/1173/02.webp)
+![Ai星码博客](/img/pic/1173/02.webp)
 
 ### **演示站：[https://qrcode.aixmb.cn](https://qrcode.aixmb.cn)**
 

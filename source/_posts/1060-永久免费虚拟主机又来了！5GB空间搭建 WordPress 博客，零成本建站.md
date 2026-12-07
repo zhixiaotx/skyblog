@@ -3,7 +3,7 @@ title: "永久免费虚拟主机又来了！5GB空间搭建 WordPress 博客，�
 date: 2026-09-25 15:15:43
 updated: 2026-09-25 21:47:37
 photos:
-  - /img/aixmb/1060/cover.webp
+  - /img/pic/1060/cover.webp
 categories:
   - "免费资源"
 ---
@@ -238,6 +238,6 @@ MyPlace 还提供比较熟悉的 **cPanel 控制面板**。
 
 # 🖼️相关截图
 
-![Ai星码博客](/img/aixmb/1060/01.webp)
+![Ai星码博客](/img/pic/1060/01.webp)
 
 ### **🔗领取地址:[https://my-place.us](https://my-place.us)**

@@ -3,7 +3,7 @@ title: "永久免费的虚拟主机来了！5GB空间+PHP+MySQL，免费搭建�
 date: 2026-10-14 12:07:08
 updated: 2026-10-14 18:42:40
 photos:
-  - /img/aixmb/1140/cover.webp
+  - /img/pic/1140/cover.webp
 categories:
   - "免费资源"
 ---
@@ -320,6 +320,6 @@ InfinityFree 是一个非常适合新手入门的免费虚拟主机平台。
 
 # 🖼️相关截图
 
-![Ai星码博客](/img/aixmb/1140/01.webp)
+![Ai星码博客](/img/pic/1140/01.webp)
 
 ### **🔗领取地址:[https://dash.infinityfree.com](https://dash.infinityfree.com)**

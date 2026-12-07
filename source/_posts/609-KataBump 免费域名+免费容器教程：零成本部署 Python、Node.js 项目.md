@@ -3,7 +3,7 @@ title: "KataBump 免费域名+免费容器教程：零成本部署 Python、Node
 date: 2026-07-20 12:41:02
 updated: 2026-07-20 20:00:50
 photos:
-  - /img/aixmb/609/cover.webp
+  - /img/pic/609/cover.webp
 categories:
   - "免费资源"
 ---
@@ -63,7 +63,7 @@ KataBump 是一个面向开发者的云服务平台，提供免费域名和容�
 
 📌
 
-![Ai星码博客](/img/aixmb/609/01.webp)
+![Ai星码博客](/img/pic/609/01.webp)
 
 创建完成后，可以看到自己的容器资源：
 
@@ -108,7 +108,7 @@ KataBump 的免费容器并不是永久保持运行状态。
 
 **📌域名后缀为：kdns.fr**
 
-![Ai星码博客](/img/aixmb/609/02.webp)
+![Ai星码博客](/img/pic/609/02.webp)
 
 ---
 

@@ -3,7 +3,7 @@ title: "这个开源导航项目太香了！免费搭建私人网址导航，Clo
 date: 2026-07-31 14:03:44
 updated: 2026-08-03 09:05:50
 photos:
-  - /img/aixmb/720/cover.webp
+  - /img/pic/720/cover.webp
 categories:
   - "网站搭建"
 ---
@@ -138,15 +138,15 @@ iori-nav 可以直接设置：
 
 # 💻 电脑端展示效果
 
-![Ai星码博客](/img/aixmb/720/01.webp)
+![Ai星码博客](/img/pic/720/01.webp)
 
-![Ai星码博客](/img/aixmb/720/02.webp)
+![Ai星码博客](/img/pic/720/02.webp)
 
 ---
 
 # 📱 手机端展示效果
 
-![Ai星码博客](/img/aixmb/720/03.webp)
+![Ai星码博客](/img/pic/720/03.webp)
 
 ---
 

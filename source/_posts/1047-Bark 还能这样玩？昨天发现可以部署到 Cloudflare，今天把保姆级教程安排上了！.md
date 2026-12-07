@@ -3,7 +3,7 @@ title: "Bark 还能这样玩？昨天发现可以部署到 Cloudflare，今天�
 date: 2026-09-24 11:46:55
 updated: 2026-09-24 19:04:43
 photos:
-  - /img/aixmb/1047/cover.webp
+  - /img/pic/1047/cover.webp
 categories:
   - "网站搭建"
 ---
@@ -200,6 +200,6 @@ Cloudflare 的免费方案确实方便，但一定要注意**免费额度和使�
 
 # 🖼️相关截图
 
-![Ai星码博客](/img/aixmb/1047/01.webp)
+![Ai星码博客](/img/pic/1047/01.webp)
 
 ### **🔗项目地址：[https://bark.day.app](https://bark.day.app)**

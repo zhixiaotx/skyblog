@@ -3,7 +3,7 @@ title: "Cloudflare零成本部署Inkstone：自建Markdown笔记与知识库"
 date: 2026-09-17 23:13:17
 updated: 2026-09-18 18:53:58
 photos:
-  - /img/aixmb/1012/cover.webp
+  - /img/pic/1012/cover.webp
 categories:
   - "网站搭建"
 ---
@@ -139,8 +139,8 @@ Inkstone部署教程、Cloudflare零成本部署、Markdown笔记系统、开源
 
 # 🖼️相关截图
 
-![Ai星码博客](/img/aixmb/1012/01.webp)
+![Ai星码博客](/img/pic/1012/01.webp)
 
-![Ai星码博客](/img/aixmb/1012/02.webp)
+![Ai星码博客](/img/pic/1012/02.webp)
 
 ### **🔗项目地址:[https://github.com/shuaiplus/inkstone](https://github.com/shuaiplus/inkstone)**
