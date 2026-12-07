@@ -338,5 +338,3 @@ HashPay 的架构不太一样。
 ![Ai星码博客](/img/aixmb/1358/04.webp)
 
 ## **项目地址：[点击进入](https://github.com/TGDash/HashPay?utm_source=chatgpt.com)**
-
-## **CFFK发卡部署教程：<https://aixmb.com/1340.html>**
