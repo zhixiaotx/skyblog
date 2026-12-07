@@ -491,6 +491,7 @@
 <li><a href="#%E7%AC%AC-33-%E6%AD%A5nav-%E4%B8%A4%E4%B8%AA%E9%9D%A2%E6%9D%BF%E4%B9%8B%E9%97%B4%E5%8A%A0%E4%BA%92%E8%B7%B3%E5%85%A5%E5%8F%A3">第 33 步：&#x2F;nav&#x2F; 两个面板之间加互跳入口</a></li>
 <li><a href="#%E7%AC%AC-34-%E6%AD%A5%E6%8D%A2%E6%8E%89-nav-%E7%9A%84%E9%BB%98%E8%AE%A4%E9%A1%B5%E9%9D%A2">第 34 步：换掉 &#x2F;nav&#x2F; 的默认页面</a></li>
 <li><a href="#%E7%AC%AC-35-%E6%AD%A5%E5%A4%B4%E9%83%A8%E5%AF%BC%E8%88%AA%E6%9D%A1%E6%94%B9%E6%88%90%E4%B8%8D%E9%80%8F%E6%98%8E%E7%BA%AF%E8%89%B2">第 35 步：头部导航条改成不透明纯色</a></li>
+<li><a href="#%E7%AC%AC-36-%E6%AD%A5%E7%BB%99%E5%9B%BE%E7%89%87%E7%9B%AE%E5%BD%95%E6%94%B9%E5%90%8D">第 36 步：给图片目录改名</a></li>
 <li><a href="#%E9%99%84%E5%BD%95-a%E5%91%BD%E4%BB%A4%E9%80%9F%E6%9F%A5">附录 A：命令速查</a></li>
 <li><a href="#%E9%99%84%E5%BD%95-b%E8%A1%80%E6%B3%AA%E9%81%BF%E5%9D%91%E6%B8%85%E5%8D%95">附录 B：血泪避坑清单</a></li>
 </ul>
@@ -988,13 +989,13 @@
 <li>分页拉全量：<code>?per_page=100&amp;page=N&amp;_embed=1</code></li>
 <li>清洗 HTML：删 <code>script/ins/style/noscript</code>、广告 <code>div[id^=&quot;container-&quot;]</code></li>
 <li>删「视频讲解」区块：原站是 <code>h2 视频讲解：</code> + <code>h2 YouTube：链接</code> + <code>h2 哔哩哔哩：链接</code>，成组删除</li>
-<li>图片本地化：取 <code>data-src</code>（跳过 <code>thumbnail-lg.svg</code> 占位图）→ <code>source/img/aixmb/&lt;文章ID&gt;/01.png…</code></li>
+<li>图片本地化：取 <code>data-src</code>（跳过 <code>thumbnail-lg.svg</code> 占位图）→ <code>source/img/pic/&lt;文章ID&gt;/01.png…</code></li>
 <li>HTML 转 Markdown：<code>markdownify</code>（<code>heading_style=&quot;ATX&quot;</code>、<code>bullets=&quot;-&quot;</code>）</li>
-<li>封面写进 front-matter 的 <code>photos:</code>，正文图片写成 <code>/img/aixmb/&lt;ID&gt;/01.png</code></li>
+<li>封面写进 front-matter 的 <code>photos:</code>，正文图片写成 <code>/img/pic/&lt;ID&gt;/01.png</code></li>
 <li>站内跳转 <code>?golink=&lt;base64&gt;</code> 解码成真实外链（本次 111 处）</li>
 <li>文件名用 <code>&lt;文章ID&gt;-&lt;标题&gt;.md</code> 防重名</li>
 </ol>
-<h3 id="15-3-产物"><a href="#15-3-产物" class="headerlink" title="15.3 产物"></a>15.3 产物</h3><figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">source/_posts/84 篇 md</span><br><span class="line">source/img/aixmb/&lt;ID&gt;/cover.*    84 张封面</span><br><span class="line">source/img/aixmb/&lt;ID&gt;/01..NN.*   358 张正文图</span><br></pre></td></tr></table></figure>
+<h3 id="15-3-产物"><a href="#15-3-产物" class="headerlink" title="15.3 产物"></a>15.3 产物</h3><figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">source/_posts/84 篇 md</span><br><span class="line">source/img/pic/&lt;ID&gt;/cover.*    84 张封面</span><br><span class="line">source/img/pic/&lt;ID&gt;/01..NN.*   358 张正文图</span><br></pre></td></tr></table></figure>
 
 <h3 id="15-4-发布前必做的校验"><a href="#15-4-发布前必做的校验" class="headerlink" title="15.4 发布前必做的校验"></a>15.4 发布前必做的校验</h3><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line"><span class="comment"># ① 引用图是否都在</span></span><br><span class="line">python check_imgs.py</span><br><span class="line"><span class="comment"># ② 构建</span></span><br><span class="line">npx hexo clean &amp;&amp; npx hexo generate</span><br><span class="line"><span class="comment"># ③ 敏感图排查：二维码用 OpenCV QRCodeDetector 多尺度扫；联系方式类拼联系表人眼看</span></span><br></pre></td></tr></table></figure>
 
@@ -1869,7 +1870,7 @@
 </tbody></table>
 <p>文章 84 → 88 篇，构建文件 693 → 713 个，全站图片引用 0 处失效。</p>
 <h3 id="28-5-转换规则"><a href="#28-5-转换规则" class="headerlink" title="28.5 转换规则"></a>28.5 转换规则</h3><p><strong>front-matter</strong> 只留五个键，和老文章保持一致：</p>
-<figure class="highlight yaml"><table><tr><td class="code"><pre><span class="line"><span class="meta">---</span></span><br><span class="line"><span class="attr">title:</span> <span class="string">&quot;标题原文&quot;</span></span><br><span class="line"><span class="attr">date:</span> <span class="number">2026-12-05 13:48:16</span>        <span class="comment"># WP 的 date，不加引号</span></span><br><span class="line"><span class="attr">updated:</span> <span class="number">2026-12-05 19:46:55</span>     <span class="comment"># WP 的 modified</span></span><br><span class="line"><span class="attr">photos:</span></span><br><span class="line">  <span class="bullet">-</span> <span class="string">&quot;/img/aixmb/1408/cover.webp&quot;</span></span><br><span class="line"><span class="attr">categories:</span></span><br><span class="line">  <span class="bullet">-</span> <span class="string">&quot;免费资源&quot;</span></span><br><span class="line"><span class="meta">---</span></span><br></pre></td></tr></table></figure>
+<figure class="highlight yaml"><table><tr><td class="code"><pre><span class="line"><span class="meta">---</span></span><br><span class="line"><span class="attr">title:</span> <span class="string">&quot;标题原文&quot;</span></span><br><span class="line"><span class="attr">date:</span> <span class="number">2026-12-05 13:48:16</span>        <span class="comment"># WP 的 date，不加引号</span></span><br><span class="line"><span class="attr">updated:</span> <span class="number">2026-12-05 19:46:55</span>     <span class="comment"># WP 的 modified</span></span><br><span class="line"><span class="attr">photos:</span></span><br><span class="line">  <span class="bullet">-</span> <span class="string">&quot;/img/pic/1408/cover.webp&quot;</span></span><br><span class="line"><span class="attr">categories:</span></span><br><span class="line">  <span class="bullet">-</span> <span class="string">&quot;免费资源&quot;</span></span><br><span class="line"><span class="meta">---</span></span><br></pre></td></tr></table></figure>
 
 <blockquote>
 <p>💡 不要「顺手」补上 <code>tags</code> &#x2F; <code>description</code> &#x2F; <code>author</code> —— 已有的 84 篇都没有，<br>补了新文章就会和旧文章样式不一致。<strong>格式一致性优先于「完整性」。</strong></p>
@@ -1889,7 +1890,7 @@
 </ol>
 <h3 id="28-6-怎么跑"><a href="#28-6-怎么跑" class="headerlink" title="28.6 怎么跑"></a>28.6 怎么跑</h3><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line"><span class="comment"># 1. 先看差异，不写文件</span></span><br><span class="line">python tools/import_aixmb.py --dry-run</span><br><span class="line"></span><br><span class="line"><span class="comment"># 2. 增量同步（默认只补缺失）</span></span><br><span class="line">python tools/import_aixmb.py</span><br><span class="line"></span><br><span class="line"><span class="comment"># 3. 只处理指定几篇</span></span><br><span class="line">python tools/import_aixmb.py --ids 1408 1372</span><br><span class="line"></span><br><span class="line"><span class="comment"># 4. 强制重生成（会覆盖手工改动，慎用）</span></span><br><span class="line">python tools/import_aixmb.py --ids 1408 --force</span><br><span class="line"></span><br><span class="line"><span class="comment"># 5. 连远端改过的文章一起刷新</span></span><br><span class="line">python tools/import_aixmb.py --update</span><br></pre></td></tr></table></figure>
 
-<h3 id="28-7-自检"><a href="#28-7-自检" class="headerlink" title="28.7 自检"></a>28.7 自检</h3><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line"><span class="comment"># 1. 还有没有遗漏（应为 0 篇）</span></span><br><span class="line">python tools/import_aixmb.py --dry-run</span><br><span class="line"></span><br><span class="line"><span class="comment"># 2. 全站图片引用是否都能对上文件</span></span><br><span class="line">python -c <span class="string">&quot;</span></span><br><span class="line"><span class="string">import glob, os, re</span></span><br><span class="line"><span class="string">bad = 0</span></span><br><span class="line"><span class="string">for p in glob.glob(&#x27;source/_posts/[0-9]*.md&#x27;):</span></span><br><span class="line"><span class="string">    for pid, name in re.findall(r&#x27;/img/aixmb/(\d+)/([^)\s\&quot;\&#x27;]+)&#x27;, open(p, encoding=&#x27;utf-8&#x27;).read()):</span></span><br><span class="line"><span class="string">        if not os.path.exists(f&#x27;source/img/aixmb/&#123;pid&#125;/&#123;name&#125;&#x27;):</span></span><br><span class="line"><span class="string">            bad += 1</span></span><br><span class="line"><span class="string">print(&#x27;broken refs:&#x27;, bad)</span></span><br><span class="line"><span class="string">&quot;</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 3. 构建后看新页面是否生成</span></span><br><span class="line">npx hexo clean &amp;&amp; npx hexo generate</span><br><span class="line"><span class="built_in">ls</span> public/2026/12/</span><br></pre></td></tr></table></figure>
+<h3 id="28-7-自检"><a href="#28-7-自检" class="headerlink" title="28.7 自检"></a>28.7 自检</h3><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line"><span class="comment"># 1. 还有没有遗漏（应为 0 篇）</span></span><br><span class="line">python tools/import_aixmb.py --dry-run</span><br><span class="line"></span><br><span class="line"><span class="comment"># 2. 全站图片引用是否都能对上文件</span></span><br><span class="line">python -c <span class="string">&quot;</span></span><br><span class="line"><span class="string">import glob, os, re</span></span><br><span class="line"><span class="string">bad = 0</span></span><br><span class="line"><span class="string">for p in glob.glob(&#x27;source/_posts/[0-9]*.md&#x27;):</span></span><br><span class="line"><span class="string">    for pid, name in re.findall(r&#x27;/img/pic/(\d+)/([^)\s\&quot;\&#x27;]+)&#x27;, open(p, encoding=&#x27;utf-8&#x27;).read()):</span></span><br><span class="line"><span class="string">        if not os.path.exists(f&#x27;source/img/pic/&#123;pid&#125;/&#123;name&#125;&#x27;):</span></span><br><span class="line"><span class="string">            bad += 1</span></span><br><span class="line"><span class="string">print(&#x27;broken refs:&#x27;, bad)</span></span><br><span class="line"><span class="string">&quot;</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 3. 构建后看新页面是否生成</span></span><br><span class="line">npx hexo clean &amp;&amp; npx hexo generate</span><br><span class="line"><span class="built_in">ls</span> public/2026/12/</span><br></pre></td></tr></table></figure>
 
 <p>实测输出：<code>待处理 0 篇</code>、<code>broken refs: 0</code>、<code>public/2026/12/</code> 下有 <code>01 02 05</code> 三个日期目录。</p>
 <h3 id="28-8-小结"><a href="#28-8-小结" class="headerlink" title="28.8 小结"></a>28.8 小结</h3><ul>
@@ -1924,10 +1925,10 @@
 <p>目录下的 <code>index.html</code> 就是 <code>/nav/</code> 的默认页，和静态网站一个道理。</p>
 <h3 id="29-3-三个必须改的地方"><a href="#29-3-三个必须改的地方" class="headerlink" title="29.3 三个必须改的地方"></a>29.3 三个必须改的地方</h3><p><strong>① 封面路径不能是本地工作区路径</strong></p>
 <p>面板原来是本地文件，数据里写的是：</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">hexo-blog/source/img/aixmb/1408/cover.webp     ← 放进博客必然裂图</span><br></pre></td></tr></table></figure>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">hexo-blog/source/img/pic/1408/cover.webp     ← 放进博客必然裂图</span><br></pre></td></tr></table></figure>
 
 <p>改成相对路径：</p>
-<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">../img/aixmb/1408/cover.webp</span><br></pre></td></tr></table></figure>
+<figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">../img/pic/1408/cover.webp</span><br></pre></td></tr></table></figure>
 
 <p><code>/nav/</code> 是单层目录，<code>../</code> 正好回到站点根。这样 <code>/nav/</code> 和 <code>/nav/auto-logo.html</code> 两个地址都算得对，<br>子目录部署和自定义域名也都算得对 —— <strong>别写成 <code>/skyblog/img/...</code></strong>，那是第 27 步踩过的坑。</p>
 <p><strong>② 加进 <code>skip_render</code></strong></p>
@@ -1942,7 +1943,7 @@
 <p>💡 菜单在 <code>_config.sakura.yml</code> 里（站点配置会深合并覆盖主题配置）。<br>图标用 Font Awesome 4 的类名，<code>fa-th-large</code> 这种网格图标适合「资源集合」。</p>
 </blockquote>
 <h3 id="29-4-数据怎么更新"><a href="#29-4-数据怎么更新" class="headerlink" title="29.4 数据怎么更新"></a>29.4 数据怎么更新</h3><p>面板的 <code>DATA</code> 数组和博客文章是<strong>两条线</strong>，新增文章后要单独补数据：</p>
-<figure class="highlight js"><table><tr><td class="code"><pre><span class="line">&#123;<span class="string">&quot;n&quot;</span>:<span class="string">&quot;dynv6&quot;</span>,<span class="string">&quot;u&quot;</span>:<span class="string">&quot;https://dynv6.com&quot;</span>,<span class="string">&quot;f&quot;</span>:<span class="string">&quot;免费动态 DNS 服务…&quot;</span>,<span class="string">&quot;c1&quot;</span>:<span class="string">&quot;免费资源&quot;</span>,<span class="string">&quot;c2&quot;</span>:<span class="string">&quot;免费域名&quot;</span>,<span class="string">&quot;cover&quot;</span>:<span class="string">&quot;../img/aixmb/1408/cover.webp&quot;</span>&#125;</span><br></pre></td></tr></table></figure>
+<figure class="highlight js"><table><tr><td class="code"><pre><span class="line">&#123;<span class="string">&quot;n&quot;</span>:<span class="string">&quot;dynv6&quot;</span>,<span class="string">&quot;u&quot;</span>:<span class="string">&quot;https://dynv6.com&quot;</span>,<span class="string">&quot;f&quot;</span>:<span class="string">&quot;免费动态 DNS 服务…&quot;</span>,<span class="string">&quot;c1&quot;</span>:<span class="string">&quot;免费资源&quot;</span>,<span class="string">&quot;c2&quot;</span>:<span class="string">&quot;免费域名&quot;</span>,<span class="string">&quot;cover&quot;</span>:<span class="string">&quot;../img/pic/1408/cover.webp&quot;</span>&#125;</span><br></pre></td></tr></table></figure>
 
 <p>六个字段：</p>
 <table>
@@ -1985,7 +1986,7 @@
 </tr>
 </tbody></table>
 <p>当前两份都是 <strong>92 条</strong> &#x3D; 88 篇转载文章 + 4 条博客自身内容。</p>
-<h3 id="29-5-自检"><a href="#29-5-自检" class="headerlink" title="29.5 自检"></a>29.5 自检</h3><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">npx hexo clean &amp;&amp; npx hexo generate</span><br><span class="line"></span><br><span class="line"><span class="comment"># 1. 文件生成了，且没套主题 layout</span></span><br><span class="line"><span class="built_in">ls</span> public/nav/                              <span class="comment"># index.html  auto-logo.html</span></span><br><span class="line">grep -c <span class="string">&#x27;saukra_css&#x27;</span> public/nav/index.html  <span class="comment"># 期望 0</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 2. 数据条数 + 封面路径转换</span></span><br><span class="line">grep -o <span class="string">&#x27;&quot;c1&quot;:&#x27;</span> public/nav/index.html | <span class="built_in">wc</span> -l            <span class="comment"># 期望 92</span></span><br><span class="line">grep -o <span class="string">&#x27;\.\./img/aixmb/&#x27;</span> public/nav/index.html | <span class="built_in">wc</span> -l  <span class="comment"># 期望 92</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 3. 菜单入口</span></span><br><span class="line">grep -o <span class="string">&#x27;href=&quot;/skyblog/nav/&quot;&#x27;</span> public/index.html</span><br></pre></td></tr></table></figure>
+<h3 id="29-5-自检"><a href="#29-5-自检" class="headerlink" title="29.5 自检"></a>29.5 自检</h3><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">npx hexo clean &amp;&amp; npx hexo generate</span><br><span class="line"></span><br><span class="line"><span class="comment"># 1. 文件生成了，且没套主题 layout</span></span><br><span class="line"><span class="built_in">ls</span> public/nav/                              <span class="comment"># index.html  auto-logo.html</span></span><br><span class="line">grep -c <span class="string">&#x27;saukra_css&#x27;</span> public/nav/index.html  <span class="comment"># 期望 0</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 2. 数据条数 + 封面路径转换</span></span><br><span class="line">grep -o <span class="string">&#x27;&quot;c1&quot;:&#x27;</span> public/nav/index.html | <span class="built_in">wc</span> -l            <span class="comment"># 期望 92</span></span><br><span class="line">grep -o <span class="string">&#x27;\.\./img/pic/&#x27;</span> public/nav/index.html | <span class="built_in">wc</span> -l  <span class="comment"># 期望 92</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 3. 菜单入口</span></span><br><span class="line">grep -o <span class="string">&#x27;href=&quot;/skyblog/nav/&quot;&#x27;</span> public/index.html</span><br></pre></td></tr></table></figure>
 
 <p>浏览器实测：页脚「共 92 篇资源」，首屏四张卡片是 dynv6 &#x2F; EdgeEver &#x2F; HashPay &#x2F; NodeCrypt，<br>封面图正常加载，控制台无报错。</p>
 <h3 id="29-6-小结"><a href="#29-6-小结" class="headerlink" title="29.6 小结"></a>29.6 小结</h3><ul>
@@ -2315,6 +2316,47 @@
 <li>头部这种多层嵌套的结构，外层和本体都补上背景最稳</li>
 </ul>
 <hr>
+<h2 id="第-36-步：给图片目录改名"><a href="#第-36-步：给图片目录改名" class="headerlink" title="第 36 步：给图片目录改名"></a>第 36 步：给图片目录改名</h2><h3 id="36-1-两步走"><a href="#36-1-两步走" class="headerlink" title="36.1 两步走"></a>36.1 两步走</h3><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line"><span class="comment"># 1. 先挪目录（git mv 才能保留历史）</span></span><br><span class="line">git <span class="built_in">mv</span> <span class="built_in">source</span>/img/aixmb <span class="built_in">source</span>/img/pic</span><br><span class="line"></span><br><span class="line"><span class="comment"># 2. 再全量替换文本引用</span></span><br></pre></td></tr></table></figure>
+
+<p>替换范围要覆盖三类文件：<code>source/**/*.md</code>（文章正文和 front-matter）、<code>source/nav/*.html</code>（独立单页）、<code>tools/*.py</code>（导入脚本）。</p>
+<p>本次实际影响：<strong>91 个文件、558 处引用</strong>，对应 88 个文章子目录、455 张图。</p>
+<h3 id="36-2-最大的坑：别把域名一起换了"><a href="#36-2-最大的坑：别把域名一起换了" class="headerlink" title="36.2 最大的坑：别把域名一起换了"></a>36.2 最大的坑：别把域名一起换了</h3><p>目录名 <code>aixmb</code> 同时也是<strong>源站域名</strong> <code>https://aixmb.com/</code>。</p>
+<table>
+<thead>
+<tr>
+<th>替换方式</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>全局替换 <code>aixmb</code> → <code>pic</code></td>
+<td><code>/img/pic/1408/cover.webp</code> ✅ 但 <code>https://pic.com/1340.html</code> ❌ 外链全废</td>
+</tr>
+<tr>
+<td><strong>替换 <code>img/aixmb</code> → <code>img/pic</code></strong></td>
+<td>两边都正确 ✅</td>
+</tr>
+</tbody></table>
+<p>原则：<strong>替换片段要尽可能长且唯一</strong>。带上 <code>img/</code> 前缀，就天然躲开了域名。</p>
+<p>改完抽查一下：</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">grep -c <span class="string">&quot;aixmb\.com&quot;</span> tools/import_aixmb.py    <span class="comment"># 应仍为 3</span></span><br></pre></td></tr></table></figure>
+
+<h3 id="36-3-Windows-批量替换要注意-BOM"><a href="#36-3-Windows-批量替换要注意-BOM" class="headerlink" title="36.3 Windows 批量替换要注意 BOM"></a>36.3 Windows 批量替换要注意 BOM</h3><p>PowerShell 5 的 <code>Set-Content -Encoding UTF8</code> 会<strong>写入 BOM</strong>，中文容易出现看不见的问题。<br>用 .NET 显式指定无 BOM：</p>
+<figure class="highlight powershell"><table><tr><td class="code"><pre><span class="line"><span class="variable">$utf8</span> = <span class="built_in">New-Object</span> System.Text.UTF8Encoding(<span class="variable">$false</span>)   <span class="comment"># $false 表示不写 BOM</span></span><br><span class="line"><span class="variable">$files</span> = <span class="selector-tag">@</span>()</span><br><span class="line"><span class="variable">$files</span> += <span class="built_in">Get-ChildItem</span> <span class="literal">-Path</span> <span class="string">&quot;source&quot;</span> <span class="literal">-Recurse</span> <span class="operator">-File</span> <span class="literal">-Include</span> *.md, *.html</span><br><span class="line"><span class="variable">$files</span> += <span class="built_in">Get-ChildItem</span> <span class="literal">-Path</span> <span class="string">&quot;tools&quot;</span>  <span class="literal">-Recurse</span> <span class="operator">-File</span> <span class="literal">-Include</span> *.py, *.md</span><br><span class="line"></span><br><span class="line"><span class="keyword">foreach</span> (<span class="variable">$f</span> <span class="keyword">in</span> <span class="variable">$files</span>) &#123;</span><br><span class="line">    <span class="variable">$c</span> = [<span class="type">System.IO.File</span>]::ReadAllText(<span class="variable">$f</span>.FullName, <span class="variable">$utf8</span>)</span><br><span class="line">    <span class="keyword">if</span> (<span class="variable">$c</span> <span class="operator">-like</span> <span class="string">&quot;*img/aixmb*&quot;</span>) &#123;</span><br><span class="line">        <span class="variable">$n</span> = <span class="variable">$c</span>.Replace(<span class="string">&quot;img/aixmb&quot;</span>, <span class="string">&quot;img/pic&quot;</span>)   <span class="comment"># Replace 走字面量，不用正则</span></span><br><span class="line">        [<span class="type">System.IO.File</span>]::WriteAllText(<span class="variable">$f</span>.FullName, <span class="variable">$n</span>, <span class="variable">$utf8</span>)</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>用 <code>String.Replace</code> 而不是 <code>-replace</code>（正则），可以避免 <code>/</code>、<code>.</code> 这些字符的转义问题。</p>
+<h3 id="36-4-验证三连"><a href="#36-4-验证三连" class="headerlink" title="36.4 验证三连"></a>36.4 验证三连</h3><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">npx hexo clean &amp;&amp; npx hexo generate</span><br><span class="line"></span><br><span class="line"><span class="built_in">ls</span> public/img/pic | <span class="built_in">wc</span> -l                      <span class="comment"># 应为 88（子目录数）</span></span><br><span class="line"><span class="built_in">ls</span> public/img/aixmb                            <span class="comment"># 应报错不存在</span></span><br><span class="line">grep -r <span class="string">&quot;img/aixmb&quot;</span> public --include=*.html    <span class="comment"># 应为 0</span></span><br></pre></td></tr></table></figure>
+
+<p>本次结果：<code>public/img/pic</code> 下 455 个文件、<code>public/img/aixmb</code> 不存在、页面残留 0 处。</p>
+<h3 id="36-5-为什么坚持用-git-mv"><a href="#36-5-为什么坚持用-git-mv" class="headerlink" title="36.5 为什么坚持用 git mv"></a>36.5 为什么坚持用 git mv</h3><p><code>git mv</code> 会让 git 记成 <strong>rename</strong>，<code>git log --follow &lt;文件&gt;</code> 能跨过改名继续追历史。</p>
+<p>如果先手动 <code>mv</code> 再 <code>git add -A</code>，git 看到的是「删掉 455 个文件 + 新增 455 个文件」，<br>改名之前的所有提交记录就跟这群图片断开了。</p>
+<h3 id="36-6-小结"><a href="#36-6-小结" class="headerlink" title="36.6 小结"></a>36.6 小结</h3><ul>
+<li>改名 &#x3D; 挪目录 + 换引用，两步都不能少，少第二步就是全站裂图</li>
+<li>批量替换的匹配片段越长越安全，能避开同名域名&#x2F;变量名</li>
+<li>Windows 下写文件显式指定 <code>UTF8Encoding($false)</code>，别让 BOM 添乱</li>
+<li>文件级重命名一律 <code>git mv</code>，保住 <code>--follow</code></li>
+</ul>
+<hr>
 <p><strong>恭喜读到这里！</strong> 现在你已经能从零搭起并上线一个 Hexo + Sakura 博客了。<br>剩下就是多写、多改、多看 <code>npx hexo server</code> 的实时预览。<br>有问题就回看本教程的排错表，或者到 <a target="_blank" rel="noopener" href="https://hexo.io/zh-cn/docs/">Hexo 文档</a> 查。</p>
 
         </div>
@@ -2348,7 +2390,7 @@
           
             <a href="/skyblog/2026/08/28/889-%E5%85%8D%E8%B4%B9%E5%9B%BE%E7%89%87%E5%8E%8B%E7%BC%A9%E5%B7%A5%E5%85%B7%E4%B9%9F%E8%83%BD%E5%81%9A%E5%89%AF%E4%B8%9A%EF%BC%9F%E4%BB%8E%20Cloudflare%20%E9%83%A8%E7%BD%B2%E5%88%B0%E7%AC%AC%E4%B8%89%E6%96%B9%E5%B9%BF%E5%91%8A%E5%8F%98%E7%8E%B0%EF%BC%8C%E5%85%A8%E6%B5%81%E7%A8%8B%E5%AE%9E%E6%88%98/" rel="prev">
               <div class="background">
-                <img class="lazyload" src="https://cdn.jsdelivr.net/gh/honjun/cdn@1.6/img/loader/orange.progress-bar-stripe-loader.svg" data-src="/skyblog/img/aixmb/889/cover.webp" style="width: 100%; height: 100%; object-fit: cover; pointer-events: none;" onerror="imgError(this,3)">
+                <img class="lazyload" src="https://cdn.jsdelivr.net/gh/honjun/cdn@1.6/img/loader/orange.progress-bar-stripe-loader.svg" data-src="/skyblog/img/pic/889/cover.webp" style="width: 100%; height: 100%; object-fit: cover; pointer-events: none;" onerror="imgError(this,3)">
               </div>
               <span class="label">
               Previous Post</span>
@@ -2407,7 +2449,7 @@
     <div class="ins-search-mask"></div>
     <div class="ins-search-container">
         <div class="ins-input-wrapper">
-            <input type="text" class="ins-search-input" placeholder="Type something..."/>
+            <input type="text" class="ins-search-input" placeholder="请输入关键词..."/>
             <span class="ins-close ins-selectable"><i class="fa fa-times-circle"></i></span>
         </div>
         <div class="ins-section-wrapper">
@@ -2419,10 +2461,10 @@
 (function (window) {
     var INSIGHT_CONFIG = {
         TRANSLATION: {
-            POSTS: 'Posts',
-            // PAGES: 'Pages',
-            CATEGORIES: 'Categories',
-            TAGS: 'Tags',
+            POSTS: '文章',
+            // PAGES: '页面',
+            CATEGORIES: '分类',
+            TAGS: '标签',
         },
         ROOT_URL: '/skyblog/',
         CONTENT_URL: '/skyblog/content.json',

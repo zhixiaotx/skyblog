@@ -420,7 +420,7 @@
 
   <div class="pattern-center single-center">
     <!-- 有配图默认渲染第一张 -->
-    <div class="pattern-attachment-img lazyload" style="background-image: url(/skyblog/img/aixmb/238/cover.webp);" src="https://cdn.jsdelivr.net/gh/honjun/cdn@1.6/img/loader/orange.progress-bar-stripe-loader.svg" data-src="/skyblog/img/aixmb/238/cover.webp">
+    <div class="pattern-attachment-img lazyload" style="background-image: url(/skyblog/img/pic/238/cover.webp);" src="https://cdn.jsdelivr.net/gh/honjun/cdn@1.6/img/loader/orange.progress-bar-stripe-loader.svg" data-src="/skyblog/img/pic/238/cover.webp">
     </div>
     <header class="pattern-header single-header">
       <h1 class="entry-title">
@@ -457,7 +457,7 @@
 <p>1.fork本仓库，修改<strong>wrangler.template.jsonc</strong>为<strong>wrangler.jsonc</strong><br>2.点击上方的”<strong>Deploy to Cloudflare Workers</strong>“按钮<br>3.登录您的 Cloudflare 账号<br>4.在部署界面上，您需要配置以下内容：<br>项目名称：为您的导航站项目取个名字<br>D1 数据库：点击”创建新数据库”，命名为navigation-db<br>环境变量：<br><strong>AUTH_ENABLED</strong>：设置为<strong>true</strong>启用登录认证<br><strong>AUTH_USERNAME</strong>：管理员用户名<br><strong>AUTH_PASSWORD</strong>：管理员密码<br><strong>AUTH_SECRET</strong>：JWT 密钥（使用随机字符串）<br>5.点击”部署”<br>6.按钮部署完成后，您将获得一个类似<strong><a target="_blank" rel="noopener" href="https://your-project-name.username.workers.dev/">https://your-project-name.username.workers.dev</a></strong>的网址，这就是您的导航站地址。</p>
 <p>初始化项目数据库</p>
 <p>进入”<strong>Workers &amp; Pages</strong>“部分<br>选择您刚刚部署的项目<br>在<strong>左侧菜单</strong>中点击”设置” &gt; “<strong>数据库</strong>“，您将看到已绑定的数据库（名为”<strong>navigation-db</strong>“）<br>点击数据库名称以进入数据库管理界面：</p>
-<p><img src="/skyblog/img/aixmb/238/01.webp" alt="Ai星码博客"></p>
+<p><img src="/skyblog/img/pic/238/01.webp" alt="Ai星码博客"></p>
 <p>在数据库管理界面，点击”控制台”选项卡进入SQL编辑器<br>在SQL编辑器中，逐个复制并粘贴以下<strong>SQL命令</strong>：</p>
 <p><strong>— 创建分组表</strong></p>
 <figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">CREATE TABLE IF NOT EXISTS groups (</span><br><span class="line">    id INTEGER PRIMARY KEY AUTOINCREMENT, </span><br><span class="line">    name TEXT NOT NULL, </span><br><span class="line">    order_num INTEGER NOT NULL, </span><br><span class="line">    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP, </span><br><span class="line">    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP</span><br><span class="line">);</span><br></pre></td></tr></table></figure>
@@ -472,7 +472,7 @@
 <figure class="highlight plaintext"><table><tr><td class="code"><pre><span class="line">INSERT INTO configs (key, value) VALUES (&#x27;DB_INITIALIZED&#x27;, &#x27;true&#x27;);</span><br></pre></td></tr></table></figure>
 
 <p>点击”运行”按钮执行SQL命令：</p>
-<p><img src="/skyblog/img/aixmb/238/02.webp" alt="Ai星码博客"></p>
+<p><img src="/skyblog/img/pic/238/02.webp" alt="Ai星码博客"></p>
 <p>如果SQL命令执行成功，您将看到”<strong>查询成功</strong>“的提示<strong>信息</strong></p>
 <p>至此，<strong>数据库初始化完成</strong>，您可以访问您的导航站首页并使用配置的<strong>管理员账号登录</strong></p>
 
@@ -507,7 +507,7 @@
           
             <a href="/skyblog/2026/07/08/378-2026%20Spaceship%20%E5%9F%9F%E5%90%8D%E6%B3%A8%E5%86%8C%E5%85%A8%E6%94%BB%E7%95%A5%EF%BD%9C%E6%9C%80%E4%BD%8E%20$3%20%E6%8B%BF%E4%B8%8B.com%EF%BC%8C%E4%B8%93%E5%B1%9E%E4%BC%98%E6%83%A0%E7%A0%81%E7%9C%81%E4%B8%80%E5%8D%8A%EF%BC%8C%E6%96%B0%E6%89%8B%E5%BB%BA%E7%AB%99%E5%BF%85%E7%9C%8B/" rel="prev">
               <div class="background">
-                <img class="lazyload" src="https://cdn.jsdelivr.net/gh/honjun/cdn@1.6/img/loader/orange.progress-bar-stripe-loader.svg" data-src="/skyblog/img/aixmb/378/cover.webp" style="width: 100%; height: 100%; object-fit: cover; pointer-events: none;" onerror="imgError(this,3)">
+                <img class="lazyload" src="https://cdn.jsdelivr.net/gh/honjun/cdn@1.6/img/loader/orange.progress-bar-stripe-loader.svg" data-src="/skyblog/img/pic/378/cover.webp" style="width: 100%; height: 100%; object-fit: cover; pointer-events: none;" onerror="imgError(this,3)">
               </div>
               <span class="label">
               Previous Post</span>
@@ -525,7 +525,7 @@
           
             <a href="/skyblog/2026/07/06/197-0%E6%88%90%E6%9C%AC%E4%B8%8A%E7%BA%BF%E4%B8%80%E4%B8%AA%E2%80%9C%E5%9C%A8%E7%BA%BF%E5%9B%BE%E7%89%87%E5%B7%A5%E5%85%B7%E7%AB%99%E2%80%9D%EF%BC%9F%E6%88%91%E7%94%A8%20Vercel%20%E7%9C%9F%E7%9A%84%E5%81%9A%E5%87%BA%E6%9D%A5%E4%BA%86/" rel="next">
               <div class="background">
-                <img class="lazyload" src="https://cdn.jsdelivr.net/gh/honjun/cdn@1.6/img/loader/orange.progress-bar-stripe-loader.svg" data-src="/skyblog/img/aixmb/197/cover.webp" style="width: 100%; height: 100%; object-fit: cover; pointer-events: none;" onerror="imgError(this,3)">
+                <img class="lazyload" src="https://cdn.jsdelivr.net/gh/honjun/cdn@1.6/img/loader/orange.progress-bar-stripe-loader.svg" data-src="/skyblog/img/pic/197/cover.webp" style="width: 100%; height: 100%; object-fit: cover; pointer-events: none;" onerror="imgError(this,3)">
               </div>
               <span class="label">
               Next Post</span>
@@ -566,7 +566,7 @@
     <div class="ins-search-mask"></div>
     <div class="ins-search-container">
         <div class="ins-input-wrapper">
-            <input type="text" class="ins-search-input" placeholder="Type something..."/>
+            <input type="text" class="ins-search-input" placeholder="请输入关键词..."/>
             <span class="ins-close ins-selectable"><i class="fa fa-times-circle"></i></span>
         </div>
         <div class="ins-section-wrapper">
@@ -578,10 +578,10 @@
 (function (window) {
     var INSIGHT_CONFIG = {
         TRANSLATION: {
-            POSTS: 'Posts',
-            // PAGES: 'Pages',
-            CATEGORIES: 'Categories',
-            TAGS: 'Tags',
+            POSTS: '文章',
+            // PAGES: '页面',
+            CATEGORIES: '分类',
+            TAGS: '标签',
         },
         ROOT_URL: '/skyblog/',
         CONTENT_URL: '/skyblog/content.json',
