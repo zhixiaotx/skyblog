@@ -54,6 +54,7 @@
 33. [顶部菜单 9 项保持单行](#39-顶部菜单-9-项保持单行)（正文编号 §39）
 34. [头部菜单不写死水平宽度](#40-头部菜单不写死水平宽度)（正文编号 §40）
 35. [头部菜单间距微调](#41-头部菜单间距微调)（正文编号 §41）
+36. [/nav/ 两个面板之间加互跳入口](#42-nav-两个面板之间加互跳入口)（正文编号 §42）
 
 ---
 
@@ -2964,6 +2965,62 @@ grep -n 'margin: 0 16px' public/css/style.css    # 期望 1 条
 ```
 
 浏览器里 9 项应仍是单行、居中，项间距比之前明显舒展。
+
+---
+
+## 42. /nav/ 两个面板之间加互跳入口
+
+### 42.1 症状
+
+`/nav/` 目录下其实是**两个独立页面**：
+
+| 文件 | 地址 |
+| --- | --- |
+| `source/nav/index.html` | `/nav/` |
+| `source/nav/auto-logo.html` | `/nav/auto-logo.html` |
+
+第二个一直存在、也一直是 200，但页面上没有任何入口 —— 从首页点「资源」进来只能看到第一个面板，另一个等于藏起来了。
+
+### 42.2 修法：header 里各加一个胶囊按钮
+
+`index.html`（封面图版）：
+
+```html
+<h1>技术资源导航</h1>
+<p id="sub"></p>
+<a class="nav-switch" href="auto-logo.html">切换到「自动 Logo」版 →</a>
+```
+
+`auto-logo.html`（自动 Logo 版）：
+
+```html
+<a class="nav-switch" href="./">← 返回「封面图」版</a>
+```
+
+样式两边一致：
+
+```css
+.nav-switch{display:inline-block;margin-top:5px;font-size:12px;line-height:1.6;
+  color:#0a84ff;text-decoration:none;border:1px solid rgba(10,132,255,.35);
+  border-radius:999px;padding:1px 10px;white-space:nowrap;transition:.2s}
+.nav-switch:hover{background:rgba(10,132,255,.1);border-color:rgba(10,132,255,.6)}
+```
+
+### 42.3 链接为什么用相对路径
+
+- `auto-logo.html`：同目录文件，直接写文件名
+- `./`：回到 `/nav/`，由服务器解析目录索引到 `index.html`
+
+**不要写 `/nav/auto-logo.html`**。子目录部署（`/skyblog/nav/`）和自定义域名根目录部署（`/nav/`）都要求路径不带站点前缀，相对路径两种都成立，写死绝对路径就只对其中一种生效。
+
+### 42.4 自检
+
+```bash
+npx hexo clean && npx hexo generate
+grep -o '<a class="nav-switch"[^>]*>[^<]*</a>' public/nav/index.html public/nav/auto-logo.html
+```
+
+应分别输出指向 `auto-logo.html` 和 `./` 的两条链接。
 
 ---
 
