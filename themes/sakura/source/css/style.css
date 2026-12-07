@@ -7881,3 +7881,14 @@ td.hljs-ln-numbers {
     white-space: nowrap;
 }
 
+/* ===== 头部菜单容器不再写死最小宽度（原来 min-width:758.4px）=====
+   宽度改为随内容自适应，配合上面 #menu-new 的 flex nowrap，既铺得开也不会换行 */
+.site-top .lower-cantiner {
+    min-width: 0 !important;
+}
+
+.site-top .lower {
+    margin: 15px 0 0 0;
+}
+
+

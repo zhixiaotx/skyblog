@@ -52,6 +52,7 @@
 31. [aixmb.com 数据增量同步](#37-aixmbcom-数据增量同步)（正文编号 §37）
 32. [资源导航面板挂到 /nav/](#38-资源导航面板挂到-nav)（正文编号 §38）
 33. [顶部菜单 9 项保持单行](#39-顶部菜单-9-项保持单行)（正文编号 §39）
+34. [头部菜单不写死水平宽度](#40-头部菜单不写死水平宽度)（正文编号 §40）
 
 ---
 
@@ -2837,6 +2838,66 @@ grep -n 'menu-new' public/css/style.css        # 应能看到 3 条规则
 | ≤ 1200px | `ul#menu-new-1`（`mheader.ejs`，`#mo-nav` 抽屉） | 纵向列表 |
 
 所以要改顶部菜单的排版，认准 `#menu-new`；改抽屉要认 `#menu-new-1`，两边互不影响。
+
+---
+
+## 40. 头部菜单不写死水平宽度
+
+### 40.1 症状
+
+上一节把菜单改成 flex 单行后，菜单条本身仍被一个**写死的最小宽度**框住：
+
+```css
+.site-top .lower-cantiner {
+    position: absolute;
+    left: 50%;
+    min-width: 758.4px;   /* ← 罪魁祸首 */
+}
+```
+
+窗口宽度变化时，这个容器不会跟着内容自适应，窄的时候顶着 758.4px，宽的时候也不舒展。
+
+### 40.2 这段居中是怎么实现的
+
+Sakura 用的是「绝对定位找中点 + 反向位移一半」的老技巧：
+
+```css
+.site-top .lower-cantiner { position:absolute; left:50%; min-width:758.4px }
+.site-top .lower { display:inline-block; position:relative; left:-50% }
+```
+
+- `.lower-cantiner` 定位到页面水平中点
+- `.lower` 再向左移动自身宽度的 50%
+
+所以只要 `.lower` 的宽度由内容决定，这套居中就成立 —— `min-width` 只是历史遗留的兜底，菜单变多以后反而成了枷锁。
+
+### 40.3 修法
+
+```css
+/* 头部菜单容器不再写死最小宽度（原来 min-width:758.4px） */
+.site-top .lower-cantiner {
+    min-width: 0 !important;
+}
+
+.site-top .lower {
+    margin: 15px 0 0 0;    /* 原为 15px 0 0 10px，左边距会造成偏移 */
+}
+```
+
+配合上一节的 `#menu-new { display:flex; flex-wrap:nowrap }`，效果是：
+
+- 容器宽度随内容走，不再有 758.4px 的下限
+- 菜单项始终一行（`nowrap` 兜底）
+- 左右居中仍然成立（靠 `left:50%` + `left:-50%`）
+
+### 40.4 自检
+
+```bash
+grep -n 'lower-cantiner' public/css/style.css
+# 末尾（约 7886 行）应看到 min-width: 0 !important
+```
+
+浏览器里拖动窗口宽度，菜单应始终单行、居中，不会被挤成两行也不会出现莫名其妙的左右偏移。
 
 ---
 
