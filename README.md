@@ -55,6 +55,7 @@
 34. [头部菜单不写死水平宽度](#40-头部菜单不写死水平宽度)（正文编号 §40）
 35. [头部菜单间距微调](#41-头部菜单间距微调)（正文编号 §41）
 36. [/nav/ 两个面板之间加互跳入口](#42-nav-两个面板之间加互跳入口)（正文编号 §42）
+37. [把「自动 Logo」版设为 /nav/ 默认页](#43-把自动-logo版设为-nav-默认页)（正文编号 §43）
 
 ---
 
@@ -3021,6 +3022,69 @@ grep -o '<a class="nav-switch"[^>]*>[^<]*</a>' public/nav/index.html public/nav/
 ```
 
 应分别输出指向 `auto-logo.html` 和 `./` 的两条链接。
+
+---
+
+## 43. 把「自动 Logo」版设为 /nav/ 默认页
+
+### 43.1 做法：换文件名，不换内容
+
+需求是让 `/nav/` 直接打开「自动 Logo」版。有两种思路：
+
+| 思路 | 问题 |
+| --- | --- |
+| 把两段 HTML 内容互相覆盖 | 内容 30KB 级，diff 巨大，历史全糊，回滚困难 |
+| **交换文件名（采用）** | 改动只有 2 个路径 + 2 行链接，diff 极小 |
+
+```bash
+git mv source/nav/index.html source/nav/cover.html      # 原封面图版挪走
+git mv source/nav/auto-logo.html source/nav/index.html  # 自动 Logo 版成为默认
+```
+
+用 `git mv` 而不是 `mv`，git 才能把它识别成 rename，而不是「删一个文件 + 加一个文件」。
+
+改完的结果：
+
+| 文件 | 角色 | 大小 |
+| --- | --- | --- |
+| `source/nav/index.html` | 默认页（自动 Logo 版） | 35.9 KB |
+| `source/nav/cover.html` | 备用页（封面图版） | 38.5 KB |
+
+### 43.2 别忘了同步改互跳链接
+
+文件名一变，上一节加的两个按钮就全指向不存在的地方了。必须一起改：
+
+```html
+<!-- index.html（默认，自动 Logo 版） -->
+<a class="nav-switch" href="cover.html">切换到「封面图」版 →</a>
+
+<!-- cover.html（备用，封面图版） -->
+<a class="nav-switch" href="./">← 返回「自动 Logo」版</a>
+```
+
+判断规则：**指向默认页用 `./`，指向备用页用具体文件名**。`./` 永远解析到目录索引，以后想再换默认页只改文件、不用再动链接。
+
+### 43.3 两个页面怎么区分
+
+两个文件大小接近、结构相同，验证时用这两个特征：
+
+- 封面图版：数据里每条带 `cover` 字段，文件更大（约 38.5 KB）
+- 自动 Logo 版：数据里没有 `cover`，靠脚本抓 favicon，文件略小（约 35.9 KB）
+
+### 43.4 自检
+
+```bash
+npx hexo clean && npx hexo generate
+ls -l public/nav/                       # index.html 应约 35.9KB
+grep -o '<a class="nav-switch"[^>]*>[^<]*</a>' public/nav/*.html
+```
+
+期望输出：
+
+```
+public/nav/index.html: <a class="nav-switch" href="cover.html">切换到「封面图」版 →</a>
+public/nav/cover.html: <a class="nav-switch" href="./">← 返回「自动 Logo」版</a>
+```
 
 ---
 

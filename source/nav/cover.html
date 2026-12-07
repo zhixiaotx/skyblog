@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>技术资源导航 · 文章资源总览</title>
+<style>
+  :root{
+    --bg:#f5f7fc;
+    --surface:#ffffff;
+    --panel:rgba(15,23,42,.04);
+    --panel-2:rgba(15,23,42,.07);
+    --line:rgba(15,23,42,.08);
+    --line-strong:rgba(15,23,42,.14);
+    --text:#1b2437;
+    --text-soft:#48536b;
+    --muted:#7a849c;
+    --accent:#5b7cfa;
+    --accent-2:#8b5cf6;
+    --mint:#10b981;
+    --radius:16px;
+    --shadow:0 1px 2px rgba(16,24,40,.04),0 8px 22px -16px rgba(16,24,40,.35);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:system-ui,-apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased;
+    line-height:1.6;
+    min-height:100vh;
+  }
+  body::before{
+    content:"";
+    position:fixed;inset:0;z-index:-1;
+    background:
+      radial-gradient(900px 520px at 12% -8%,rgba(91,124,250,.14),transparent 62%),
+      radial-gradient(760px 480px at 92% 4%,rgba(139,92,246,.12),transparent 60%),
+      radial-gradient(700px 500px at 60% 110%,rgba(16,185,129,.09),transparent 62%);
+  }
+  a{color:inherit;text-decoration:none}
+
+  /* ---------- 顶栏 ---------- */
+  .top{
+    position:sticky;top:0;z-index:30;
+    display:flex;align-items:center;gap:24px;
+    padding:16px 28px;
+    background:rgba(255,255,255,.8);
+    backdrop-filter:blur(18px) saturate(150%);
+    border-bottom:1px solid var(--line);
+  }
+  .brand{display:flex;align-items:center;gap:14px;min-width:0}
+  .brand-mark{
+    width:42px;height:42px;border-radius:13px;flex:none;
+    display:grid;place-items:center;
+    background:linear-gradient(140deg,var(--accent),var(--accent-2));
+    box-shadow:0 10px 22px -12px rgba(91,124,250,.85);
+    font-size:18px;font-weight:700;color:#fff;
+  }
+  .brand h1{font-size:17px;margin:0;letter-spacing:.4px;font-weight:650;white-space:nowrap}
+.nav-switch{display:inline-block;margin-top:5px;font-size:12px;line-height:1.6;color:#0a84ff;text-decoration:none;border:1px solid rgba(10,132,255,.35);border-radius:999px;padding:1px 10px;white-space:nowrap;transition:.2s}
+.nav-switch:hover{background:rgba(10,132,255,.1);border-color:rgba(10,132,255,.6)}
+  .brand p{margin:0;font-size:12px;color:var(--muted);white-space:nowrap}
+  .search{margin-left:auto;position:relative;flex:1;max-width:440px}
+  .search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:16px;height:16px;stroke:var(--muted)}
+  .search input{
+    width:100%;padding:11px 38px 11px 40px;
+    background:var(--surface);border:1px solid var(--line-strong);border-radius:12px;
+    color:var(--text);font-size:13.5px;outline:none;transition:.2s;
+    font-family:inherit;box-shadow:0 1px 2px rgba(16,24,40,.03);
+  }
+  .search input::placeholder{color:#9aa4bb}
+  .search input:focus{border-color:rgba(91,124,250,.55);box-shadow:0 0 0 4px rgba(91,124,250,.12)}
+  .search button{
+    position:absolute;right:8px;top:50%;transform:translateY(-50%);
+    border:0;background:transparent;color:var(--muted);cursor:pointer;
+    font-size:17px;line-height:1;padding:5px;border-radius:8px;display:none;
+  }
+  .search button:hover{color:var(--text);background:var(--panel)}
+  .search.filled button{display:block}
+
+  /* ---------- 布局 ---------- */
+  .layout{display:flex;gap:34px;padding:28px 28px 70px;max-width:1560px;margin:0 auto;align-items:flex-start}
+  .side{
+    width:232px;flex:none;position:sticky;top:92px;
+    max-height:calc(100vh - 118px);overflow:auto;
+    padding-right:4px;
+  }
+  .side::-webkit-scrollbar{width:5px}
+  .side::-webkit-scrollbar-thumb{background:rgba(15,23,42,.16);border-radius:3px}
+  .side-title{
+    font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:#9aa4bb;
+    margin:0 0 12px 10px;font-weight:600;
+  }
+  .nav-all{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    padding:10px 12px;border-radius:11px;cursor:pointer;
+    font-size:13.5px;font-weight:600;color:var(--text);
+    border:1px solid transparent;transition:.16s;margin-bottom:10px;
+  }
+  .nav-all:hover{background:var(--panel)}
+  .nav-all.active{background:rgba(91,124,250,.1);border-color:rgba(91,124,250,.3);color:#3d55b8}
+  .grp{margin-top:6px}
+  .grp-head{
+    display:flex;align-items:center;gap:8px;
+    padding:9px 12px;border-radius:11px;cursor:pointer;
+    font-size:13.5px;font-weight:600;transition:.16s;border:1px solid transparent;
+  }
+  .grp-head:hover{background:var(--panel)}
+  .grp-head.active{background:rgba(91,124,250,.1);border-color:rgba(91,124,250,.3);color:#3d55b8}
+  .dot{width:7px;height:7px;border-radius:50%;flex:none}
+  .cnt{margin-left:auto;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .chev{
+    width:12px;height:12px;margin-left:2px;flex:none;
+    stroke:#9aa4bb;stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round;
+    transition:transform .26s cubic-bezier(.2,.8,.3,1),stroke .2s;
+  }
+  .grp.open .chev{transform:rotate(90deg);stroke:var(--accent)}
+  .grp-head.active .chev{stroke:var(--accent)}
+  .subs-wrap{
+    overflow:hidden;max-height:0;opacity:0;
+    transition:max-height .3s cubic-bezier(.2,.8,.3,1),opacity .22s;
+  }
+  .grp.open .subs-wrap{max-height:620px;opacity:1}
+  .subs{margin:2px 0 6px 12px;padding-left:11px;border-left:1px solid var(--line-strong)}
+  .sub{
+    display:flex;align-items:center;gap:6px;
+    padding:6px 10px;border-radius:9px;cursor:pointer;
+    font-size:12.5px;color:#6c7690;transition:.16s;
+  }
+  .sub:hover{background:var(--panel);color:var(--text)}
+  .sub.active{background:rgba(139,92,246,.12);color:#6d28d9}
+
+  /* ---------- 内容区 ---------- */
+  main{flex:1;min-width:0}
+  .empty{
+    padding:80px 20px;text-align:center;color:var(--muted);font-size:14px;
+    border:1px dashed var(--line-strong);border-radius:var(--radius);background:rgba(255,255,255,.6);
+  }
+  .sec{margin-bottom:14px}
+  .sec-head{display:flex;align-items:center;gap:12px;margin:34px 0 18px}
+  .sec-head:first-child{margin-top:0}
+  .sec-head h2{font-size:19px;margin:0;letter-spacing:.3px;font-weight:650}
+  .sec-head .badge{
+    font-size:11.5px;color:#5c688a;background:var(--surface);border:1px solid var(--line);
+    padding:2px 9px;border-radius:20px;font-variant-numeric:tabular-nums;
+  }
+  .sec-head .rule{flex:1;height:1px;background:linear-gradient(90deg,var(--line-strong),transparent)}
+  .subsec{margin:0 0 22px}
+  .subsec h3{
+    font-size:12px;letter-spacing:1.2px;color:#8b95ac;font-weight:600;
+    margin:0 0 12px;text-transform:uppercase;
+  }
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(292px,1fr));gap:14px}
+
+  .card{
+    position:relative;display:flex;gap:13px;
+    padding:15px;border-radius:var(--radius);
+    background:var(--surface);
+    border:1px solid var(--line);
+    box-shadow:var(--shadow);
+    transition:transform .22s cubic-bezier(.2,.8,.3,1),border-color .22s,box-shadow .22s;
+    overflow:hidden;
+  }
+  .card::after{
+    content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+    background:radial-gradient(340px 140px at 10% 0%,rgba(91,124,250,.1),transparent 70%);
+    opacity:0;transition:opacity .25s;
+  }
+  .card:hover{
+    transform:translateY(-3px);
+    border-color:rgba(91,124,250,.38);
+    box-shadow:0 2px 4px rgba(16,24,40,.05),0 20px 32px -24px rgba(30,50,110,.55);
+  }
+  .card:hover::after{opacity:1}
+  .card.dead{cursor:default;opacity:.74}
+  .card.dead:hover{transform:none;border-color:var(--line);box-shadow:var(--shadow)}
+  .logo{
+    width:46px;height:46px;flex:none;border-radius:12px;position:relative;
+    background:linear-gradient(140deg,#e9efff,#f2ecff);
+    border:1px solid #e3e9f8;
+    display:grid;place-items:center;overflow:hidden;
+  }
+  .logo img{width:100%;height:100%;object-fit:cover;display:block}
+  .logo .ini{
+    position:absolute;font-size:17px;font-weight:700;color:#4a5678;
+    text-transform:uppercase;letter-spacing:.5px;
+  }
+  .card .body{min-width:0;flex:1}
+  .card .row{display:flex;align-items:flex-start;gap:8px}
+  .card h4{margin:0;font-size:14.5px;font-weight:640;line-height:1.35;letter-spacing:.2px}
+  .go{
+    margin-left:auto;flex:none;font-size:13px;color:#a6b0c6;transition:.2s;
+    transform:translateY(1px);
+  }
+  .card:hover .go{color:var(--accent);transform:translate(2px,-2px)}
+  .card p{
+    margin:5px 0 9px;font-size:12.5px;color:var(--text-soft);line-height:1.62;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  }
+  .tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .tag{
+    font-size:10.5px;padding:2px 8px;border-radius:20px;letter-spacing:.2px;
+    border:1px solid transparent;white-space:nowrap;
+  }
+  .tag.c1{background:rgba(91,124,250,.1);color:#3f5bd9;border-color:rgba(91,124,250,.22)}
+  .tag.c2{background:rgba(16,185,129,.1);color:#0b8f6a;border-color:rgba(16,185,129,.22)}
+  .host{font-size:10.5px;color:#97a1b8;margin-left:auto;max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .card.dead .host{color:#aab3c6}
+
+  footer{
+    text-align:center;color:#94a0b6;font-size:12px;
+    padding:26px 20px 40px;border-top:1px solid var(--line);
+  }
+  mark{background:rgba(91,124,250,.2);color:#25325c;border-radius:3px;padding:0 2px}
+
+  /* ---------- 一键置顶 ---------- */
+  .to-top{
+    position:fixed;right:26px;bottom:26px;z-index:40;
+    width:46px;height:46px;border-radius:14px;border:1px solid var(--line-strong);
+    background:rgba(255,255,255,.92);
+    backdrop-filter:blur(10px);
+    box-shadow:0 10px 26px -12px rgba(30,50,110,.5);
+    display:grid;place-items:center;cursor:pointer;
+    color:var(--accent);
+    opacity:0;visibility:hidden;transform:translateY(12px) scale(.94);
+    transition:opacity .25s,transform .25s,visibility .25s,background .2s,color .2s,border-color .2s;
+  }
+  .to-top:hover{
+    background:linear-gradient(140deg,var(--accent),var(--accent-2));
+    color:#fff;border-color:transparent;
+    box-shadow:0 14px 30px -12px rgba(91,124,250,.8);
+  }
+  .to-top svg{width:19px;height:19px;stroke:currentColor;stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+  .to-top.show{opacity:1;visibility:visible;transform:translateY(0) scale(1)}
+  .to-top:focus-visible{outline:2px solid rgba(91,124,250,.6);outline-offset:2px}
+
+  @media (max-width:1080px){
+    .layout{flex-direction:column;gap:18px;padding:20px 18px 60px}
+    .side{
+      position:static;width:100%;max-height:none;overflow:visible;
+      display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;
+    }
+    .side-title,.nav-all{display:none}
+    .grp{display:contents}
+    .grp-head{white-space:nowrap;border:1px solid var(--line);background:var(--surface)}
+    .chev{display:none}
+    .subs-wrap{display:none}
+    .top{padding:14px 16px;gap:12px;flex-wrap:wrap}
+    .brand p{display:none}
+    .search{max-width:none;width:100%;margin-left:0;order:3}
+  }
+  @media (max-width:640px){
+    .grid{grid-template-columns:1fr}
+    .sec-head h2{font-size:17px}
+    .to-top{right:16px;bottom:16px;width:44px;height:44px}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="brand-mark">资</div>
+    <div>
+      <h1>技术资源导航</h1>
+      <p id="sub"></p>
+      <a class="nav-switch" href="./">← 返回「自动 Logo」版</a>
+    </div>
+  </div>
+  <div class="search" id="searchWrap">
+    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="q" type="text" placeholder="搜索资源名称 / 功能 / 分类（按 / 快速聚焦）" autocomplete="off">
+    <button id="clear" title="清空">×</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside class="side" id="side"></aside>
+  <main id="content"></main>
+</div>
+
+<footer>共 <span id="fcount"></span> 篇资源 · 数据来自博客文章归档 · 点击卡片跳转官方网站或开源仓库</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部" title="回到顶部">
+  <svg viewBox="0 0 24 24"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+</button>
+
+<script>
+const DATA = [{"n":"dynv6","u":"https://dynv6.com","f":"免费动态 DNS 服务，支持 IPv4 / IPv6，适合 NAS、个人服务器和家庭网络。","c1":"免费资源","c2":"免费域名","cover":"../img/aixmb/1408/cover.webp"},{"n":"EdgeEver","u":"https://github.com/tianma-if/edgeever","f":"可部署在 Cloudflare 的开源私人笔记系统，电脑手机随时保存和查看资料。","c1":"自建服务","c2":"笔记与知识库","cover":"../img/aixmb/1372/cover.webp"},{"n":"HashPay","u":"https://github.com/TGDash/HashPay","f":"运行在 Cloudflare Workers 上的开源加密货币收款网关，可对接自己的发卡商城。","c1":"自建服务","c2":"发卡与交易","cover":"../img/aixmb/1358/cover.webp"},{"n":"NodeCrypt","u":"https://github.com/shuaiplus/nodecrypt","f":"端到端加密的开源网页聊天系统，消息不落库，可零成本部署到 Cloudflare。","c1":"自建服务","c2":"通讯与协作","cover":"../img/aixmb/1351/cover.webp"},{"n":"CF-Faka 发卡系统","u":"https://github.com/34892002/cffk","f":"Cloudflare 免费部署的开源发卡系统，支持支付宝 / Stripe 多种支付与自动发货。","c1":"自建服务","c2":"发卡与交易","cover":"../img/aixmb/1340/cover.png"},{"n":"IPv64.net","u":"https://ipv64.net","f":"免费动态域名服务，一个账号可申请 3 个域名，并支持托管到 Cloudflare。","c1":"免费资源","c2":"免费域名","cover":"../img/aixmb/1335/cover.webp"},{"n":"PolpoMail","u":"https://polpomail.com","f":"西班牙免费域名邮箱，一个域名可开通 10 个邮箱，每个 1GB 空间。","c1":"免费资源","c2":"免费域名邮箱","cover":"../img/aixmb/1318/cover.webp"},{"n":"XHTTP + Reality 节点方案","u":"https://app.cloudcone.com.cn/vps/528/create?token=ccturns9-stor-vps-1&ref=10425","f":"全新的 XHTTP 传输 + Reality 协议 + X25519 加密搭建方案，抗封锁更稳定。","c1":"云服务器","c2":"VPS 教程","cover":"../img/aixmb/1311/cover.webp"},{"n":"1Free.eu","u":"https://1free.eu","f":"永久免费虚拟主机，附带域名邮箱和 30 天免费服务器。","c1":"免费资源","c2":"免费虚拟主机","cover":"../img/aixmb/1301/cover.webp"},{"n":"isroot.in","u":"https://isroot.in","f":"免费 .isroot.in 后缀域名，每个账号最多可注册 5 个。","c1":"免费资源","c2":"免费域名","cover":"../img/aixmb/1295/cover.webp"},{"n":"Stronki","u":"https://www.stronki.dev/en","f":"永久免费虚拟主机，一个账号可免费开通 3 台。","c1":"免费资源","c2":"免费虚拟主机","cover":"../img/aixmb/1289/cover.webp"},{"n":"Free-Hosting.org","u":"https://free-hosting.org","f":"永久免费虚拟主机，提供免费 SSL 与 Cloudflare CDN 加速。","c1":"免费资源","c2":"免费虚拟主机","cover":"../img/aixmb/1280/cover.webp"},{"n":"GoIP.de","u":"https://www.goip.de","f":"德国免费域名服务，支持自定义超短域名。","c1":"免费资源","c2":"免费域名","cover":"../img/aixmb/1273/cover.webp"},{"n":"x10hosting","u":"https://x10hosting.com","f":"永久免费虚拟主机，支持 IP 绑定自定义域名和免费 SSL。","c1":"免费资源","c2":"免费虚拟主机","cover":"../img/aixmb/1263/cover.webp"},{"n":"CyberPersons","u":"https://platform.cyberpersons.com","f":"永久免费域名邮箱，10 个账户，每个 3GB 空间。","c1":"免费资源","c2":"免费域名邮箱","cover":"../img/aixmb/1255/cover.webp"},{"n":"GoogieHost","u":"https://client.googiehost.com/aff.php?aff=19953","f":"永久免费虚拟主机，可免费建站、绑定域名并使用专属邮箱。","c1":"免费资源","c2":"免费虚拟主机","cover":"../img/aixmb/1245/cover.webp"},{"n":"Trae 恋爱聊天站","u":"","f":"不会写代码也能用 Trae 搭建网站，实战一个恋爱聊天 AI 小站。","c1":"AI 与技术","c2":"AI 工具","cover":"../img/aixmb/1236/cover.jpg"},{"n":"OpenList-Worker","u":"https://github.com/OpenListTeam/OpenList-Worker","f":"部署到 Cloudflare 的多网盘聚合管理平台，统一管理各家网盘。","c1":"自建服务","c2":"网盘与图床","cover":"../img/aixmb/1230/cover.webp"},{"n":"Amelu","u":"https://amelu.org","f":"荷兰免费域名邮箱托管，永久免费版支持 3 个邮箱。","c1":"免费资源","c2":"免费域名邮箱","cover":"../img/aixmb/1213/cover.webp"},{"n":"Devs.Surf","u":"https://devs.surf","f":"免费域名平台，每个账号可领取 5 个域名，永久免费免续费。","c1":"免费资源","c2":"免费域名","cover":"../img/aixmb/1205/cover.webp"},{"n":"Proton Mail","u":"https://mail.proton.me","f":"瑞士加密邮箱，端到端加密、无广告追踪，注重隐私保护。","c1":"AI 与技术","c2":"效率与工具","cover":"../img/aixmb/1197/cover.webp"},{"n":"LovieMe","u":"https://www.lovie.me","f":"免费永久域名注册，每个账号可领 3 个，免每年续费。","c1":"免费资源","c2":"免费域名","cover":"../img/aixmb/1181/cover.webp"},{"n":"QR Studio（升级版）","u":"https://github.com/aixmbcom/QRstudio","f":"开源二维码工具，支持 5 种语言、50 篇文章，可 Cloudflare 部署并接入广告。","c1":"自建服务","c2":"链接与二维码","cover":"../img/aixmb/1173/cover.webp"},{"n":"NewsNow","u":"https://github.com/newsnext/newsnow","f":"实时热点新闻聚合站，Cloudflare 零成本部署，追踪全网热门。","c1":"开源项目","c2":"资讯聚合","cover":"../img/aixmb/1171/cover.webp"},{"n":"Devs.li","u":"https://devs.li","f":"免费子域名服务，每个账号最多 5 个，官方标注永久免费。","c1":"免费资源","c2":"免费域名","cover":"../img/aixmb/1161/cover.webp"},{"n":"EdgeChat","u":"https://github.com/aozorae/Edgechat","f":"开源私密聊天工具，部署到 Cloudflare 即可拥有专属聊天室。","c1":"自建服务","c2":"通讯与协作","cover":"../img/aixmb/1145/cover.webp"},{"n":"InfinityFree","u":"https://dash.infinityfree.com","f":"永久免费虚拟主机，5GB 空间 + PHP + MySQL，可搭 WordPress。","c1":"免费资源","c2":"免费虚拟主机","cover":"../img/aixmb/1140/cover.webp"},{"n":"QR Studio","u":"https://github.com/aixmbcom/qr-studio","f":"开源二维码工具，支持 Cloudflare 零成本部署，可接广告做副业。","c1":"自建服务","c2":"链接与二维码","cover":"../img/aixmb/1130/cover.webp"},{"n":"Umami（宝塔版）","u":"https://github.com/umami-software/umami","f":"开源网站统计分析工具，用宝塔搭建自己的数据分析平台。","c1":"自建服务","c2":"统计与分析","cover":"../img/aixmb/1117/cover.webp"},{"n":"Memos（宝塔版）","u":"https://github.com/usememos/memos","f":"开源自托管笔记工具，宝塔 + Docker 搭建私人笔记系统。","c1":"自建服务","c2":"笔记与知识库","cover":"../img/aixmb/1108/cover.webp"},{"n":"Kicya DDNS","u":"https://ddns.kicya.net","f":"免费领取 .nya.je 域名，可永久使用并做动态解析。","c1":"免费资源","c2":"免费域名","cover":"../img/aixmb/1098/cover.webp"},{"n":"阿里云国内服务器","u":"https://t.aliyun.com/U/uDcdi2","f":"2 核 2G + 3M 带宽国内云服务器，连续 4 年每年 99 元。","c1":"云服务器","c2":"VPS 优惠","cover":"../img/aixmb/1091/cover.webp"},{"n":"Cloudflare Temp Email","u":"https://github.com/dreamhunter2333/cloudflare_temp_email","f":"开源临时邮箱系统，直接部署到 Cloudflare 即可免费收信。","c1":"自建服务","c2":"邮箱系统","cover":"../img/aixmb/1084/cover.webp"},{"n":"IP-Carrier-Lookup","u":"https://github.com/aixmbcom/IP-Carrier-Lookup","f":"开源 IP 归属地查询工具，Cloudflare 部署后还能做成副业网站。","c1":"自建服务","c2":"开发与网络工具","cover":"../img/aixmb/1074/cover.webp"},{"n":"MyPlace","u":"https://my-place.us","f":"永久免费虚拟主机，5GB 空间可搭建 WordPress 博客。","c1":"免费资源","c2":"免费虚拟主机","cover":"../img/aixmb/1060/cover.webp"},{"n":"Bark（Cloudflare 版）","u":"https://bark.day.app","f":"把 Bark 推送服务部署到 Cloudflare，自建 iOS 消息推送通道。","c1":"自建服务","c2":"推送与通知","cover":"../img/aixmb/1047/cover.webp"},{"n":"Gotify","u":"https://gotify.net","f":"开源自建消息推送服务，安卓手机也能收到自己的推送。","c1":"自建服务","c2":"推送与通知","cover":"../img/aixmb/1033/cover.webp"},{"n":"Bark","u":"https://bark.day.app","f":"开源自建推送神器，在服务器上搭建自己的消息通知系统。","c1":"自建服务","c2":"推送与通知","cover":"../img/aixmb/1026/cover.webp"},{"n":"Uptime Kuma","u":"https://github.com/louislam/uptime-kuma","f":"开源免费监控工具，服务器、网站宕机第一时间通知。","c1":"自建服务","c2":"监控与运维","cover":"../img/aixmb/1019/cover.webp"},{"n":"Inkstone","u":"https://github.com/shuaiplus/inkstone","f":"自建 Markdown 笔记与知识库系统，Cloudflare 零成本部署。","c1":"自建服务","c2":"笔记与知识库","cover":"../img/aixmb/1012/cover.webp"},{"n":"One IP","u":"https://github.com/zhihui-hu/one-ip","f":"开源 IP 查询工具箱，集成 IP 信息、全球 Ping、DNS/CDN 与指纹检测。","c1":"自建服务","c2":"开发与网络工具","cover":"../img/aixmb/1002/cover.webp"},{"n":"RustDesk","u":"https://github.com/rustdesk/rustdesk","f":"开源远程控制软件，用宝塔 Docker 部署自建中转服务器。","c1":"自建服务","c2":"远程与桌面","cover":"../img/aixmb/994/cover.webp"},{"n":"Byet.Host","u":"https://byet.host","f":"永久免费虚拟主机，5GB NVMe 存储，支持 WordPress 一键安装。","c1":"免费资源","c2":"免费虚拟主机","cover":"../img/aixmb/985/cover.webp"},{"n":"HapDNS","u":"https://hapdns.com","f":"永久有效的免费域名，4 个后缀可选。","c1":"免费资源","c2":"免费域名","cover":"../img/aixmb/974/cover.webp"},{"n":"闲鱼自动回复系统","u":"https://github.com/zhinianboke/xianyu-auto-reply","f":"闲鱼自动化工具，AI 自动回复 + 自动发货一体化。","c1":"自建服务","c2":"变现与副业","cover":"../img/aixmb/963/cover.webp"},{"n":"宝塔 / aaPanel / 1Panel","u":"https://www.bt.cn/new/download.html","f":"三种主流服务器面板安装教程，一次讲清部署与初始化。","c1":"云服务器","c2":"服务器面板","cover":"../img/aixmb/952/cover.webp"},{"n":"cf-workers-nav","u":"https://github.com/lineagett/cf-workers-nav","f":"开源个人导航网站，Cloudflare 零成本部署。","c1":"自建服务","c2":"导航站","cover":"../img/aixmb/945/cover.webp"},{"n":"TinkerHost","u":"https://tinkerhost.net","f":"永久免费虚拟主机，配套 WordPress 建站完整教程。","c1":"免费资源","c2":"免费虚拟主机","cover":"../img/aixmb/933/cover.webp"},{"n":"CalcSmart","u":"https://github.com/aixmbcom/calcsmart-kixtools","f":"在线计算器工具站，Cloudflare 部署 + 广告变现全流程。","c1":"自建服务","c2":"变现与副业","cover":"../img/aixmb/915/cover.webp"},{"n":"地址生成器","u":"https://address.aixmb.cn","f":"Cloudflare 搭建的地址生成器小站，可接入广告获取被动收入。","c1":"自建服务","c2":"变现与副业","cover":"../img/aixmb/901/cover.webp"},{"n":"Image Kixtools","u":"https://github.com/aixmbcom/image-kixtools","f":"开源图片压缩工具站，Cloudflare 部署后可对接广告变现。","c1":"自建服务","c2":"图片工具","cover":"../img/aixmb/889/cover.webp"},{"n":"Gname .eu.cc","u":"https://www.gname.net","f":"免费 .eu.cc 域名注册教程，0 元注册后可直接托管到 Cloudflare。","c1":"免费资源","c2":"免费域名","cover":"../img/aixmb/871/cover.webp"},{"n":"WebStack","u":"https://github.com/WebStackPage/WebStackPage.github.io","f":"经典开源导航站模板，Cloudflare 零成本部署并可接入广告变现。","c1":"自建服务","c2":"导航站","cover":"../img/aixmb/860/cover.webp"},{"n":"CF-Navs","u":"https://github.com/aixmbcom/CF-Navs","f":"开源导航站项目，一键部署到 Cloudflare Workers。","c1":"自建服务","c2":"导航站","cover":"../img/aixmb/843/cover.webp"},{"n":"HavitoMail","u":"https://havitomail.com","f":"免费企业域名邮箱，一个域名即可拥有专业邮箱。","c1":"免费资源","c2":"免费域名邮箱","cover":"../img/aixmb/836/cover.webp"},{"n":"CF VPS Monitor","u":"https://github.com/kadidalax/cf-vps-monitor","f":"开源监控面板，VPS 与网站状态一站式监控。","c1":"自建服务","c2":"监控与运维","cover":"../img/aixmb/821/cover.webp"},{"n":"OquMail","u":"https://oqumail.com","f":"免费自建专属邮箱系统，有域名即可开通。","c1":"免费资源","c2":"免费域名邮箱","cover":"../img/aixmb/794/cover.webp"},{"n":"CF Server Monitor","u":"https://github.com/huilang-me/CF-Server-Monitor","f":"用 Cloudflare 免费资源搭建的服务器监控系统。","c1":"自建服务","c2":"监控与运维","cover":"../img/aixmb/788/cover.webp"},{"n":"Memos Worker","u":"https://github.com/souvenp/memos-worker","f":"Cloudflare 部署的 Memos 私人知识库，永久免费。","c1":"自建服务","c2":"笔记与知识库","cover":"../img/aixmb/762/cover.webp"},{"n":"Squoosh","u":"https://github.com/GoogleChromeLabs/squoosh","f":"Google 开源图片压缩工具，Cloudflare 部署即可无广告免费使用。","c1":"自建服务","c2":"图片工具","cover":"../img/aixmb/754/cover.webp"},{"n":"Cloudflare R2 OSS","u":"https://github.com/ljxi/Cloudflare-R2-oss","f":"基于 Cloudflare R2 的私有网盘，告别网盘会员。","c1":"自建服务","c2":"网盘与图床","cover":"../img/aixmb/735/cover.webp"},{"n":"iori-nav","u":"https://github.com/jy02739244/iori-nav","f":"开源私人网址导航项目，Cloudflare 零成本部署。","c1":"自建服务","c2":"导航站","cover":"../img/aixmb/720/cover.webp"},{"n":"TinkMail","u":"https://tinkmail.me","f":"限时免费领取永久企业域名邮箱。","c1":"免费资源","c2":"免费域名邮箱","cover":"../img/aixmb/708/cover.webp"},{"n":"Gmail 改名","u":"https://myaccount.google.com/google-account-email","f":"Gmail 开放更换邮箱前缀，附操作入口与注意事项。","c1":"免费资源","c2":"免费域名邮箱","cover":"../img/aixmb/696/cover.webp"},{"n":"DigitalPlat FreeDomain","u":"https://github.com/DigitalPlatDev/FreeDomain","f":"免费域名 + 短链接 + 邮箱转发一站式服务，付费功能也能自建。","c1":"免费资源","c2":"免费域名","cover":"../img/aixmb/680/cover.webp"},{"n":"HyperPHP","u":"https://hyperphp.com","f":"免费 PHP 虚拟主机，5GB NVMe 空间、无限流量。","c1":"免费资源","c2":"免费虚拟主机","cover":"../img/aixmb/661/cover.webp"},{"n":"ACG-Faka","u":"https://github.com/lizhipay/acg-faka","f":"宝塔免费搭建的开源发卡系统，支持自动发货、分站与推广返佣。","c1":"自建服务","c2":"发卡与交易","cover":"../img/aixmb/655/cover.webp"},{"n":"CloudMail","u":"https://github.com/maillab/cloud-mail","f":"Cloudflare 部署的专属企业域名邮箱，无需服务器。","c1":"自建服务","c2":"邮箱系统","cover":"../img/aixmb/641/cover.webp"},{"n":"RakSmart VPS","u":"https://cn.raksmart.com","f":"美西 CN2 VPS 优惠，2 核 4G 高配，续费同价。","c1":"云服务器","c2":"VPS 优惠","cover":"../img/aixmb/629/cover.webp"},{"n":"Stackryze Domains","u":"https://domain.stackryze.com","f":"开发者福利，可免费领取 4 个永久域名。","c1":"免费资源","c2":"免费域名","cover":"../img/aixmb/616/cover.webp"},{"n":"KataBump","u":"https://dashboard.katabump.com","f":"免费域名 + 免费容器，零成本部署 Python / Node.js 项目。","c1":"免费资源","c2":"免费容器","cover":"../img/aixmb/609/cover.webp"},{"n":"SubsTracker","u":"https://github.com/wangwangit/SubsTracker","f":"Cloudflare 零成本部署的订阅管理工具，支持到期提醒。","c1":"自建服务","c2":"效率与工具","cover":"../img/aixmb/592/cover.webp"},{"n":"Coinbase 注册风险","u":"https://www.coinbase.com","f":"Coinbase 面向中国用户注册的资讯与风险提示梳理。","c1":"AI 与技术","c2":"Web3 资讯","cover":"../img/aixmb/583/cover.webp"},{"n":"NodeWarden","u":"https://github.com/shuaiplus/nodewarden","f":"Cloudflare 免费部署的个人密码管理器，Bitwarden 兼容云端保险箱。","c1":"自建服务","c2":"密码与安全","cover":"../img/aixmb/532/cover.webp"},{"n":"Serverless QRCode Hub","u":"https://github.com/xxnuo/serverless-qrcode-hub","f":"自建二维码中心，解决微信群二维码 7 天失效问题。","c1":"自建服务","c2":"链接与二维码","cover":"../img/aixmb/524/cover.webp"},{"n":"Rin","u":"https://github.com/openRin/Rin","f":"开源博客系统，Cloudflare 免费搭建独立个人网站。","c1":"自建服务","c2":"博客与建站","cover":"../img/aixmb/506/cover.webp"},{"n":"Sink","u":"https://github.com/miantiao-me/Sink","f":"开源短链接系统，支持访问统计，可零成本部署到 Cloudflare。","c1":"自建服务","c2":"链接与二维码","cover":"../img/aixmb/476/cover.webp"},{"n":"Wasmer 免费主机","u":"https://wasmer.io","f":"2026 永久免费虚拟主机，支持 WordPress、PHP、MySQL。","c1":"免费资源","c2":"免费虚拟主机","cover":"../img/aixmb/446/cover.webp"},{"n":"CloudFlare ImgBed","u":"https://github.com/MarSeventh/CloudFlare-ImgBed","f":"Cloudflare 搭建的永久免费图床 + 网盘，彻底告别服务器。","c1":"自建服务","c2":"网盘与图床","cover":"../img/aixmb/415/cover.webp"},{"n":"腾讯 EdgeOne","u":"https://edgeone.ai/get-free-plan","f":"免费 CDN 加速服务，4 个域名永久免费，实测可用。","c1":"免费资源","c2":"免费 CDN 与云服务","cover":"../img/aixmb/408/cover.webp"},{"n":"Spaceship","u":"https://www.spaceship.com/zh","f":"域名注册平台攻略，最低 $3 拿下 .com，含专属优惠码。","c1":"云服务器","c2":"域名注册","cover":"../img/aixmb/378/cover.webp"},{"n":"Daihang / Navihive","u":"https://github.com/zqq-nuli/Cloudflare-Navihive","f":"Cloudflare 免费搭建的个人导航网站，支持动态管理。","c1":"自建服务","c2":"导航站","cover":"../img/aixmb/238/cover.webp"},{"n":"Shot Easy","u":"https://github.com/CH563/shot-easy-website","f":"在线图片工具站，Vercel 零成本部署上线。","c1":"自建服务","c2":"图片工具","cover":"../img/aixmb/197/cover.webp"},{"n":"DNSHE","u":"https://my.dnshe.com","f":"免费永久域名 + 免费托管到 Cloudflare，一分钱不花建站。","c1":"免费资源","c2":"免费域名","cover":"../img/aixmb/175/cover.webp"},{"n":"CF VPS Monitor（入门版）","u":"https://github.com/kadidalax/cf-vps-monitor","f":"Cloudflare 免费搭建的 24 小时 VPS 与网站监控系统。","c1":"自建服务","c2":"监控与运维","cover":"../img/aixmb/147/cover.webp"},{"n":"Umami（Vercel 版）","u":"https://github.com/umami-software/umami","f":"Vercel 零成本搭建的 Umami 网站统计系统。","c1":"自建服务","c2":"统计与分析","cover":"../img/aixmb/107/cover.webp"},{"n":"IT-Tools","u":"https://github.com/CorentinTh/it-tools","f":"开发者在线工具箱，Cloudflare 一键部署成自己的工具站。","c1":"自建服务","c2":"开发与网络工具","cover":"../img/aixmb/69/cover.webp"},{"n":"PDFCraft","u":"https://github.com/PDFCraftTool/pdfcraft","f":"浏览器端 PDF 工具站，本地处理不上传，零成本部署。","c1":"自建服务","c2":"文档与办公","cover":"../img/aixmb/43/cover.webp"},{"n":"GitHub 从入门到精通","u":"https://mp.weixin.qq.com/s/1FickGzrNjIc5","f":"GitHub 使用入门教程，覆盖注册、仓库、协作等核心操作。","c1":"AI 与技术","c2":"技术教程","cover":"../img/wallpaper/city-night.webp"},{"n":"你好，世界","u":"","f":"博客开篇文章，记录站点开张与后续写作计划。","c1":"AI 与技术","c2":"随笔","cover":"../img/wallpaper/hammock.webp"},{"n":"关于 GitHub 的一些事情","u":"https://git-scm.com","f":"GitHub 常用操作与上传文件等技巧整理。","c1":"AI 与技术","c2":"技术教程","cover":"../img/wallpaper/bookshelf.webp"},{"n":"Hexo + Sakura 博客搭建","u":"https://github.com/honjun/hexo-theme-sakura","f":"从零搭建 Hexo + Sakura 二次元风博客的完整教程。","c1":"AI 与技术","c2":"技术教程","cover":"../img/wallpaper/anime-scene.webp"}];
+const ORDER = ['自建服务','免费资源','云服务器','开源项目','AI 与技术'];
+const state = { c1: null, c2: null, q: '', open: null };
+
+const hostOf = u => { try { return u ? new URL(u).host.replace(/^www\./,'') : '' } catch(e){ return '' } };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const hl = (text, q) => {
+  const t = esc(text);
+  if (!q) return t;
+  const re = new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&') + ')', 'ig');
+  return t.replace(re, '<mark>$1</mark>');
+};
+
+/* 分类统计 */
+const c1Count = {}, c2Count = {}, c2Of = {};
+DATA.forEach(d => {
+  c1Count[d.c1] = (c1Count[d.c1]||0) + 1;
+  const key = d.c1 + '||' + d.c2;
+  c2Count[key] = (c2Count[key]||0) + 1;
+  (c2Of[d.c1] = c2Of[d.c1] || []).includes(d.c2) || c2Of[d.c1].push(d.c2);
+});
+const c1List = ORDER.filter(c => c1Count[c]).concat(Object.keys(c1Count).filter(c => !ORDER.includes(c)));
+document.getElementById('sub').textContent = DATA.length + ' 个资源 · ' + c1List.length + ' 个主分类 · ' + Object.keys(c2Count).length + ' 个子分类';
+document.getElementById('fcount').textContent = DATA.length;
+
+/* 侧边栏 */
+function renderSide(){
+  const side = document.getElementById('side');
+  let h = '<p class="side-title">分类导航</p>';
+  h += '<div class="nav-all' + (state.c1 || state.c2 ? '' : ' active') + '" data-c1="">全部资源<span class="cnt">' + DATA.length + '</span></div>';
+  c1List.forEach(c => {
+    const act = state.c1 === c && !state.c2 ? ' active' : '';
+    const open = state.open === c;
+    h += '<div class="grp' + (open ? ' open' : '') + '">'
+      + '<div class="grp-head' + act + '" data-c1="' + esc(c) + '" role="button" aria-expanded="' + open + '">'
+      + '<span class="dot" style="background:' + colorOf(c) + '"></span>' + esc(c)
+      + '<span class="cnt">' + c1Count[c] + '</span>'
+      + '<svg class="chev" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>'
+      + '</div><div class="subs-wrap"><div class="subs">';
+    c2Of[c].forEach(s => {
+      const ca = state.c2 === s && state.c1 === c ? ' active' : '';
+      h += '<div class="sub' + ca + '" data-c1="' + esc(c) + '" data-c2="' + esc(s) + '">' + esc(s) + '<span class="cnt">' + c2Count[c + '||' + s] + '</span></div>';
+    });
+    h += '</div></div></div>';
+  });
+  side.innerHTML = h;
+}
+state.open = c1List[0];
+const PALETTE = ['#5b7cfa','#10b981','#e8890c','#8b5cf6','#0ea5e9','#ef5a8a'];
+const colorOf = c => PALETTE[c1List.indexOf(c) % PALETTE.length];
+
+/* 内容 */
+function render(){
+  const q = state.q.trim().toLowerCase();
+  let list = DATA.filter(d => {
+    if (state.c1 && d.c1 !== state.c1) return false;
+    if (state.c2 && d.c2 !== state.c2) return false;
+    if (!q) return true;
+    return (d.n + d.f + d.c1 + d.c2).toLowerCase().includes(q);
+  });
+
+  const byC1 = {};
+  list.forEach(d => { (byC1[d.c1] = byC1[d.c1] || []).push(d); });
+
+  let html = '';
+  const groups = c1List.filter(c => byC1[c]);
+  groups.forEach(c => {
+    const items = byC1[c];
+    html += '<section class="sec"><div class="sec-head"><span class="dot" style="background:' + colorOf(c) + ';width:9px;height:9px"></span><h2>' + esc(c) + '</h2><span class="badge">' + items.length + '</span><span class="rule"></span></div>';
+    const byC2 = {};
+    items.forEach(d => { (byC2[d.c2] = byC2[d.c2] || []).push(d); });
+    Object.keys(byC2).forEach(s => {
+      html += '<div class="subsec"><h3>' + esc(s) + ' · ' + byC2[s].length + '</h3><div class="grid">';
+      byC2[s].forEach(d => { html += card(d, q); });
+      html += '</div></div>';
+    });
+    html += '</section>';
+  });
+
+  document.getElementById('content').innerHTML = html || '<div class="empty">没有匹配的资源，试试其它关键词。</div>';
+  renderSide();
+}
+
+function card(d, q){
+  const host = hostOf(d.u);
+  const dead = !d.u;
+  const inner =
+    '<div class="logo"><span class="ini">' + esc((d.n || '#').trim().charAt(0)) + '</span>' +
+      (d.cover ? '<img src="' + esc(d.cover) + '" alt="" loading="lazy" onerror="this.style.display=\'none\'">' : '') +
+    '</div>' +
+    '<div class="body"><div class="row"><h4>' + hl(d.n, q) + '</h4><span class="go">' + (dead ? '—' : '↗') + '</span></div>' +
+    '<p>' + hl(d.f, q) + '</p>' +
+    '<div class="tags"><span class="tag c1">' + esc(d.c1) + '</span><span class="tag c2">' + esc(d.c2) + '</span>' +
+    '<span class="host">' + (host ? esc(host) : '暂无外链') + '</span></div></div>';
+
+  if (dead) return '<div class="card dead">' + inner + '</div>';
+  return '<a class="card" href="' + esc(d.u) + '" target="_blank" rel="noopener noreferrer">' + inner + '</a>';
+}
+
+/* 交互 */
+document.getElementById('side').addEventListener('click', e => {
+  const sub = e.target.closest('.sub');
+  if (sub) {
+    state.c1 = sub.dataset.c1;
+    state.c2 = sub.dataset.c2;
+    state.open = sub.dataset.c1;
+    render();
+    return;
+  }
+  const head = e.target.closest('.grp-head');
+  if (head) {
+    const c1 = head.dataset.c1;
+    /* 点击同一分类：折叠 / 展开切换；点击其他分类：展开自己并自动折叠上一个 */
+    state.open = (state.open === c1) ? null : c1;
+    state.c1 = c1;
+    state.c2 = null;
+    render();
+    return;
+  }
+  const all = e.target.closest('.nav-all');
+  if (all) {
+    state.c1 = null; state.c2 = null; state.open = null;
+    render();
+  }
+});
+
+const input = document.getElementById('q');
+const wrap = document.getElementById('searchWrap');
+input.addEventListener('input', () => {
+  state.q = input.value;
+  wrap.classList.toggle('filled', !!input.value);
+  render();
+});
+document.getElementById('clear').addEventListener('click', () => {
+  input.value = ''; state.q = ''; wrap.classList.remove('filled'); render(); input.focus();
+});
+document.addEventListener('keydown', e => {
+  if (e.key === '/' && document.activeElement !== input) { e.preventDefault(); input.focus(); }
+});
+
+/* 一键置顶 */
+const toTop = document.getElementById('toTop');
+const onScroll = () => toTop.classList.toggle('show', window.scrollY > 320);
+window.addEventListener('scroll', onScroll, { passive: true });
+onScroll();
+toTop.addEventListener('click', () => {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+});
+
+render();
+</script>
+</body>
+</html>
