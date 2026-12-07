@@ -492,6 +492,7 @@
 <li><a href="#%E7%AC%AC-34-%E6%AD%A5%E6%8D%A2%E6%8E%89-nav-%E7%9A%84%E9%BB%98%E8%AE%A4%E9%A1%B5%E9%9D%A2">第 34 步：换掉 &#x2F;nav&#x2F; 的默认页面</a></li>
 <li><a href="#%E7%AC%AC-35-%E6%AD%A5%E5%A4%B4%E9%83%A8%E5%AF%BC%E8%88%AA%E6%9D%A1%E6%94%B9%E6%88%90%E4%B8%8D%E9%80%8F%E6%98%8E%E7%BA%AF%E8%89%B2">第 35 步：头部导航条改成不透明纯色</a></li>
 <li><a href="#%E7%AC%AC-36-%E6%AD%A5%E7%BB%99%E5%9B%BE%E7%89%87%E7%9B%AE%E5%BD%95%E6%94%B9%E5%90%8D">第 36 步：给图片目录改名</a></li>
+<li><a href="#%E7%AC%AC-37-%E6%AD%A5%E6%B8%85%E6%8E%89%E6%AE%8B%E7%95%99%E7%9A%84%E6%97%A7%E7%9B%AE%E5%BD%95%E5%91%BD%E5%90%8D">第 37 步：清掉残留的旧目录命名</a></li>
 <li><a href="#%E9%99%84%E5%BD%95-a%E5%91%BD%E4%BB%A4%E9%80%9F%E6%9F%A5">附录 A：命令速查</a></li>
 <li><a href="#%E9%99%84%E5%BD%95-b%E8%A1%80%E6%B3%AA%E9%81%BF%E5%9D%91%E6%B8%85%E5%8D%95">附录 B：血泪避坑清单</a></li>
 </ul>
@@ -1888,9 +1889,9 @@
 <li><p><strong>图片取 <code>data-src</code> 不取 <code>src</code></strong> —— 站点的 <code>src</code> 全是 <code>thumbnail-lg.svg</code> 占位图，<br>真正的原图在 <code>data-src</code>。</p>
 </li>
 </ol>
-<h3 id="28-6-怎么跑"><a href="#28-6-怎么跑" class="headerlink" title="28.6 怎么跑"></a>28.6 怎么跑</h3><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line"><span class="comment"># 1. 先看差异，不写文件</span></span><br><span class="line">python tools/import_aixmb.py --dry-run</span><br><span class="line"></span><br><span class="line"><span class="comment"># 2. 增量同步（默认只补缺失）</span></span><br><span class="line">python tools/import_aixmb.py</span><br><span class="line"></span><br><span class="line"><span class="comment"># 3. 只处理指定几篇</span></span><br><span class="line">python tools/import_aixmb.py --ids 1408 1372</span><br><span class="line"></span><br><span class="line"><span class="comment"># 4. 强制重生成（会覆盖手工改动，慎用）</span></span><br><span class="line">python tools/import_aixmb.py --ids 1408 --force</span><br><span class="line"></span><br><span class="line"><span class="comment"># 5. 连远端改过的文章一起刷新</span></span><br><span class="line">python tools/import_aixmb.py --update</span><br></pre></td></tr></table></figure>
+<h3 id="28-6-怎么跑"><a href="#28-6-怎么跑" class="headerlink" title="28.6 怎么跑"></a>28.6 怎么跑</h3><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line"><span class="comment"># 1. 先看差异，不写文件</span></span><br><span class="line">python tools/import_posts.py --dry-run</span><br><span class="line"></span><br><span class="line"><span class="comment"># 2. 增量同步（默认只补缺失）</span></span><br><span class="line">python tools/import_posts.py</span><br><span class="line"></span><br><span class="line"><span class="comment"># 3. 只处理指定几篇</span></span><br><span class="line">python tools/import_posts.py --ids 1408 1372</span><br><span class="line"></span><br><span class="line"><span class="comment"># 4. 强制重生成（会覆盖手工改动，慎用）</span></span><br><span class="line">python tools/import_posts.py --ids 1408 --force</span><br><span class="line"></span><br><span class="line"><span class="comment"># 5. 连远端改过的文章一起刷新</span></span><br><span class="line">python tools/import_posts.py --update</span><br></pre></td></tr></table></figure>
 
-<h3 id="28-7-自检"><a href="#28-7-自检" class="headerlink" title="28.7 自检"></a>28.7 自检</h3><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line"><span class="comment"># 1. 还有没有遗漏（应为 0 篇）</span></span><br><span class="line">python tools/import_aixmb.py --dry-run</span><br><span class="line"></span><br><span class="line"><span class="comment"># 2. 全站图片引用是否都能对上文件</span></span><br><span class="line">python -c <span class="string">&quot;</span></span><br><span class="line"><span class="string">import glob, os, re</span></span><br><span class="line"><span class="string">bad = 0</span></span><br><span class="line"><span class="string">for p in glob.glob(&#x27;source/_posts/[0-9]*.md&#x27;):</span></span><br><span class="line"><span class="string">    for pid, name in re.findall(r&#x27;/img/pic/(\d+)/([^)\s\&quot;\&#x27;]+)&#x27;, open(p, encoding=&#x27;utf-8&#x27;).read()):</span></span><br><span class="line"><span class="string">        if not os.path.exists(f&#x27;source/img/pic/&#123;pid&#125;/&#123;name&#125;&#x27;):</span></span><br><span class="line"><span class="string">            bad += 1</span></span><br><span class="line"><span class="string">print(&#x27;broken refs:&#x27;, bad)</span></span><br><span class="line"><span class="string">&quot;</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 3. 构建后看新页面是否生成</span></span><br><span class="line">npx hexo clean &amp;&amp; npx hexo generate</span><br><span class="line"><span class="built_in">ls</span> public/2026/12/</span><br></pre></td></tr></table></figure>
+<h3 id="28-7-自检"><a href="#28-7-自检" class="headerlink" title="28.7 自检"></a>28.7 自检</h3><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line"><span class="comment"># 1. 还有没有遗漏（应为 0 篇）</span></span><br><span class="line">python tools/import_posts.py --dry-run</span><br><span class="line"></span><br><span class="line"><span class="comment"># 2. 全站图片引用是否都能对上文件</span></span><br><span class="line">python -c <span class="string">&quot;</span></span><br><span class="line"><span class="string">import glob, os, re</span></span><br><span class="line"><span class="string">bad = 0</span></span><br><span class="line"><span class="string">for p in glob.glob(&#x27;source/_posts/[0-9]*.md&#x27;):</span></span><br><span class="line"><span class="string">    for pid, name in re.findall(r&#x27;/img/pic/(\d+)/([^)\s\&quot;\&#x27;]+)&#x27;, open(p, encoding=&#x27;utf-8&#x27;).read()):</span></span><br><span class="line"><span class="string">        if not os.path.exists(f&#x27;source/img/pic/&#123;pid&#125;/&#123;name&#125;&#x27;):</span></span><br><span class="line"><span class="string">            bad += 1</span></span><br><span class="line"><span class="string">print(&#x27;broken refs:&#x27;, bad)</span></span><br><span class="line"><span class="string">&quot;</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 3. 构建后看新页面是否生成</span></span><br><span class="line">npx hexo clean &amp;&amp; npx hexo generate</span><br><span class="line"><span class="built_in">ls</span> public/2026/12/</span><br></pre></td></tr></table></figure>
 
 <p>实测输出：<code>待处理 0 篇</code>、<code>broken refs: 0</code>、<code>public/2026/12/</code> 下有 <code>01 02 05</code> 三个日期目录。</p>
 <h3 id="28-8-小结"><a href="#28-8-小结" class="headerlink" title="28.8 小结"></a>28.8 小结</h3><ul>
@@ -2339,7 +2340,7 @@
 </tbody></table>
 <p>原则：<strong>替换片段要尽可能长且唯一</strong>。带上 <code>img/</code> 前缀，就天然躲开了域名。</p>
 <p>改完抽查一下：</p>
-<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">grep -c <span class="string">&quot;aixmb\.com&quot;</span> tools/import_aixmb.py    <span class="comment"># 应仍为 3</span></span><br></pre></td></tr></table></figure>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">grep -c <span class="string">&quot;aixmb\.com&quot;</span> tools/import_posts.py    <span class="comment"># 应仍为 3</span></span><br></pre></td></tr></table></figure>
 
 <h3 id="36-3-Windows-批量替换要注意-BOM"><a href="#36-3-Windows-批量替换要注意-BOM" class="headerlink" title="36.3 Windows 批量替换要注意 BOM"></a>36.3 Windows 批量替换要注意 BOM</h3><p>PowerShell 5 的 <code>Set-Content -Encoding UTF8</code> 会<strong>写入 BOM</strong>，中文容易出现看不见的问题。<br>用 .NET 显式指定无 BOM：</p>
 <figure class="highlight powershell"><table><tr><td class="code"><pre><span class="line"><span class="variable">$utf8</span> = <span class="built_in">New-Object</span> System.Text.UTF8Encoding(<span class="variable">$false</span>)   <span class="comment"># $false 表示不写 BOM</span></span><br><span class="line"><span class="variable">$files</span> = <span class="selector-tag">@</span>()</span><br><span class="line"><span class="variable">$files</span> += <span class="built_in">Get-ChildItem</span> <span class="literal">-Path</span> <span class="string">&quot;source&quot;</span> <span class="literal">-Recurse</span> <span class="operator">-File</span> <span class="literal">-Include</span> *.md, *.html</span><br><span class="line"><span class="variable">$files</span> += <span class="built_in">Get-ChildItem</span> <span class="literal">-Path</span> <span class="string">&quot;tools&quot;</span>  <span class="literal">-Recurse</span> <span class="operator">-File</span> <span class="literal">-Include</span> *.py, *.md</span><br><span class="line"></span><br><span class="line"><span class="keyword">foreach</span> (<span class="variable">$f</span> <span class="keyword">in</span> <span class="variable">$files</span>) &#123;</span><br><span class="line">    <span class="variable">$c</span> = [<span class="type">System.IO.File</span>]::ReadAllText(<span class="variable">$f</span>.FullName, <span class="variable">$utf8</span>)</span><br><span class="line">    <span class="keyword">if</span> (<span class="variable">$c</span> <span class="operator">-like</span> <span class="string">&quot;*img/aixmb*&quot;</span>) &#123;</span><br><span class="line">        <span class="variable">$n</span> = <span class="variable">$c</span>.Replace(<span class="string">&quot;img/aixmb&quot;</span>, <span class="string">&quot;img/pic&quot;</span>)   <span class="comment"># Replace 走字面量，不用正则</span></span><br><span class="line">        [<span class="type">System.IO.File</span>]::WriteAllText(<span class="variable">$f</span>.FullName, <span class="variable">$n</span>, <span class="variable">$utf8</span>)</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
@@ -2355,6 +2356,66 @@
 <li>批量替换的匹配片段越长越安全，能避开同名域名&#x2F;变量名</li>
 <li>Windows 下写文件显式指定 <code>UTF8Encoding($false)</code>，别让 BOM 添乱</li>
 <li>文件级重命名一律 <code>git mv</code>，保住 <code>--follow</code></li>
+</ul>
+<hr>
+<h2 id="第-37-步：清掉残留的旧目录命名"><a href="#第-37-步：清掉残留的旧目录命名" class="headerlink" title="第 37 步：清掉残留的旧目录命名"></a>第 37 步：清掉残留的旧目录命名</h2><h3 id="37-1-批量替换扫不到的两处"><a href="#37-1-批量替换扫不到的两处" class="headerlink" title="37.1 批量替换扫不到的两处"></a>37.1 批量替换扫不到的两处</h3><p>上一步把 <code>img/aixmb</code> 换成了 <code>img/pic</code>，但有两处<strong>不含这个连续字符串</strong>，被漏掉了：</p>
+<table>
+<thead>
+<tr>
+<th>位置</th>
+<th>原内容</th>
+<th>问题</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>tools/import_aixmb.py</code></td>
+<td>文件名</td>
+<td>命名和实际用途已经没关系了</td>
+</tr>
+<tr>
+<td>同文件第 45 行</td>
+<td><code>os.path.join(ROOT, &quot;source&quot;, &quot;img&quot;, &quot;aixmb&quot;)</code></td>
+<td><strong>真 bug</strong>：下次跑脚本会往已删除的旧目录写图</td>
+</tr>
+</tbody></table>
+<p>第二处最阴险 —— 路径是用 <code>os.path.join</code> 一段段拼的，文件里根本搜不到 <code>img/aixmb</code> 这个连续子串，<br>全局替换自然扫不到。</p>
+<p><strong>结论：批量替换只能处理字面量。拼接出来的路径必须单独核对每个片段。</strong></p>
+<h3 id="37-2-修法"><a href="#37-2-修法" class="headerlink" title="37.2 修法"></a>37.2 修法</h3><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">git <span class="built_in">mv</span> tools/import_aixmb.py tools/import_posts.py</span><br></pre></td></tr></table></figure>
+
+<figure class="highlight python"><table><tr><td class="code"><pre><span class="line"><span class="comment"># tools/import_posts.py</span></span><br><span class="line">IMG_DIR = os.path.join(ROOT, <span class="string">&quot;source&quot;</span>, <span class="string">&quot;img&quot;</span>, <span class="string">&quot;pic&quot;</span>)   <span class="comment"># 原来是 &quot;aixmb&quot;</span></span><br></pre></td></tr></table></figure>
+
+<p>用法示例也同步更新：</p>
+<figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">python tools/import_posts.py              <span class="comment"># 增量：只补缺失</span></span><br><span class="line">python tools/import_posts.py --dry-run    <span class="comment"># 只看差异不写文件</span></span><br><span class="line">python tools/import_posts.py --ids 1408 1372</span><br><span class="line">python tools/import_posts.py --force --ids 1408</span><br></pre></td></tr></table></figure>
+
+<h3 id="37-3-哪些-aixmb-坚决不能动"><a href="#37-3-哪些-aixmb-坚决不能动" class="headerlink" title="37.3 哪些 aixmb 坚决不能动"></a>37.3 哪些 aixmb 坚决不能动</h3><table>
+<thead>
+<tr>
+<th>类型</th>
+<th>例子</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>源站域名</td>
+<td><code>BASE = &quot;https://aixmb.com&quot;</code>、<code>aixmb.com/1340.html</code></td>
+<td>数据来源，改了脚本抓不到东西</td>
+</tr>
+<tr>
+<td>第三方账号&#x2F;域名</td>
+<td><code>github.com/aixmbcom/...</code>、<code>qrcode.aixmb.cn</code></td>
+<td>文章正文里的客观事实，改了就是造谣</td>
+</tr>
+</tbody></table>
+<p>中间还有一类：<strong>历史章节里写的旧路径</strong>（前面导入教程、nav 面板那几步里的 <code>source/img/aixmb/...</code>）。<br>那些是对当时操作的记录，保留原样不跟着改，但心里要清楚它们已经过时，现在一律是 <code>img/pic/</code>。</p>
+<p>判断标准一句话：<strong>能执行的必须改，描述「当时做过什么」的可以留</strong>。</p>
+<h3 id="37-4-自检"><a href="#37-4-自检" class="headerlink" title="37.4 自检"></a>37.4 自检</h3><figure class="highlight bash"><table><tr><td class="code"><pre><span class="line">python -m py_compile tools/import_posts.py    <span class="comment"># 语法检查</span></span><br><span class="line">grep -c <span class="string">&quot;import_aixmb&quot;</span> README.md              <span class="comment"># 应为 0</span></span><br><span class="line"><span class="built_in">ls</span> tools/                                     <span class="comment"># 应看到 import_posts.py</span></span><br></pre></td></tr></table></figure>
+
+<p>本次结果：<code>SYNTAX_OK</code>、两个文档里 <code>import_aixmb</code> 均归零、<code>public/img/aixmb</code> 不存在。</p>
+<h3 id="37-5-小结"><a href="#37-5-小结" class="headerlink" title="37.5 小结"></a>37.5 小结</h3><ul>
+<li>改目录名之后，一定要再搜一遍<strong>旧目录名的片段</strong>（不带斜杠、单独出现的）</li>
+<li><code>os.path.join</code>、f-string、模板拼接出来的路径，是批量替换的盲区</li>
+<li>分清「代码&#x2F;命令」和「历史记录」：前者必须改，后者可以留</li>
+<li>改完立刻 <code>py_compile</code> 或跑一次 <code>--dry-run</code>，比肉眼检查可靠</li>
 </ul>
 <hr>
 <p><strong>恭喜读到这里！</strong> 现在你已经能从零搭起并上线一个 Hexo + Sakura 博客了。<br>剩下就是多写、多改、多看 <code>npx hexo server</code> 的实时预览。<br>有问题就回看本教程的排错表，或者到 <a target="_blank" rel="noopener" href="https://hexo.io/zh-cn/docs/">Hexo 文档</a> 查。</p>
@@ -2449,7 +2510,7 @@
     <div class="ins-search-mask"></div>
     <div class="ins-search-container">
         <div class="ins-input-wrapper">
-            <input type="text" class="ins-search-input" placeholder="请输入关键词..."/>
+            <input type="text" class="ins-search-input" placeholder="Type something..."/>
             <span class="ins-close ins-selectable"><i class="fa fa-times-circle"></i></span>
         </div>
         <div class="ins-section-wrapper">
@@ -2461,10 +2522,10 @@
 (function (window) {
     var INSIGHT_CONFIG = {
         TRANSLATION: {
-            POSTS: '文章',
-            // PAGES: '页面',
-            CATEGORIES: '分类',
-            TAGS: '标签',
+            POSTS: 'Posts',
+            // PAGES: 'Pages',
+            CATEGORIES: 'Categories',
+            TAGS: 'Tags',
         },
         ROOT_URL: '/skyblog/',
         CONTENT_URL: '/skyblog/content.json',
